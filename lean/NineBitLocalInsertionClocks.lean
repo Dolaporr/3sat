@@ -487,4 +487,168 @@ theorem deferred_histogram :
     ([7,8].map fun k => ((List.range 256).filter fun i => deferredCost i == k).length) =
       [11,245] := by native_decide
 
+/-- Deleting an arbitrary inserted bit recovers the original eight bits. -/
+def removeInserted (file gap : Nat) : Nat :=
+  let place := 2^(gap+1)
+  file%place + place*(file/(2*place))
+
+private def universalGap3 : Tree :=
+  Tree.loadZ (br .eq (lit 0) z
+    (br .slt (lit 4) x
+      (br .ult (lit 11) y
+        (br .ult (lit 13) y
+          (br .eq (lit 6) x no yes) no)
+        (br .ult (lit 9) y
+          (br .eq (lit 6) x no yes) no))
+      (br .ult (lit 12) x
+        (br .ult (lit 9) y
+          (br .eq (lit 14) x no yes) no)
+        (br .ult (lit 9) y
+          (br .eq (lit 11) x yes no) no)))
+    (br .ult (lit 9) y
+      (br .slt (lit 4) x
+        (br .ult (lit 2) (.alu .rol (.lit 1) .y) yes no)
+        (br .ult (.alu .mul (.lit 5) .x) x yes no))
+      (br .ult (lit 9) x
+        (br .slt (lit 3) y
+          (br .eq (lit 12) x no yes) no)
+        (br .slt x y
+          (br .slt (lit 4) x yes no)
+          (br .slt (lit 5) y yes no)))))
+
+private def universalGap4 : Tree :=
+  Tree.loadZ (br .slt y x
+    (br .ult x y
+      (br .eq (lit 6) x
+        (br .eq (.alu .band .y .z) (lit 0) no yes)
+        (br .ult x (.alu .rol (.lit 10) .y) no yes))
+      (br .ult (lit 10) y
+        (br .eq (lit 14) x
+          (br .eq (lit 0) z no yes)
+          (br .ult (lit 12) x yes no))
+        (br .ult (.alu .bxor (.lit 5) .y) z yes no)))
+    (br .eq (lit 0) z
+      (br .ult (lit 12) x
+        (br .ult (.alu .bxor (.lit 1) .x) y yes no)
+        (br .ult x y
+          (br .eq (lit 11) x yes no)
+          (br .eq (lit 11) y yes no)))
+      (br .ult (lit 9) x
+        (br .ult (lit 4) y
+          (br .eq (lit 12) x no yes) no)
+        (br .slt (lit 4) x
+          (br .eq (lit 6) y no yes) no))))
+
+
+/-- The third gap recovers the old verdict even on a completion that changes the new verdict. -/
+theorem every_completion_gap_three : ready false universalGap3 ∧
+    ∀ (i : Fin 256) (bit : Bool), let f := insertBit i 3 bit
+      (run f universalGap3).1 = cover 8 i ∧ 2 + (run f universalGap3).2 ≤ 8 := by
+  native_decide
+
+/-- The fourth gap requires agreement only on physically verdict-preserving completions. -/
+theorem preserving_completions_gap_four : ready false universalGap4 ∧
+    ∀ (i : Fin 256) (bit : Bool), let f := insertBit i 4 bit
+      cover 9 f = cover 8 i →
+        (run f universalGap4).1 = cover 9 f ∧ 2 + (run f universalGap4).2 ≤ 8 := by
+  native_decide
+
+theorem number_of_free_choices : ∀ g : Fin 8,
+    ((List.range 256).filter fun i =>
+      cover 9 (insertBit i g false) == cover 8 i &&
+      cover 9 (insertBit i g true) == cover 8 i).length = 222 := by native_decide
+
+/-- Complete nine-bit program and specialized first branch on the translated four-bit block. -/
+private def completeNine : Tree :=
+  Tree.loadZ (br .ult (lit 11) x
+    (br .ult (lit 12) y
+      (br .eq (lit 12) x no
+        (br .eq (.alu .mul (.lit 8) .x) z no yes))
+      (br .ult (lit 9) y
+        (br .ult (lit 11) y no
+          (br .eq (lit 14) x
+            (br .eq (lit 0) z no yes)
+            (br .ult (lit 12) x yes no)))
+        (br .eq (lit 0) z no
+          (br .slt (lit 4) y
+            (br .ult (lit 12) x yes no) no))))
+    (br .slt (lit 4) x
+      (br .ult (lit 12) y
+        (br .eq (lit 14) y no
+          (br .eq (.alu .shr (.lit 6) .z) x no yes))
+        (br .eq (lit 0) z
+          (br .eq (lit 11) y
+            (br .eq (lit 6) x no yes) no)
+          (br .slt (lit 4) y
+            (br .eq (lit 6) y no yes)
+            (br .eq (lit 11) y yes no))))
+      (br .ult x y
+        (br .eq (lit 10) x
+          (br .ult (lit 1) (.alu .rol .z .y) yes no)
+          (br .ult (lit 9) x
+            (br .ult (lit 12) y yes no) no))
+        (br .eq (lit 0) z
+          (br .ult (lit 9) y
+            (br .ult (lit 10) x yes no) no)
+          (br .slt (lit 4) y
+            (br .ult (lit 9) x yes no)
+            (br .ult (lit 9) y yes no))))))
+
+private def quadraticAtTwo : Tree :=
+  Tree.loadZ (br .ult x y
+    (br .slt (lit 4) x
+      (br .ult (lit 9) y
+        (br .eq (.alu .shr (.lit 6) .z) x no yes)
+        (br .ult y (.alu .ror (.lit 1) .z) yes no))
+      (br .eq (lit 10) x
+        (br .ult (lit 1) (.alu .rol .z .y) yes no)
+        (br .eq (lit 11) x
+          (br .ult (lit 12) y yes no)
+          (br .ult (lit 12) x yes no))))
+    (br .eq (lit 0) z
+      (br .slt (lit 11) y
+        (br .ult (lit 12) y
+          (br .eq (lit 14) x no yes) no)
+        (br .ult z (.alu .band (.lit 1) .x) yes no))
+      (br .slt (lit 4) y
+        (br .ult (.alu .mul (.lit 5) .x) x yes no)
+        (br .slt (lit 11) y
+          (br .ult (lit 12) y yes no)
+          (br .eq (lit 12) x no yes)))))
+
+
+theorem all_nine_bits_within_nine_steps : ready false completeNine ∧
+    ∀ y : Fin 512, (run y completeNine).1 = cover 9 y ∧ 2+(run y completeNine).2 ≤ 9 := by
+  native_decide
+
+def quadraticChoice (x : Nat) (j : Fin 3) :=
+  let table : Nat := match j.val with
+    | 0 => 28512
+    | 1 => 15420
+    | _ => 53235
+  table.testBit ((x/4)%16)
+
+def selectedImage (x : Nat) (j : Fin 3) := insertBit x (j.val+2) (quadraticChoice x j)
+
+private def specialized (j : Fin 3) := match j.val with
+  | 0 => quadraticAtTwo
+  | 1 => universalGap3
+  | _ => universalGap4
+
+def chooseImage (y : Nat) : Fin 3 :=
+  if selectedImage (removeInserted y 2) 0 == y then 0
+  else if selectedImage (removeInserted y 3) 1 == y then 1 else 2
+
+/-- These three actual images, with the four-bit block beginning at source
+position two, exhaust the full nine-bit range. Each individual image has an
+eight-tick solver at the *same* target word width. -/
+theorem three_easy_images_cover_all_512 :
+    (∀ j : Fin 3, ready false (specialized j) ∧ ∀ x : Fin 256,
+      let y := selectedImage x j
+      y < 512 ∧ cover 9 y = cover 8 x ∧ (run y (specialized j)).1 = cover 9 y ∧
+        2+(run y (specialized j)).2 ≤ 8) ∧
+    (∀ y : Fin 512, let j := chooseImage y
+      let x := removeInserted y (j.val+2)
+      x < 256 ∧ selectedImage x j = y.val) := by native_decide
+
 end NineBitLocalInsertionClocks

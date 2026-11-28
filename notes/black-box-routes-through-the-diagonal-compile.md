@@ -212,7 +212,7 @@ So a proof at o(s log s) must interpret the compiled formula or the solver at a 
 
 - No SAT lower bound, and no barrier against proofs that compile the solver's run or use clause semantics. Theorem BB is a statement about the model 𝔅₁, whose hidden-sign convention is what makes any lower bound provable there.
 - The diagonal-only criterion at o(s log s) is neither proved nor refuted.
-- The worst-case cost in 𝔅₁ over files with repeated clauses is not determined; membership circuits of Lupanov type might bring it to O(M), which was not settled during review.
+- A subsequent construction handles repeated clause scopes in the computed-index model with two rounds of total query length $O(M)$ and $O(M)$ constructor time. A single positive-polarity existential query can cost $\Omega(M\log M)$. [Repeated scopes and the cost of one round](repeated-hidden-clause-scopes-at-linear-charge.md)
 - Proposition D relies on the journal's width and sparse-address bookkeeping, which is not re-derived here. It needs packed access, which C_J with the criterion's indexer (polylogarithmic time per bit) does not include.
 - C(i) is proved only for the class as defined: binary switches, existential settings, at least one clause per routed record bit. C(ii) rests on the list theorem of the 24 November preprint, as the simulation note records it, and on the distinct-clause count of the round-two record, which is unrefereed but checked at finite size. C(ii)'s lower bound is a worst case over sources and is not shown for the verifier instances of the V route.
 - That Proposition D is new to the journal rests on searches of the notes, here and during review, not on a full read.

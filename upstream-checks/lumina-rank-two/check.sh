@@ -15,14 +15,16 @@ gh api "repos/LuminaBench/solved-conjectures/contents/solves/rank-two-prime-powe
   --jq .content | base64 -d > "$build/RankTwo.lean"
 (cd "$build" && sha256sum -c <<< 'd43866697e97b92c1579ab9a6bfa96c7cb1fd27b09a22da167888c3f2395a155  RankTwo.lean')
 
-cd "$mathlib"
-mapfile -t imports < <(sed -n 's/^import //p' "$build/RankTwo.lean")
-lake exe cache get "${imports[@]}"
 cp "$root/lean/UnreadModularPins.lean" "$build/"
-for unit in PinCertificates LocalParityPackets ParityPacketInduction TwoParityCertificates SharpTwoParityExample; do
+units=(PinCertificates LocalParityPackets ParityPacketInduction TwoParityCertificates SharpTwoParityExample
+       WeightedFiberIsolation CharacterPacketDegree PolynomialPinDegrees SparsePinMonomials)
+for unit in "${units[@]}"; do
   cp "$sources/$unit.lean" "$build/"
 done
-for unit in RankTwo UnreadModularPins PinCertificates LocalParityPackets ParityPacketInduction TwoParityCertificates SharpTwoParityExample; do
+cd "$mathlib"
+mapfile -t imports < <(sed -n 's/^import \(Mathlib\..*\)$/\1/p' "$build"/*.lean | sort -u)
+lake exe cache get "${imports[@]}"
+for unit in RankTwo UnreadModularPins "${units[@]}"; do
   LEAN_PATH="$build" lake env lean -DwarningAsError=true --root="$build" \
     -o "$build/$unit.olean" "$build/$unit.lean"
 done
