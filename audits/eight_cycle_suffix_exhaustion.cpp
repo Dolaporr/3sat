@@ -61,8 +61,9 @@ int main(int argc, char **argv) {
       throw invalid_argument("expected FUEL LOADED ACTIONS and 1..64 distinct masks");
     int fuel = integer(argv[1], 0, 5);
     string loaded = argv[2];
-    if (loaded != "01" && loaded != "02" && loaded != "12" && loaded != "012")
-      throw invalid_argument("LOADED must be 01, 02, 12, or 012");
+    if (loaded != "0" && loaded != "1" && loaded != "2" &&
+        loaded != "01" && loaded != "02" && loaded != "12" && loaded != "012")
+      throw invalid_argument("LOADED must be 0, 1, 2, 01, 02, 12, or 012");
     ifstream actions(argv[3]);
     if (!actions)
       throw invalid_argument("could not open action list");

@@ -1,5 +1,9 @@
 # Research journal
 
+## 28 November, an algebraic transfer tested one step farther
+
+After proving eight ticks on the complete eight-bit catalog, I tested the image of the complete seven-bit catalog under a single XOR insertion. A proof on the ambient eight-bit cube cannot establish a lower bound on this subset. Exact continuation searches on the subset exclude every seven-tick program. A direct-load/comparison tree attains eight. Repeating the experiment at nine bits gave a program of at most eight instructions for every image, including when starting from all 256 eight-bit inputs. Keeping only the original six-bit inputs gives another failure of inheritance, with exact clocks 6, 7, 7 over two insertions. [XOR map and checked obstruction to iteration](notes/the-xor-insertion-raises-the-seven-bit-native-clock-and-stops-at-nine.md) · [Alternative degree-five path substitution](notes/a-degree-five-block-rule-raises-the-complete-seven-bit-clock.md)
+
 ## 28 November, the full eight-bit native clock
 
 The complete seven- and eight-bit cyclic catalogs have exact executed clocks seven and eight on the same three-bit-word RAM. Starting from the same sixteen hard seven-bit files gives a different result. Every fixed-gap insertion of any Boolean function drops the clock to six or less, and a cubic four-branch recoding retains seven. The full-catalog proof handles every possible first instruction. Some steps have different small witness sets, and two sets of 64 files suffice at the late instruction positions. Taking their union with the needed fixed-word files gives a single 155-mask hard suite. [Eight-tick lower bound and upper program](notes/eight-instructions-for-the-complete-eight-bit-cycle.md) · [Actual seven-to-eight maps](notes/a-strict-clock-increase-under-one-bit-cycle-subdivision.md#every-fixed-gap-insertion-lowers-the-clock-on-the-historical-seven-bit-suite)
