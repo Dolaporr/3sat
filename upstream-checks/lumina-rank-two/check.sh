@@ -17,7 +17,8 @@ gh api "repos/LuminaBench/solved-conjectures/contents/solves/rank-two-prime-powe
 
 cp "$root/lean/UnreadModularPins.lean" "$build/"
 units=(PinCertificates LocalParityPackets ParityPacketInduction TwoParityCertificates SharpTwoParityExample
-       WeightedFiberIsolation CharacterPacketDegree PolynomialPinDegrees SparsePinMonomials ConditionalRowDegree)
+       WeightedFiberIsolation CharacterPacketDegree PolynomialPinDegrees SparsePinMonomials ConditionalRowDegree
+       TranslatedEvaluationSets AffineCheckpointRank OneProbeSyndrome BinaryClauseSlices)
 for unit in "${units[@]}"; do
   cp "$sources/$unit.lean" "$build/"
 done
