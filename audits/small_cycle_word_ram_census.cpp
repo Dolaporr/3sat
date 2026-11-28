@@ -384,7 +384,7 @@ int main(int argc, char **argv) {
   try {
     if (argc < 5)
       throw invalid_argument("argument count");
-    int n = integer(argv[1], 2, 7);
+    int n = integer(argv[1], 2, 8);
     width = integer(argv[2], 1, 3);
     const int budget = integer(argv[3], 0, 6);
     alphabet = 1 << width;
@@ -401,6 +401,8 @@ int main(int argc, char **argv) {
       for (int v = 0; v < (1 << n); v++)
         rows.push_back(v);
     } else if ((mode == "xor" || mode == "or") && argc == 6) {
+      if (n > 7)
+        throw invalid_argument("subdivision exceeds the 64 row lanes; use explicit rows");
       gap = integer(argv[5], 0, n - 2);
       int lo = (1 << (gap + 1)) - 1;
       for (int v = 0; v < (1 << (n - 1)); v++) {

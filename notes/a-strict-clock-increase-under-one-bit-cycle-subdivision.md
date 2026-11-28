@@ -163,6 +163,27 @@ This proves a limitation of growing just the sixteen original files. Adding inde
 
 The full cyclic predicate itself has a uniform constant-work-per-word scan. Its strict increase is a finite RAM result. It leaves superlinear time for ordinary explicit SAT with unrestricted workspace open.
 
+## Every fixed-gap insertion lowers the clock on the historical seven-bit suite
+
+Start with the sixteen seven-bit descendants beginning $21,27,38,42$ displayed above. Their exact native clock is seven. Fix a physical gap, keep all seven source bits in their original order and insert one arbitrary Boolean function of the input. Assume only that all sixteen labels are preserved. The table gives the **largest possible optimal clock** on the resulting sixteen masks. Native word width is three at both lengths.
+
+| Gap after source bit | 0 | 1 | 2 | 3 | 4 | 5 | 6 (wrap) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Distinct eight-bit masks obtainable pointwise | 27 | 26 | 24 | 28 | 28 | 24 | 26 |
+| Largest optimal executed clock | 5 | 5 | 5 | 6 | 6 | 6 | 6 |
+
+For each of the first six gaps, a single direct-load/comparison program covers the entire union of allowed outputs. Gap 6 requires choosing a program for the rule. Five six-step programs cover, respectively, every allowed output except possibly those in the following sets.
+
+```
+{82,213,219}   {149,91}   {82,85,219}   {21,91}   {210,219}
+```
+
+A rule selects at most one of $x,x+128$ for each source $x$. If its image hit both the second and fourth sets, it would have to contain 91, since it cannot contain both 21 and 149. This excludes 219. Hitting the fifth set would then force 210, excluding 82. The first and third sets would now force both 213 and 85, another impossible pair. Consequently some program works on the entire image. Exhausting the full native instruction set one tick below each listed clock gives matching lower bounds on **both** the XOR and OR insertions, which preserve the verdict throughout the entire seven-bit domain.
+
+Thus the historical sequence $4,6,6,7$ drops on every single systematic fixed-gap extension, regardless of the algebraic degree of the added bit. All 112 globally verdict-preserving affine maps also admit six direct steps on their respective historical images, including maps that rotate or reverse the physical order. The [classification of affine successors](affine-successors-of-cycle-cover-selectors.md) identifies these maps with the dihedral images of the seven XOR insertions. The [Python audit](../audits/seven_to_eight_systematic_cycle_clock.py) constructs and runs the direct programs and invokes the C++ lower-bound census on all fourteen XOR and OR images. [Lean programs, proof for an arbitrary fixed-gap rule and all-opcode lower checks](../upstream-checks/cycle-clock/SevenToEightSystematic.lean)
+
+On the **complete eight-bit catalog**, a separate program loads all three input words and executes at most five arithmetic and comparison instructions thereafter. It takes seven ticks on 69 masks and eight on the other 187. With adaptive direct loads and comparisons alone, exactly nine instructions are necessary and sufficient on the complete catalog. A separate exhaustive recursion keeps the live input rows, the subset of the three words already loaded and the ticks remaining. From a mixed node it considers each unread direct word and every nonconstant signed, unsigned or equality comparison of available operands. Constant comparisons and repeated loads can be removed because they preserve the state. Reading any initially zero scratch address can be replaced by the available literal zero. The recursion rejects budget eight and accepts nine. The unrestricted upper bound of eight thus uses a capability absent from that restricted operation set. The full unrestricted minimum is between seven and eight. [Complete arithmetic program and checked histogram](../lean/EightCycleArithmeticProgram.lean) · [Exact direct-load census](../audits/direct_comparison_eight_cycle.py)
+
 ## Reproducing the finite calculations
 
 The C++ checker also accepts a suite explicitly. These invocations should both return `feasible=false` for the OR construction.
