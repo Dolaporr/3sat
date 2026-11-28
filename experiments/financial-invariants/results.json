@@ -1,0 +1,139 @@
+{
+  "z3": "4.13.3.0",
+  "states_per_mode": 65536,
+  "results": {
+    "reference": {
+      "conservation": "unsat",
+      "isolation": "unsat",
+      "settlement": "unsat"
+    },
+    "lost_credit": {
+      "conservation": {
+        "state": [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ],
+        "actual": [
+          0,
+          0,
+          0
+        ]
+      },
+      "isolation": "unsat",
+      "settlement": {
+        "state": [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ],
+        "actual": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "early_division": {
+      "conservation": "unsat",
+      "isolation": "unsat",
+      "settlement": {
+        "state": [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ],
+        "actual": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "narrow_product": {
+      "conservation": "unsat",
+      "isolation": "unsat",
+      "settlement": {
+        "state": [
+          2,
+          0,
+          0,
+          3,
+          3
+        ],
+        "expected": [
+          0,
+          2,
+          0
+        ],
+        "actual": [
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    "wrong_reserve": {
+      "conservation": {
+        "state": [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ],
+        "actual": [
+          0,
+          1,
+          1
+        ]
+      },
+      "isolation": {
+        "state": [
+          1,
+          0,
+          0,
+          2,
+          2
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ],
+        "actual": [
+          0,
+          1,
+          1
+        ]
+      },
+      "settlement": "unsat"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "percolator": {
+    "program": "EUj4Jj8SY3MpkboazJWLeUMmZjCAwwaUhkAGXZQNfLnB",
+    "programData": "4CY94Z1nQZvTxuiHhTSXJyjPoF7uGMfWEcVkruhKkae6",
+    "programReadSlot": 475059869,
+    "dataReadSlot": 475059887,
+    "deploymentSlot": 475000346,
+    "allocatedPayloadBytes": 160000,
+    "allocatedPayloadSha256": "b22ce24f649f32639c705015e093ca62b966d90e4cb6f4b23ce499a0b90750be"
+  },
+  "matcher": {
+    "program": "GVN3LTDVGRstkxSYzg2Jw8YoguyvgHBTpewK8mEwBBtp",
+    "programData": "7c4avxCM4WhL8HBsse9h1RrKghP6DVNqxxKAS9GFkMaP",
+    "programReadSlot": 475059904,
+    "dataReadSlot": 475059920,
+    "deploymentSlot": 475000389,
+    "allocatedPayloadBytes": 40000,
+    "allocatedPayloadSha256": "f959e3e31173b3c0e642b99a3faaea20ba802bb610d68d782237654690541b0c"
+  },
+  "rewardModule": {
+    "program": "CH9WNijiS9p6bKfSEgpHXujAJuxUJ29rgynZuZst9Utv",
+    "programData": "HvGz1viS3AJHz58frpFVeWKbe4MLUoygn7cEctn1SAoW",
+    "programReadSlot": 475059940,
+    "dataReadSlot": 475059956,
+    "deploymentSlot": 475000375,
+    "allocatedPayloadBytes": 40000,
+    "allocatedPayloadSha256": "804335cb54a8c38f1f8cb010bf3e13b93e171bd43836199c80c44c3fc29974bc"
+  },
+  "oracleAdapter": {
+    "program": "BTJX41YamU8Y74FCcUGMGbjxwamrc2artBUvViF9Tyoz",
+    "programData": "BqLjgyugWit6noj6xx6d9bDkHwWQLpuKKrTx87EcKG35",
+    "programReadSlot": 475059986,
+    "dataReadSlot": 475060003,
+    "deploymentSlot": 475000360,
+    "allocatedPayloadBytes": 40000,
+    "allocatedPayloadSha256": "24f95b54c7e2fefb9457ac6daaa179157f8d1ad7e3a370d46875c3a3b5122776"
+  }
+}

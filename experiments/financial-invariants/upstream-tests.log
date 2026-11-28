@@ -1,0 +1,117 @@
+✔ createMarket: rewardBps > 0 requires a non-default rewardRecipient (9.064133ms)
+✔ createMarket: valid inputs keep their exact byte layout (100 B without reward, 140 B with) (10.308735ms)
+✔ rewardInit: quoteVault / targetEscrow / burnSink must be pairwise distinct (7.746074ms)
+✔ rewardInit: valid inputs keep their layout (12 keys burn, 13 keys dead-sink; burnSink ignored in burnMode 0) (19.36135ms)
+✔ adapterInit: quoteFeedId needs both feedId and a quoteFeed account; ids must be 32 bytes (3.465595ms)
+✔ adapterInit: valid shapes keep their layout (28/60/92 B, 5 or 6 keys) (7.589427ms)
+✔ packed funding survives CreateMarket serialization in each u16 lane (15.122838ms)
+✔ maxAllowedMove is the exact on-chain boundary: +0 accepted, +1 rejected (both directions, all dt) (21.218507ms)
+✔ dt == 1 halves the BPS (floor), not the allowance; bps <= 1 is not halved; dt >= 2 is the full step (0.266063ms)
+✔ regression: the old hard-coded mark*99/100 clamp is off by one at a non-divisible mark (rejected on-chain) (0.305653ms)
+✔ keeper step: far target moves exactly (maxAllowed >> 1) - 1, never stamps the ramp, leaves > 50% funding budget (23.606413ms)
+✔ degenerate tiny allowance (maxAllowed 0..3): documented behaviour (0.466223ms)
+✔ near target is pushed exactly; price stays inside [1, MAX_PRICE]; bad inputs throw (1.392851ms)
+✔ a push computed for dt <= 1 is also accepted if it lands later (dt lower bound is safe) (28.56558ms)
+✔ fuzz invariants (seeded): within [mark-maxAllowed, mark+maxAllowed], toward the target, never overshoots, accepted on-chain model (192.862886ms)
+✔ repeated pushes converge on the target without ever stamping the ramp (0.429554ms)
+✔ createMarket rejects liqFeeBps > mmBps and negative liqFeeBps (95.309876ms)
+✔ refreshLeg requires owner signer iff forceHaircut is true (10.131814ms)
+✔ reward builders: SubmitBid cfg readonly, SettleEpoch mint writable for burn, distinct burnSink for dead-sink (24.029586ms)
+✔ withLegRefresh skips victim portfolio on Liquidate and refreshes only takeover liquidator's other legs (13.965515ms)
+✔ realizeFlatLegs infers mainnet program ID from portfolio account owner (2.916515ms)
+✔ healthy snapshot: exact line format, value = capital + totalLockedMm (2.849387ms)
+✔ BEFORE/AFTER: a free -> locked margin shift with identical total changes the old key but NOT the new key (0.46934ms)
+✔ a real prize move still changes the key (insurance, either portfolio total, status); sub-cent dust does not (0.910433ms)
+✔ closed portfolio (account gone) is CLOSED, not an alert — same as before (0.195058ms)
+✔ validation: wrong owner / size / magic is a loud ALERT in the line and in the key, never garbage (3.955262ms)
+✔ opcodes and error names match Layout.lean / Matcher.lean (2.097195ms)
+✔ sweepSurplus: [20, amount:u64], accounts dex(W) admin(S) mint vault(W) feeVault(W) tokenProgram (7.440118ms)
+✔ claimReward: [21, amount:u64], accounts dex(W) market(W) rewardAuth(S) mint vault(W) destToken(W) tokenProgram (9.025937ms)
+✔ setPortfolioMatcher: [22], accounts portfolio(W) owner(S) [matcherCtx]; null unbinds (2.97631ms)
+✔ tradeWithMatcher k=1: [23, 1, mode, takerIsLong, maxQty:u64, limitPrice:u64] (20 B), single signer = taker (4.497614ms)
+✔ tradeWithMatcher basket: 2 + 18k bytes, markets at 6..6+k-1 (W), extra accounts trailing read-only (14.656113ms)
+✔ tradeWithMatcher rejects bad input before encoding (9.327906ms)
+✔ matcherLegIsBuy mirrors the program's economic direction (Program.lean:2282-2283, Matcher.lean:290) (0.167535ms)
+✔ propAmmInit: [0, paused, n, pad, half:u64@4, impact:u64@12, maxFill:u64@20, ids:u64@28..] accounts ctx(W) owner(S) (1.917399ms)
+✔ propAmmInit / propAmmUpdate reject bad input before encoding (2.882069ms)
+✔ propAmmUpdate: [1, paused, pad2, half:u64@4, impact:u64@12, maxFill:u64@20] (28 B) accounts ctx(W) owner(S) (1.39944ms)
+✔ propAmmQuoteIx: raw 0-signer quote request = what core serializes (32 + 48k B), accounts ctx(W) (1.291225ms)
+✔ parsePropAmmCtx decodes the 272-byte ctx: MRET header, 8 quote slots, params, allowlist (1.718375ms)
+✔ propAmmInit bytes decode back through the program's Init semantics to the same ctx (1.537072ms)
+✔ propAmmQuote: ask >= mark, bid <= mark, half-spread + impact, maxMove clamp, maxFill clamp (4.680594ms)
+✔ propAmmQuote: hedged basket (k >= 2 with a buy AND a sell) halves the half-spread; errors mirror the program (0.816729ms)
+✔ parseRewardCfg / parseEpochState / parseBidReceipt decode every field at its Lean offset (5.559537ms)
+✔ tradeWithMatcherFresh: prepends RefreshLeg for every open leg of the taker AND the LP, single signer (11.431364ms)
+  fixture: 1499 closes 2026-11-27T16:14:00.000Z .. 2026-11-28T17:12:00.000Z; 1-min |move| median 2.42 p99 18.3 max 57.2 bps (brief: 2.4 / 19 / 57)
+  thr  pushes  pushes/day  table  delta   max end-of-minute gap   worst hour
+    2     869         835    839   -0.4%      1.99 bps              54
+    5     385         370    374   -1.0%      4.99 bps              36
+    8     228         219    220   -0.4%      7.96 bps              27
+   10     155         149    152   -2.0%      9.99 bps              25
+   15      87          84     85   -1.6%     14.98 bps              12
+   20      57          55     54    1.5%     19.88 bps              10
+   30      27          26     26   -0.2%     29.98 bps               6
+   50      18          17     19   -8.9%     49.09 bps               4
+  --- slot time 400 ms (nominal); heartbeat at 0.4 x maxStaleness; 2 s poll
+  maxStaleness  ~window  thr  price/day  liveness/day  total/day  SOL/day @5000  SOL/day @10000  heartbeat-only/day  max age (slots)
+           150      60s    5        296          3323       3619        0.01810         0.03619                3600               64
+           150      60s   10         70          3441       3512        0.01756         0.03512                3600               64
+           150      60s   20         10          3474       3484        0.01742         0.03484                3600               64
+           300     120s    5        296          1646       1942        0.00971         0.01942                1800              124
+           300     120s   10         70          1750       1821        0.00910         0.01821                1800              124
+           300     120s   20         10          1780       1790        0.00895         0.01790                1800              124
+           900     360s    5        335           412        748        0.00374         0.00748                 600              364
+           900     360s   10         97           541        638        0.00319         0.00638                 600              364
+           900     360s   20         16           590        607        0.00303         0.00607                 600              364
+          9000    3600s    5        369             2        371        0.00186         0.00371                  60             3600
+          9000    3600s   10        141            18        160        0.00080         0.00160                  60             3600
+          9000    3600s   20         47            42         89        0.00045         0.00089                  60             3600
+  --- slot time 214 ms (measured on mainnet 2026-11-28); heartbeat at 0.4 x maxStaleness; 2 s poll
+  maxStaleness  ~window  thr  price/day  liveness/day  total/day  SOL/day @5000  SOL/day @10000  heartbeat-only/day  max age (slots)
+           150      32s    5        296          6144       6440        0.03220         0.06440                6729               68
+           150      32s   10         70          6318       6388        0.03194         0.06388                6729               68
+           150      32s   20         10          6368       6378        0.03189         0.06378                6729               64
+           300      64s    5        296          3026       3322        0.01661         0.03322                3364              127
+           300      64s   10         70          3150       3220        0.01610         0.03220                3364              127
+           300      64s   20         10          3183       3192        0.01596         0.03192                3364              127
+           900     193s    5        308           936       1244        0.00622         0.01244                1121              362
+           900     193s   10         82          1067       1149        0.00574         0.01149                1121              362
+           900     193s   20         13          1107       1121        0.00560         0.01121                1121              362
+          9000    1926s    5        368            12        381        0.00190         0.00381                 112             3603
+          9000    1926s   10        153            54        207        0.00103         0.00207                 112             3604
+          9000    1926s   20         39            92        132        0.00066         0.00132                 112             3604
+✔ constants: the exported rule set (2.183923ms)
+✔ threshold: no push below it, snap exactly to spot at/above it (both directions) (1.131351ms)
+✔ hysteresis: a push lands ON spot, so noise inside +-threshold around it never re-triggers (no ping-pong, no dribbling) (1.23409ms)
+✔ multi-step: -60 bps = exactly 2 capped ramp-free steps, back to back; +120 bps = 3 steps using the dt rule (0.851556ms)
+✔ catch-up: the remainder of a capped move is pushed even below the threshold, down to the release band (0.355225ms)
+✔ same slot: never push in the slot of the previous push (oracleSameSlot 126) (0.218554ms)
+✔ liveness: push at age >= fraction * maxStaleness even when the gap is tiny or zero; never earlier (0.440976ms)
+✔ no spot: the price never moves; liveness may only HOLD at the caller-approved last good spot (0.316563ms)
+✔ minimum interval: delays only small gaps (<= 2 x threshold); urgent gaps, catch-up and liveness are never delayed (0.458403ms)
+✔ brake: suppresses every price push but keeps liveness (0.704193ms)
+✔ fuzz: every push is accepted on-chain at ANY landing slot >= the read slot, never overshoots, never stamps the ramp (244.182317ms)
+✔ tiny marks: no ramp-free non-zero step exists (maxAllowed 1..3) -> price pushes refused, liveness holds the price (0.496966ms)
+✔ spot guard: two sources must agree; the spot is their midpoint (0.94746ms)
+✔ spot guard: non-finite, out-of-range and stale readings are dropped (1.185597ms)
+✔ spot guard: a single live source is used only for small gaps (0.153158ms)
+✔ spot guard: a wild print needs confirmation on the next poll; an unconfirmed one is dropped (0.427022ms)
+✔ spot guard: sanity bound vs the on-chain mark (wrong market / units) (0.201132ms)
+✔ spot guard: outage hold = last good spot, only inside the safe-drift bound and the hold window (0.749519ms)
+✔ payload parsers: Coinbase Exchange ticker, Kraken ticker, Coinbase v2 spot (0.958711ms)
+✔ source wrapper: never throws, exponential backoff on errors, reset on success (0.614515ms)
+✔ keeper loop (dry, fake RPC): pushes on gap, shadows its own dry pushes, survives RPC errors with the key masked (5.799785ms)
+✔ keeper loop: Resolved / WindDown markets and a wrong oracle key never push (44.337985ms)
+✔ keeper loop: MAX_PUSHES_PER_HOUR brake stops price pushes, keeps liveness, releases after the hour (2.430094ms)
+✔ keeper loop: health code 1 above 0.8 x maxStaleness, 2 when stale, unavailable seconds counted; outage outside the drift bound = no push (0.863948ms)
+✔ keeper loop: liveness heartbeats never consume the brake budget (short-staleness market, > 1 h of heartbeats) (124.341126ms)
+✔ keeper loop: health goes to 3 (blind) when the Market cannot be read, and recovers (1.394904ms)
+✔ REPLAY: ~25 h of real BTC 1-min closes; pushes/day match the measured table and the oracle ends every minute inside the threshold (1056.007896ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2542.465841

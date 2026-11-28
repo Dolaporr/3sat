@@ -1,0 +1,34 @@
+diff --git a/tests/lean/client-guards.test.ts b/tests/lean/client-guards.test.ts
+index c228d83..1783ad6 100644
+--- a/tests/lean/client-guards.test.ts
++++ b/tests/lean/client-guards.test.ts
+@@ -2,7 +2,7 @@
+ import test from "node:test";
+ import assert from "node:assert/strict";
+ import { Keypair, PublicKey } from "@solana/web3.js";
+-import { createMarket, rewardInit, adapterInit, deriveRewAuth, deriveOracleAuth } from "../../src/lean/instructions.js";
++import { packFundingCfg, createMarket, rewardInit, adapterInit, deriveRewAuth, deriveOracleAuth } from "../../src/lean/instructions.js";
+ import { IX, REWARD_IX, ADAPTER_IX, TOKEN_PROGRAM_ID } from "../../src/lean/constants.js";
+ 
+ const pk = () => Keypair.generate().publicKey;
+@@ -142,3 +142,20 @@ test("adapterInit: valid shapes keep their layout (28/60/92 B, 5 or 6 keys)", ()
+   }
+   assert.equal(full.data[3], 2);
+ });
++
++test("packed funding survives CreateMarket serialization in each u16 lane", () => {
++  const cases = [
++    { fields: [100, 500, 100, 1440], hex: "6400f4016400a005" }, // Round 4 manifest
++    { fields: [257, 511, 5, 32769], hex: "0101ff0105000180" }, // distinct lanes, top bit set
++  ];
++  for (const { fields: [baseIntE6, deadbandE6, maxFund8hBps, decaySlots], hex } of cases) {
++    const fundingCfg = packFundingCfg({ baseIntE6, deadbandE6, maxFund8hBps, decaySlots });
++    const accounts = mktBase();
++    for (const reward of [{}, { rewardBps: 1n, rewardRecipient: pk() }]) {
++      const instruction = createMarket(P, {
++        ...accounts, params: { ...accounts.params, ...reward, fundingCfg },
++      });
++      assert.equal(instruction.data.subarray(28, 36).toString("hex"), hex);
++    }
++  }
++});

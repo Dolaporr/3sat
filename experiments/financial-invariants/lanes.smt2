@@ -1,0 +1,8 @@
+(set-logic QF_BV)
+(declare-const base (_ BitVec 16))
+(declare-const db (_ BitVec 16))
+(declare-const cap (_ BitVec 16))
+(declare-const dec (_ BitVec 16))
+(define-fun word () (_ BitVec 64) (bvor (bvor (bvor (bvshl ((_ zero_extend 48) base) (_ bv0 64)) (bvshl ((_ zero_extend 48) db) (_ bv16 64))) (bvshl ((_ zero_extend 48) cap) (_ bv32 64))) (bvshl ((_ zero_extend 48) dec) (_ bv48 64))))
+(assert (not (and (= ((_ extract 15 0) word) base) (= ((_ extract 31 16) word) db) (= ((_ extract 47 32) word) cap) (= ((_ extract 63 48) word) dec))))
+(check-sat)

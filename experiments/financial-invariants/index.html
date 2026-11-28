@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT Lab — Verifying Financial Invariants · 3sat.live</title>
+<style>
+:root{color-scheme:dark;--bg:#051312;--pink:#f2c4c4;--teal:#1fc4b0;--line:#23504a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--pink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}main,nav{width:min(54rem,92%);margin:auto}nav{padding:1.2rem 0;border-bottom:1px solid var(--line);font-family:monospace}a,summary{color:var(--teal)}h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:.4em 0}h2{font-size:1.25rem}p{max-width:70ch}section,details{border-top:1px solid var(--line);padding:1rem 0}label{display:inline-grid;gap:.2em}select,button{font:inherit;padding:.55em .8em;background:#0a2321;color:var(--pink);border:1px solid var(--line);border-radius:3px}button{color:#051312;background:var(--teal);cursor:pointer}form{display:flex;align-items:end;gap:1em;flex-wrap:wrap;margin:1.4em 0}small,code,th,output{font-family:"IBM Plex Mono",monospace}th,td{text-align:left;padding:.4em .7em;border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:0}table{border-collapse:collapse}meter{width:min(20vw,10em);accent-color:var(--teal)}footer{padding:2em 0;color:#bba9a9}
+</style>
+<nav><a href="https://3sat.live">3sat.live</a> / independent experiments</nav><main>
+<small>SAT Lab</small><h1>Verifying financial invariants</h1>
+<p>Can a funding payment go missing while every coin still balances? Choose a settlement rule and a property. The browser checks all 65,536 synthetic inputs for one funding tick.</p>
+<form id="controls"><label>Settlement rule<select id="mode"><option value="reference">Reference rule</option><option value="early_division" selected>Divide too early</option><option value="narrow_product">Narrow product to 3 bits</option><option value="lost_credit">Omit receiver credit</option><option value="wrong_reserve">Flip protected reserve bit</option></select></label>
+<label>Property<select id="prop"><option value="settlement">Exact settlement</option><option value="conservation">Conservation</option><option value="isolation">Market isolation</option></select></label><button>Run check</button></form>
+<section aria-live="polite"><h2 id="headline">Ready to check</h2><p id="detail"></p><div id="ledger"></div></section>
+<details open><summary>Model and bounds</summary><p>Two accounts settle one unsigned funding payment. A third balance belongs to another market. Each balance starts at 0–15. Quantity and mock rate are independently 0–3. The rate has two fractional bits. The specified payment is <code>⌊quantity × rate / 4⌋</code>. Insufficient payer funds or a receiver balance above 15 rejects the whole tick.</p>
+<p>Conservation checks the sum of the three balances. Isolation checks the third balance individually. Exact settlement compares both active balances with the integer specification, including rejected ticks. The narrow-product control discards all but three product bits before division.</p></details>
+<details><summary>What a result establishes</summary><p>The browser enumerates every tuple in payer, receiver, reserve, quantity, rate order and displays the first mismatch. The accompanying Python harness independently asks Z3 for each negated property and replays its least witness. Bounds cover a single tick, one funding direction and a fixed scale. Matching final balances cannot distinguish a rejected tick from an accepted zero payment.</p><p>This independent teaching model omits positions, oracle updates, liquidation, signatures, CPI and token transfers. Percolator’s actual funding calculation and Toly’s worst-case SAT research have different specifications.</p></details>
+<footer>3sat.live · Independent research experiment</footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+function transition(state,mode){
+  const [p,r,s,q,f]=state;
+  let amount=Math.floor(q*f/4);
+  if(mode==='early_division') amount=Math.floor(q/4)*f;
+  if(mode==='narrow_product') amount=Math.floor((q*f%8)/4);
+  if(p<amount||r+amount>15) return [p,r,s];
+  return [p-amount,r+(mode==='lost_credit'?0:amount),mode==='wrong_reserve'&&amount>0?s^1:s];
+}
+function scan(mode,prop){
+  let first=null,count=0;
+  for(let i=0;i<65536;i++){
+    const state=[i>>12,(i>>8)&15,(i>>4)&15,(i>>2)&3,i&3];
+    const actual=transition(state,mode), expected=transition(state,'reference');
+    const ok=prop==='settlement'?actual[0]===expected[0]&&actual[1]===expected[1]:
+      prop==='isolation'?actual[2]===state[2]:actual.reduce((a,b)=>a+b,0)===state[0]+state[1]+state[2];
+    if(!ok){count++;if(!first)first={state,actual,expected};}
+  }
+  return {count,first};
+}
+byId('controls').onsubmit=e=>{
+  e.preventDefault();
+  const {count,first}=scan(byId('mode').value,byId('prop').value);
+  byId('headline').textContent=count?'Counterexample found':'Property holds within these bounds';
+  byId('ledger').replaceChildren();
+  byId('detail').textContent=count?count.toLocaleString()+' of 65,536 inputs violate the property. The first has quantity '+first.state[3]+' and rate '+first.state[4]+'/4.':'All 65,536 one-tick inputs satisfy the selected property.';
+  if(first){
+    const table=document.createElement('table');
+    table.innerHTML='<caption>Least witness · balances in token units</caption><thead><tr><th>Account</th><th>Before</th><th>Expected</th><th>Actual</th></tr></thead>';
+    const body=table.createTBody();
+    ['Payer','Receiver','Protected reserve'].forEach((name,i)=>{
+      const row=body.insertRow();for(const value of [name,first.state[i],first.expected[i],first.actual[i]])row.insertCell().textContent=value;
+    });
+    byId('ledger').append(table);
+  }
+};
+for(const id of ['mode','prop'])byId(id).onchange=()=>{byId('headline').textContent='Ready to check';byId('detail').textContent='';byId('ledger').replaceChildren()};
+</script></html>
