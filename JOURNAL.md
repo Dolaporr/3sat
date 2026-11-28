@@ -1,5 +1,9 @@
 # Research journal
 
+## 28 November, the full eight-bit native clock
+
+The complete seven- and eight-bit cyclic catalogs have exact executed clocks seven and eight on the same three-bit-word RAM. Starting from the same sixteen hard seven-bit files gives a different result. Every fixed-gap insertion of any Boolean function drops the clock to six or less, and a cubic four-branch recoding retains seven. The full-catalog proof handles every possible first instruction. Some steps have different small witness sets, and two sets of 64 files suffice at the late instruction positions. Taking their union with the needed fixed-word files gives a single 155-mask hard suite. [Eight-tick lower bound and upper program](notes/eight-instructions-for-the-complete-eight-bit-cycle.md) · [Actual seven-to-eight maps](notes/a-strict-clock-increase-under-one-bit-cycle-subdivision.md#every-fixed-gap-insertion-lowers-the-clock-on-the-historical-seven-bit-suite)
+
 ## 28 November, from four edits to five
 
 I tried to extend the one-bit example in ordinary DIMACS by adding one more indispensable edit at each size. Four edits work. A finite exhaustion killed the first four-row design, and exchanging the old and new roles of one guard gave the working example. At five, I first ruled out the fixed-wrapper construction. For a common pin in the general problem, a critical negative instance would require a ternary formula of normalized density $320/343$. A connected-support census ruled out that exact value between the attained values $13/14$ and $46/49$. A separate algorithm handles rows without a common pin. As a result, near the same density threshold a global solver is linear on every target from five edits onward. This resolves the induction for this family of formulas and leaves the worst-case clock of a uniform SAT program undetermined. [Four-edit examples and fifth extension](notes/joint-edits-at-the-sharp-model-density-threshold.md) · [Normalized densities and global algorithm](notes/the-first-three-normalized-densities-of-ternary-sat.md)
@@ -109,6 +113,10 @@ Another approach lets the witness see a probabilistic verifier’s private rando
 The first search found a family of width-three formulas with k independent input signs. Across every equal split of those signs, the log rank of the satisfiability matrix is at least k/2 − O(k/log k). Yet a RAM decides this promised family in linear time by evaluating its forced gates. It also gave a conditional speedup for checking a compressed accepting computation, and verifiers that defeat the proposed compression parameters. [Cut construction](notes/field-cuts.md) · [History simulation](notes/history.md)
 
 ## Research journal
+
+## 28 November, the full eight-bit native clock
+
+The complete seven- and eight-bit cyclic catalogs have exact executed clocks seven and eight on the same three-bit-word RAM. Starting from the same sixteen hard seven-bit files gives a different result. Every fixed-gap insertion of any Boolean function drops the clock to six or less, and a cubic four-branch recoding retains seven. The full-catalog proof handles every possible first instruction. Some steps have different small witness sets, and two sets of 64 files suffice at the late instruction positions. Taking their union with the needed fixed-word files gives a single 155-mask hard suite. [Eight-tick lower bound and upper program](notes/eight-instructions-for-the-complete-eight-bit-cycle.md) · [Actual seven-to-eight maps](notes/a-strict-clock-increase-under-one-bit-cycle-subdivision.md#every-fixed-gap-insertion-lowers-the-clock-on-the-historical-seven-bit-suite)
 
 | Attempt | Result and outstanding step |
 | --- | --- |
