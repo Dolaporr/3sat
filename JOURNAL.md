@@ -1,5 +1,9 @@
 # Research journal
 
+## 28 November, would linear-time SAT break an arithmetic compression limit?
+
+For a shared formula with $M>0$ models, polynomial-time SAT would give a deterministic arithmetic code for every model with common width at most $\lceil\log_2 M\rceil+1$. Stockmeyer estimates of prefix counts supply intervals wide enough to contain distinct points on one public binary grid. Requiring the exact optimum on every formula would let a polynomial-time encoder count models exactly, because the code length of a known dummy assignment tests any count threshold. The decoder requires the shared formula. Charging that information leaves the ordinary lossless counting bound intact. [Proof, constants and references](notes/arithmetic-coding-for-the-models-of-a-shared-sat-formula.md)
+
 ## 28 November, can an algebraic successor force more processing on ordinary SAT?
 
 An arbitrary proper 3-SAT core now embeds at linear encoded length in an ordinary DIMACS family with $m=(1/18+o(1))N/w$ marked words. On every base of either verdict, flipping a single bit at any selected word can reverse the answer. Every correct program with $C$ stored instructions executes all $m$ original loads and at least $m-O(C+1)$ numerical instructions to produce their addresses. Appending a link increases the exact multilinear degree of the edit predicate by one on positive cores and two on negative cores, over every field. A fixed program updates both products at constant amortized cost per link. The processing cost of the original SAT core remains open. [Proper DIMACS construction](notes/pivotal-address-generation-around-an-np-complete-core.md)
