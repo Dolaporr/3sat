@@ -6,6 +6,8 @@
 
 ### What is established, and its scope
 
+On ordinary files whose verdict depends on an arbitrary embedded 3-SAT formula, a linear-time deterministic RAM must incur $\Omega(N/\log\log N)$ incorrect predictions of register bits transferred across a fixed memory division, even for a receiver that knows its full private input. On the same run it must make $\Omega(N/w^2)$ loads in addition to loading every record word. A one-bit opposite file has both properties as well. Checking the added clauses takes $O(N)$ work plus at most one call on the embedded core or its simplified encoding. [Theorem, program model, and verification](notes/forced-transfers-on-a-core-sensitive-sat-run.md)
+
 | Result | Scope | Note |
 | --- | --- | --- |
 | Every bounded-fan-in Boolean circuit for 3-SAT has $\Omega(n(\log n)^\sigma)$ gates for some $\sigma>0$. | Circuit size, not RAM time. Rests on the list-distinctness theorem of the 24 November 2026 OpenAI preprint. A RAM decides the same hard files in $\Theta(n/\log n)$ steps. | [Proof and encoding](notes/checking-the-sat-circuit-bound.md) · [RAM clock on those files](notes/scan-time-on-the-dense-list-projection.md) |
