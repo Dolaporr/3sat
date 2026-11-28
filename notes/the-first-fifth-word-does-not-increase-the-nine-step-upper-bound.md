@@ -30,7 +30,7 @@ accept iff x = z
 
 At $z=0$ the second load returns $P$, so the last instruction tests $P=0$. At $z=1$ it returns $Q=0$, and the last instruction rejects. The last three instructions are optimal from this branch if $P,z$ have not been read. At $P=z=0$ changing either one reverses the verdict, so both cells must be read and one comparison is required.
 
-The completed program takes four instructions on 63,488 files, five on 1,536,000 and nine on 497,664. Exactly 118,097 files are satisfiable. These are clocks of the exhibited program. A lower bound matching nine for all correct programs at this length is a separate question.
+The completed program takes four instructions on 63,488 files, five on 1,536,000 and nine on 497,664. Exactly 118,097 files are satisfiable. These are clocks of the exhibited program. The later 67-file argument proves that every correct program takes nine or more on a satisfiable file here. [Exact negative-unit clock](nine-steps-for-the-twenty-first-negative-unit-selector.md)
 
 There is also a variant with a useful restriction property. Let the fifth bit instead enable a new, unconstrained disjunct $x_{11}$ when it is one. On the exceptional branch load $P$, load the bit and accept iff $P<z$ in unsigned order. Both complete programs have the same clock distribution. In this variant the restriction $z=0$ leaves every predecessor memory cell and every zero-initialized scratch cell with its previous value. Any lower bound already proved for the full 20-bit four-word input at the same width therefore transfers immediately to this 21-bit variant. For the negative-unit convention the preserving value is one, changing the initial contents of address 4.
 

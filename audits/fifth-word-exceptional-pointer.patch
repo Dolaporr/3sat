@@ -1,0 +1,34 @@
+--- a/two_alu_indirect_leaf_census.cpp
++++ b/two_alu_indirect_leaf_census.cpp
+@@ -98,6 +98,11 @@
+ }
+ Word lookup(const Reg &lanes, const Word &key) {
+   Word out{};
++  // The fifth cell is one only on the sentinel negative. Each lane has access
++  // to all four input columns, even when particular registers are not live.
++  const Mask sentinel = equal(lanes[16],lanes[0],all) & equal(lanes[17],lanes[0],all)
++                      & equal(lanes[18],lanes[45],all) & equal(lanes[19],lanes[45],all);
++  out[0] = sentinel & equal(key,lanes[4],all);
+   for (int j = 0; j < 4; ++j) {
+     Mask hit = equal(key, lanes[j], all);
+     for (int b = 0; b < 5; ++b)
+@@ -276,6 +281,10 @@
+       if (std::popcount(fresh) < minimum_support)
+         continue;
+     }
++    // At least one computed fresh-load address must be four on the sentinel.
++    const bool first_hits_four = (access & 1) &&
++        (equal(initial[1][20],initial[1][4],all) & Mask(1));
++    if (!(access & 2) && !first_hits_four) continue;
+     ++fresh_first;
+     // Within a fixed full first gate, a negative fast answer depends only on
+     // the second result's fast table, which also determines its indirect read.
+@@ -286,6 +295,8 @@
+       FastTable key;
+       for (int i = 0; i < quick; ++i)
+         key.val[i] = eval(initial[i], second_op);
++      if (!first_hits_four &&
++          !(equal(key.val[1],initial[1][4],all) & Mask(1))) continue;
+       if (no_candidate.contains(key))
+         continue;
+       ++states;
