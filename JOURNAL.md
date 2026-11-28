@@ -1,5 +1,13 @@
 # Research journal
 
+## 28 November, what the LuminaBench link changes
+
+Ayre's lifted zero-sum theorem gives an exact limit on how many selectors a satisfiable proper DIMACS file can conceal from a reader supplied with two low modular sums. I checked the stronger test in which the reader can also ask two chosen XORs for free. The sharp possible number of unread selectors rises from $4q-4$ to $8q-4$. The proof records the queries on an actual execution, builds disjoint small edits whose binary labels cancel, and changes the verdict while preserving every observed value. The general lower bound and the signed-axis sharpness example were checked using the pinned upstream proof. The encoded-length result is of input-scan order. Li, Ling, Sun and Zhu's Theorem 1.2(ii) already gives a related doubling argument. [Proof, prior work and reproducible checks](notes/two-adaptive-parities-on-modular-sat-files.md)
+
+I also tested LuminaBench's graph blow-up idea on ordinary 3-CNF. Replacing every proper ternary clause by its full product of $t$ variable clones multiplies the minimum number of violated clauses by exactly $t^3$, as is also implied by the published Max-CSP framework. Even under arbitrary unit pins, the expanded SAT decision reduces to the original set of variables. [Sharp clause-deletion count, quotient and prior work](notes/quotient-of-a-pinned-clause-blowup.md)
+
+For the finite RAM induction I tested every fixed gap and every two-endpoint Boolean rule at eight bits. All sixteen verdict-preserving transformations admit an eight-step program at nine bits. The last case was XOR at gap five. Deferring the tail load made eight steps possible. Arbitrary context-dependent insertion at the wraparound gap admits seven. [Full table and Lean replay](notes/local-insertions-at-the-four-bit-word-boundary.md)
+
 ## 28 November, an algebraic transfer tested one step farther
 
 After proving eight ticks on the complete eight-bit catalog, I tested the image of the complete seven-bit catalog under a single XOR insertion. A proof on the ambient eight-bit cube cannot establish a lower bound on this subset. Exact continuation searches on the subset exclude every seven-tick program. A direct-load/comparison tree attains eight. Repeating the experiment at nine bits gave a program of at most eight instructions for every image, including when starting from all 256 eight-bit inputs. Keeping only the original six-bit inputs gives another failure of inheritance, with exact clocks 6, 7, 7 over two insertions. [XOR map and checked obstruction to iteration](notes/the-xor-insertion-raises-the-seven-bit-native-clock-and-stops-at-nine.md) · [Alternative degree-five path substitution](notes/a-degree-five-block-rule-raises-the-complete-seven-bit-clock.md)
