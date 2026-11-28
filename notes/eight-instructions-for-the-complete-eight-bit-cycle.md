@@ -39,4 +39,6 @@ The union of the three fixed-word fibers and the two suffix test sets contains 1
 
 The [Lean upper program](../lean/EightCycleArithmeticProgram.lean) verifies all 256 verdicts and charges every executed operation. It takes seven ticks on 69 masks and eight ticks on the remaining 187. The lower bound above is a computer-assisted proof with C++ and Python replays. If attention is restricted to direct loads and comparisons, an independent exhaustive recursion rejects eight ticks and accepts nine. [Direct-load and comparison census](../audits/direct_comparison_eight_cycle.py)
 
+A [degree-five polynomial substitution](a-degree-five-block-rule-raises-the-complete-seven-bit-clock.md) carries the full seven-bit catalog to an actual 128-row subset of exact clock eight. It also preserves the two path endpoints whenever its internal edges are covered.
+
 The complete clocks at two through eight selector bits are therefore $3,4,4,6,6,7,8$. This is compatible with the uniform program that decides arbitrary-length cycles in a constant number of operations per packed word. The calculation supplies neither an unbounded increase per physical input bit nor a superlinear time lower bound for ordinary SAT.
