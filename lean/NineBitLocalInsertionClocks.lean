@@ -651,4 +651,62 @@ theorem three_easy_images_cover_all_512 :
       let x := removeInserted y (j.val+2)
       x < 256 ∧ selectedImage x j = y.val) := by native_decide
 
+/-- Explicit upper bounds for the two pinned-tail continuation problems. -/
+private def tail0Program : Tree :=
+  br .ult (lit 11) x
+    (br .eq (lit 13) x
+      (br .ult (.alu .urem (.lit 12) .y) (.alu .add (.lit 6) .y) no yes)
+      (br .ult (lit 11) y
+        (br .ult (lit 14) x
+          (br .ult (lit 12) y yes no) no)
+        (br .eq (.alu .bor (.lit 5) .y) x yes no)))
+    (br .slt (lit 4) x
+      (br .ult (lit 12) y
+        (br .eq (lit 6) x no
+          (br .eq (lit 14) y no yes))
+        (br .eq (lit 11) y
+          (br .eq (lit 6) x no yes) no))
+      (br .ult (lit 11) y
+        (br .ult (lit 10) x
+          (br .ult (lit 12) y yes no) no)
+        (br .ult y x
+          (br .ult (lit 9) y yes no)
+          (br .ult (lit 10) x yes no))))
+
+theorem pinned_tail_0_within_five : ready false tail0Program ∧
+    ∀ i : Fin 256, let f := i.val + 0
+      (run f tail0Program).1 = cover 9 f ∧ (run f tail0Program).2 ≤ 5 := by
+  native_decide
+
+private def tail1Program : Tree :=
+  br .slt x y
+    (br .slt (lit 11) x
+      (br .slt (lit 4) x
+        (br .ult (lit 6) y yes no)
+        (br .ult (lit 4) y
+          (br .ult (lit 12) x yes no) no))
+      (br .ult (lit 9) x
+        (br .ult (lit 4) y
+          (br .eq (lit 12) y no yes) no) no))
+    (br .ult (lit 10) x
+      (br .ult (lit 9) y
+        (br .eq (lit 12) y no
+          (br .eq (lit 12) x no yes)) no)
+      (br .ult (lit 9) y
+        (br .ult x (.alu .rol (.lit 10) .y) no yes)
+        (br .slt (lit 6) (.alu .bor (.lit 2) .y) yes no)))
+
+theorem pinned_tail_1_within_five : ready false tail1Program ∧
+    ∀ i : Fin 256, let f := i.val + 256
+      (run f tail1Program).1 = cover 9 f ∧ (run f tail1Program).2 ≤ 5 := by
+  native_decide
+
+/-- Load the tail and dispatch after the two initial raw nibble loads. -/
+private def tailFirstProgram := Tree.loadZ (br .eq z (lit 0) tail0Program tail1Program)
+
+theorem tail_first_within_nine : ready false tailFirstProgram ∧
+    ∀ f : Fin 512, (run f tailFirstProgram).1 = cover 9 f ∧
+      2 + (run f tailFirstProgram).2 ≤ 9 := by
+  native_decide
+
 end NineBitLocalInsertionClocks
