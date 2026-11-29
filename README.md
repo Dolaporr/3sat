@@ -1,10 +1,12 @@
 # How fast can a deterministic RAM decide SAT?
 
-## Status (28 November 2026)
+## Status (29 November 2026)
 
 **The question is open.** Nothing in this repository proves that explicit SAT needs more than linear time on a logarithmic-word RAM with unrestricted workspace, and nothing here proves the quadratic or cubic exclusions either. Every lower bound recorded below is for a different model, is conditional, is finite, or is of the same order as one packed scan of the input. The test for what counts as progress is fixed in [research-steering.md](research-steering.md#what-counts-as-progress-on-the-lower-bound).
 
 ### What is established, and its scope
+
+On an ordinary SAT family carrying an arbitrary core, I obtained a sharp limit on the proposed arithmetic-compression argument. The input has two separately chosen $m$-bit portions with $m=\Theta(N)$. Even if each of two decoders knows a different entire portion, their average code length for the execution plus the logarithmic cost of the events combining the portions must reach $m/2-o(m)$ with probability tending to one. A linear-time computation of the added clauses attains $m/2+o(m)$ with the core verdict fixed. In the same family each algebraic block extension raises the number of parity constraints certifying the verdict on every input. For every fixed core, a globally correct solver checks the entire canonical family in $O(N/w)$ native instructions, including the file syntax. [Coding theorem, matching lookup and verification](notes/what-a-compressed-sat-trace-must-account-for.md) · [Exact certificate and induction](notes/affine-certificates-for-a-dense-sat-verdict.md)
 
 On ordinary files whose verdict depends on an arbitrary embedded 3-SAT formula, a linear-time deterministic RAM must incur $\Omega(N/\log\log N)$ incorrect predictions of register bits transferred across a fixed memory division, even for a receiver that knows its full private input. On the same run it must make $\Omega(N/w^2)$ loads in addition to loading every record word. A one-bit opposite file has both properties as well. Checking the added clauses takes $O(N)$ work plus at most one call on the embedded core or its simplified encoding. [Theorem, program model, and verification](notes/forced-transfers-on-a-core-sensitive-sat-run.md)
 
