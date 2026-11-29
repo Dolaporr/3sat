@@ -7,12 +7,20 @@ STOREs execute on the cycle. The entry point, branch tests, exit times and
 order of the four data sites are arbitrary within these schedules.
 
 **Proposition (standard width, every running time).** No such machine decides
-ordinary DIMACS 3-SAT under either of these operand restrictions.
+ordinary DIMACS 3-SAT under any of the three operand restrictions below.
 
 1. Each STORE has an address fixed at the given input length. Its payload is
    arbitrary, including the current cursor.
 2. Both STOREs address through x. Their payloads are two marker words fixed
    at the given length. Their full addresses may change at each execution.
+3. One STORE writes a fixed marker u through x, and the other writes a fixed
+   marker v to a fixed scratch address c. The markers and c can depend on the
+   public length. The finite part of this case is checked by two encodings below.
+
+The upstream journal at revision `216048ab17d652975d540012aa21f96c09c6c9bb`
+reports a [whole-class exclusion for ASSL](excluding-one-load-two-store-assl-class.md).
+The operand result here applies in particular to the two still-open schedules
+ALSS and ASLS. It makes no change to the whole-class tally.
 
 **Proof.** Use the satisfiable [mod-8 compulsory-read base, Lemma 1](mod-eight-one-site-trap-and-excluding-pre-store.md).
 Initially every memory word is zero modulo eight. A long interval of consecutive
@@ -34,16 +42,31 @@ the cursor is unchanged or negated modulo eight. Neither STORE modifies x or
 p. The next LOAD is consequently in the same exterior orbit and also returns
 zero modulo eight. Induction traps every remaining LOAD there. This works at
 any initial phase, for finite prefixes, for divergence, and when a branch exits
-between the LOAD and arithmetic site. Since E meets at most three of the five
-orbits, the trace misses a whole residue orbit even after that last possible
+between the LOAD and arithmetic site. In cases 1 and 2, E meets at most three of the five
+orbits, so the trace misses a whole residue orbit even after that last possible
 escape.
+
+For case 3, classify writes by payload as well as address. Use residues mod 8.
+Every reply is zero, u or v. A reply u can originate from an indirect write
+only at an address in {0,u,v}, while a reply v from the fixed STORE requires
+p=c. Allow zero everywhere and take the union when residues or writes overlap.
+The first LOAD address is zero even on partial entry: the registers start at
+zero, and any arithmetic executed before the first LOAD maps (0,0) to zero.
+These facts give an eight-vertex directed graph for each (u,v,c,update).
+Keep the pair (cursor, mask of residues already loaded) and close it under the
+stated transitions from (0,{0}). All 1,536 graphs terminate this computation
+after at most 2,048 distinct states each. The largest mask sizes across the
+512 marker/address choices are 5 for p+x, 4 for p−x and 7 for x−p.
+Thus each individual trace misses some address residue. The choice of missed
+residue can depend on the trace. The independent SMT check below tests exactly
+the existence of an all-residue walk and returns unsatisfiable.
 
 On a sufficiently long base choose a sensitive word of a missed residue.
 Editing that word gives identical branches and LOAD replies, by induction on
 executed instructions. A STORE to the edited address before its first read
 merely erases the difference. Thus a halting run gives equal verdicts on an
 opposite-verdict pair; a divergent base run already fails. This proves the
-operand exclusion. Each entire control class still has other operands.
+operand exclusion. This concludes the proof for all three restrictions.
 
 **Exact bound for the abstraction.** For a modulus m dividing the machine
 word range, allow any first LOAD residue and any reply in Z/m at a site in E,
@@ -64,12 +87,25 @@ the proposition to four independent exceptional orbits. A STORE through x
 with the changing cursor as payload also breaks the two-marker palette
 argument; the proposition leaves that case open.
 
+**Independent symbolic check for case 3.** Generate the problem with
+`python3 audits/six_slot_store_orbits_smt.py | z3 -in`. The expected answers
+are `sat` for an unrestricted-reply control and `unsat` for the claimed row.
+Instead of tracking masks, this encoding solves each cursor update backwards
+for the required reply and takes the reflexive transitive closure of the
+allowed edges. A walk from zero visiting every vertex requires reachability
+from zero and comparability of each vertex pair by reachability. These
+conditions also suffice: the strongly connected components form a chain in
+the reachability order, and each can be toured before leaving for the next.
+The two encodings share neither search code nor transition implementation.
+
 **Replay.** Run `python3 audits/six_slot_store_orbits.py` on Python 3.10+.
 It explores (cursor, visited set) to a fixed point for all 256 exceptional sets
 and three fixed updates modulo eight, checking the sharp formula 768 times.
 It also interprets the two-marker machines until complete state repetition at
 two toy widths, on a deterministic mod-8 base for each width, varying every
 instruction permutation, both markers independently from 0 through 7, and
-all three updates (9,216 runs). Unconditional continuation includes every
+all three updates (9,216 runs). The mixed case adds 36,864 concrete width-four runs over the 24 permutations,
+three updates and 512 settings of u, v and c in 0 through 7.
+Unconditional continuation includes every
 prefix selected by branch exits. The toy runs check the implementation.
 The unbounded DIMACS conclusion follows from the proof and the cited base.
