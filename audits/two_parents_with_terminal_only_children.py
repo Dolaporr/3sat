@@ -29,6 +29,7 @@ def rank(scopes, available):
 
 def main():
     descriptions = Counter()
+    omitted_old_name = 0
     for parents in parent_sets():
         v = max(abs(x) for row in parents for x in row)
         full, lit, triples = falsity_tables(v)
@@ -70,10 +71,11 @@ def main():
                             (*row, -v-1) for row, _ in other_side]
                         scopes = [set(map(abs, r)) for r in children]
                         if set.union(*scopes) != set(range(1, v + 2)):
-                            continue
+                            omitted_old_name += 1
                         descriptions[len(parents), n_fixed] += 1
                         for available in independent:
                             assert rank(scopes, available | {v+1}) == len(available) + 1
+    assert omitted_old_name == 0
     assert descriptions == {(1, 0): 6, (2, 0): 12, (2, 1): 120}
     print("rank gain for every old independent terminal set:", dict(descriptions))
 
