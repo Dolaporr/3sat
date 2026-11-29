@@ -1,5 +1,11 @@
 # Research journal
 
+## 29 November, growing a circuit from a fixed SAT seed
+
+Starting from one fixed satisfiable proper 3-CNF, a finite set of projection-preserving steps adds exactly one row and one variable per step. An optional sign change on one inherited literal in a newly created clause suffices to encode every fan-in-two circuit's satisfiability in linearly many clauses. The gate clauses and their descendants survive every matching autarky. The honest growth and all single-row deletion checks were replayed, and the final signed circuits were compared with independent SAT search. This supplies a one-step growth rule with a computationally universal descendant family. The proof gives no inequality comparing the running times of a fixed RAM on two successive sizes. [Growth grammar and circuit reduction](notes/a-fixed-balanced-expansion-menu-can-program-circuit-sat.md) · [One sign change at birth and preservation of gate clauses](notes/one-birth-edit-per-step-in-the-programmable-sat-history.md)
+
+With all terminal names taken from the local parents and every new row essential to the projected predicate, no move using at most two parents increases matching deficiency in any surrounding formula. Three parents already suffice for a positive increase, with two signed isomorphism classes when all four new rows contain the fresh pivot. [Precise local hypotheses and finite classifications](notes/the-smallest-projectively-essential-matching-loss.md)
+
 ## 29 November, computational content on the sign layouts
 
 At every fixed return distance $d$, deciding SAT after exactly $d$ distinguished sign flips can encode monotone circuit value. This promise is P-complete under logspace reductions and has a linear encoded-time serial solver. If each row can instead change any one of its signs, one common center for each unsigned source layout encodes all signings of an arbitrary proper 3-CNF with linear encoded size. The two types of allowed input edits have distinct proven characterizations. [Promise definitions, reductions and tests](notes/circuit-value-and-arbitrary-signs-at-a-maximally-pivotal-center.md)
