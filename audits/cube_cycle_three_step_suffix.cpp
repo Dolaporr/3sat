@@ -567,4 +567,5 @@ int main(int argc, char **argv) {
   }
   cout << "No decision tree in three native instructions. Terminal checks "
        << terminals << "\n";
+  return 0;
 }
