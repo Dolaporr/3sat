@@ -1,0 +1,241 @@
+{
+  "axiom_dependencies": {
+    "SixSlotInformation.completeAgreement": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotInformation.markerLasso": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotInformation.overwrite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotInformation.overwritePrefix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotInformation.reverseAligned": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "counterexample_traces": [
+    {
+      "counts": {
+        "A": 7,
+        "B": 7,
+        "C": 7,
+        "L": 7,
+        "P": 7,
+        "X": 7
+      },
+      "cycle_cursor": 497323236409786642155382248146820840100456150797347717440463976893159497012533375533050,
+      "cycle_instruction_period": 6,
+      "cycle_load_period": 1,
+      "cycle_raw": 1,
+      "cycle_start_step": 37,
+      "cycle_write_cells": 6,
+      "edit": 32,
+      "edit_first_load": null,
+      "edit_first_store": null,
+      "edit_original_read": null,
+      "event_examples": [
+        [
+          1,
+          0,
+          "L",
+          0,
+          0,
+          0,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408
+        ],
+        [
+          2,
+          1,
+          "B",
+          0,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          false
+        ],
+        [
+          3,
+          2,
+          "P",
+          0,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          0,
+          1
+        ],
+        [
+          4,
+          3,
+          "A",
+          0,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671401
+        ],
+        [
+          5,
+          4,
+          "C",
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671401,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          false
+        ],
+        [
+          6,
+          5,
+          "X",
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671401,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671408,
+          93613785677136309111601364357048628724791746032441923282910867372227907983986703671401
+        ],
+        [
+          42,
+          5,
+          "X",
+          497323236409786642155382248146820840100456150797347717440463976893159497012533375533050,
+          1,
+          1,
+          497323236409786642155382248146820840100456150797347717440463976893159497012533375533050
+        ]
+      ],
+      "event_stream_sha256": "196c81607ca897a2aec1ed09256b5e12906029b07f902caf12c1bcf7aa22bb5f",
+      "marker_fixed_law": true,
+      "original_read_count": 4,
+      "payload": "c/p",
+      "preempted_count": 2,
+      "residues": {
+        "0": 1,
+        "1": 2,
+        "2": 5
+      },
+      "rule": "x-c",
+      "status": "matched_complete_state_cycle",
+      "working_dependency_count": 4
+    }
+  ],
+  "execution_order": {
+    "alssPX": "LPXA",
+    "alssXP": "LXPA",
+    "aslsLSAS": "LPAX",
+    "aslsSLSA": "XLPA"
+  },
+  "final_evidence_classification": {
+    "basis": "conditional certificates",
+    "status": "open"
+  },
+  "invariant_candidates": [
+    {
+      "id": "conditional_information",
+      "lean_theorem": "SixSlotInformation.markerLasso",
+      "scope": "conditional",
+      "status": "lean_verified"
+    }
+  ],
+  "lean_theorems": [
+    "SixSlotInformation.reverseAligned",
+    "SixSlotInformation.overwritePrefix",
+    "SixSlotInformation.completeAgreement",
+    "SixSlotInformation.overwrite",
+    "SixSlotInformation.markerLasso"
+  ],
+  "machine_spec": {
+    "input": "upstream same-length mod-8 DIMACS edit",
+    "width": 288,
+    "width_general_lemmas": true
+  },
+  "operand_keys": [
+    [
+      "alssPX",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "alssPX",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ],
+    [
+      "alssXP",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "alssXP",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ],
+    [
+      "asls",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "asls",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ]
+  ],
+  "rejected_conjectures": [
+    {
+      "basis": "Batch 6 p/c width-3 witnesses",
+      "id": "reaching_address_implies_original_read"
+    }
+  ],
+  "reproduction_commands": [
+    "python3 audits/alss_asls_engine/run_information.py UPSTREAM --lean LEAN --output OUTPUT"
+  ],
+  "schema_version": 2,
+  "search_bounds": {
+    "native_steps": 12288,
+    "paired_widths": [
+      8,
+      16,
+      288
+    ]
+  },
+  "solver_status": [
+    {
+      "seconds": 2.96118,
+      "status": "unsat",
+      "width": 8,
+      "z3": "4.13.3.0"
+    },
+    {
+      "seconds": 7.01798,
+      "status": "unknown",
+      "width": 16,
+      "z3": "4.13.3.0"
+    },
+    {
+      "seconds": 7.02197,
+      "status": "unknown",
+      "width": 288,
+      "z3": "4.13.3.0"
+    }
+  ],
+  "upstream_revision": "46f3ec8c42e4d50c97b61e32d0b712bd01e2abbf"
+}

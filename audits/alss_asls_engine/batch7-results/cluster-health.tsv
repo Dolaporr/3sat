@@ -1,0 +1,19 @@
+rule	payload	open_entries	classification	min_loads_w3_w4	native_pair	batch7
+x-p	c/c	6	carried forward	-	-	conditional parameter audit
+x-p	c/p	6	carried forward	-	-	conditional parameter audit
+p+x	c/c	6	carried forward	13	-	conditional parameter audit
+p+x	c/p	6	carried forward	14	-	conditional parameter audit
+p+x	c/x	6	carried forward	13	-	conditional parameter audit
+p-x	c/c	6	carried forward	14	-	conditional parameter audit
+p-x	c/p	6	carried forward	14	-	conditional parameter audit
+p-x	c/x	6	carried forward	14	-	conditional parameter audit
+p-x	p/c	4	carried forward	254	-	conditional parameter audit
+p+x	p/c	4	carried forward	26	-	conditional parameter audit
+x+c	c/p	6	open; conditional Lean proof	20/20	lasso	matched_complete_state_cycle
+x+c	p/c	6	open; conditional Lean proof	24/24	finite	matched_prefix
+x+c	p/p	6	open; conditional Lean proof	20/20	finite	distinguished
+x+c	p/x	6	open; conditional Lean proof	29/29	finite	distinguished
+x-c	c/p	6	open; conditional Lean proof	20/20	lasso	matched_complete_state_cycle
+x-c	p/c	6	open; conditional Lean proof	24/24	finite	matched_prefix
+x-c	p/p	6	open; conditional Lean proof	20/20	finite	matched_prefix
+x-c	p/x	6	open; conditional Lean proof	29/29	finite	matched_prefix
