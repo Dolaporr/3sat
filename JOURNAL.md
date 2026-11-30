@@ -1,5 +1,9 @@
 # Research journal
 
+## 30 November, Moonshot #3 deep dive: external-memory / cache-hierarchy I/O lower bounds and expander disk-block boundary amplification
+
+Extended Moonshot #3 to the External-Memory / Cache-Hierarchy RAM model (fast cache $M_{\text{fast}}$ with free internal random access, slow disk block size $B_{\text{blk}}$). Formalized in pure Lean 4 (`ExternalMemoryExpanderRamLowerBound.lean`, zero `sorry`, zero warnings, zero axioms) and audited (`external_memory_expander_ram_audit.py`, all 2 checks passed): (1) proved Hong–Kung / Aggarwal–Vitter epoch I/O lower bounds (`epoch_io_lower_bound`, `cache_epoch_bandwidth_bound`); (2) proved `expander_disk_block_boundary_amplification` ($\alpha_{\text{num}} N \le 2 \alpha_{\text{den}} \cdot \mathrm{interBlockEdges}$ across *every* disk layout, defeating contiguous block locality); and (3) proved `external_memory_multicut_io_lower_bound`. [External-memory I/O expander RAM bounds](notes/external-memory-io-expander-ram-lower-bounds.md)
+
 ## 30 November, Moonshot #2 deep dive: cubic Tribonacci ($1.85^d \ll 2^d$) and general degree-$r$ disjoint $\mathbb{F}_2$ monomial branching
 
 Attacked the algebraic degree-$\ge 3$ barrier of Moonshot #2. Formalized in pure Lean 4 (`DegreeRMonomialBranchingSat.lean`, zero `sorry`, zero warnings, zero axioms) and audited (`degree_r_monomial_branching_audit.py`, all 2 checks passed): (1) proved exact cubic 3-way disjoint decomposition `cubic_monomial_zero_3way_decomp` and the exact integer Tribonacci bound `tribonacci_le_pow_37_20` ($20^d T(d) \le 37^d \implies T(d) \le 1.85^d \ll 2^d$, working cubic solver audited 25/25 exact against brute force at $\mathrm{MC} = 1.33 n$); and (2) proved `degree_r_monomial_zero_disjoint_decomp`, `firstFalseAt_unique`, and `degree_r_block_strict_speedup` ($(2^r - 1)^k < 2^{r k}$ for every fixed degree $r$). [Cubic & degree-r Tribonacci Circuit-SAT](notes/degree-r-monomial-tribonacci-circuit-sat.md)
