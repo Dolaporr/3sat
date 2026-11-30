@@ -31,20 +31,21 @@ THEOREMS = (
 )
 
 
-def lake_build(upstream, lake):
+def lake_build(upstream, lake, *, extra_modules=(), theorems=THEOREMS, batch=10):
     lean = lake.with_name("lean")
     version = subprocess.check_output([lean, "--version"], text=True)
     assert "(version 4.19.0," in version
-    with TemporaryDirectory(prefix="alss-batch10-lake-") as tmp:
+    local_modules = LOCAL_MODULES + extra_modules
+    with TemporaryDirectory(prefix=f"alss-batch{batch}-lake-") as tmp:
         work = Path(tmp)
         for source, modules in ((upstream / "lean", UPSTREAM_MODULES),
-                                (HERE, LOCAL_MODULES)):
+                                (HERE, local_modules)):
             for name in modules:
                 copyfile(source / f"{name}.lean", work / f"{name}.lean")
-        roots = json.dumps(UPSTREAM_MODULES + LOCAL_MODULES)
+        roots = json.dumps(UPSTREAM_MODULES + local_modules)
         (work / "lean-toolchain").write_text("leanprover/lean4:v4.19.0\n")
         (work / "lakefile.toml").write_text(
-            'name = "Batch10"\ndefaultTargets = ["CarryBridge"]\n\n'
+            f'name = "Batch{batch}"\ndefaultTargets = ["CarryBridge"]\n\n'
             '[[lean_lib]]\nname = "CarryBridge"\n'
             f'roots = {roots}\nleanOptions = {{ warningAsError = true }}\n'
         )
@@ -55,7 +56,7 @@ def lake_build(upstream, lake):
         if result.returncode:
             raise RuntimeError(log)
     deps = {}
-    for theorem in THEOREMS:
+    for theorem in theorems:
         prefix = f"'SixSlotNativeCarry.{theorem}'"
         assert prefix in log, theorem
         match = re.search(re.escape(prefix) + r" depends on axioms:\s*\[([^\]]*)\]", log)
@@ -63,7 +64,7 @@ def lake_build(upstream, lake):
     assert "sorryAx" not in log and set().union(*map(set, deps.values())) <= {
         "propext", "Quot.sound", "Classical.choice"
     }
-    return log + "Batch 10 build passed: 0 sorrys, 0 custom axioms\n", deps
+    return log + f"Batch {batch} build passed: 0 sorrys, 0 custom axioms\n", deps
 
 
 def carry_prefix(trace, q, k):

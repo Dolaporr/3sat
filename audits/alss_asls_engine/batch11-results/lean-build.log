@@ -1,0 +1,70 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+$ lake build
+info: Batch11: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/13] Built LangtonsAntArithRefinement
+✔ [3/13] Built NativeBandWidthSimulation
+ℹ [4/13] Built ZeroMarkerCarry
+info: ././././ZeroMarkerCarry.lean:174:0: 'SixSlotZeroMarkerCarry.initializeExterior' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroMarkerCarry.lean:175:0: 'SixSlotZeroMarkerCarry.exteriorHorizon' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroMarkerCarry.lean:176:0: 'SixSlotZeroMarkerCarry.noOutsideLoad' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroMarkerCarry.lean:177:0: 'SixSlotZeroMarkerCarry.overflow' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroMarkerCarry.lean:178:0: 'SixSlotZeroMarkerCarry.budgetExact' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroMarkerCarry.lean:179:0: 'SixSlotZeroMarkerCarry.zeroReply' depends on axioms: [propext]
+info: ././././ZeroMarkerCarry.lean:180:0: 'SixSlotZeroMarkerCarry.selfReply' depends on axioms: [propext, Quot.sound]
+ℹ [5/13] Built ZeroReset
+info: ././././ZeroReset.lean:233:0: 'SixSlotZeroReset.resetIff' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroReset.lean:234:0: 'SixSlotZeroReset.prefixSource' depends on axioms: [propext]
+info: ././././ZeroReset.lean:235:0: 'SixSlotZeroReset.fixedMiss' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroReset.lean:236:0: 'SixSlotZeroReset.resetEntersSink' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroReset.lean:237:0: 'SixSlotZeroReset.allRunDual' depends on axioms: [propext, Quot.sound]
+info: ././././ZeroReset.lean:238:0: 'SixSlotZeroReset.advanceSink' depends on axioms: [propext, Quot.sound]
+ℹ [6/13] Built AddSubPalettes
+info: ././././AddSubPalettes.lean:116:0: 'SixSlotAddSub.cursorLastMiss' depends on axioms: [propext, Quot.sound]
+info: ././././AddSubPalettes.lean:117:0: 'SixSlotAddSub.alignedMarker' depends on axioms: [propext, Quot.sound]
+ℹ [7/13] Built UnaryPalettes
+info: ././././UnaryPalettes.lean:48:0: 'SixSlotUnary.alignedOrbit' depends on axioms: [propext, Quot.sound]
+info: ././././UnaryPalettes.lean:49:0: 'SixSlotUnary.zeroStepPalette' depends on axioms: [propext]
+ℹ [8/13] Built Information
+info: ././././Information.lean:193:0: 'SixSlotInformation.reverseAligned' depends on axioms: [propext, Quot.sound]
+info: ././././Information.lean:194:0: 'SixSlotInformation.rawOverwriteSupport' does not depend on any axioms
+info: ././././Information.lean:195:0: 'SixSlotInformation.overwritePrefix' depends on axioms: [propext, Quot.sound]
+info: ././././Information.lean:196:0: 'SixSlotInformation.completeAgreement' depends on axioms: [propext, Quot.sound]
+info: ././././Information.lean:197:0: 'SixSlotInformation.overwrite' depends on axioms: [propext, Quot.sound]
+info: ././././Information.lean:198:0: 'SixSlotInformation.markerLasso' depends on axioms: [propext, Quot.sound]
+ℹ [9/13] Built NativeCarryBridge
+info: ././././NativeCarryBridge.lean:373:0: 'SixSlotNativeCarry.nativeFits' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryBridge.lean:374:0: 'SixSlotNativeCarry.nativeWidthOfInterval' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryBridge.lean:375:0: 'SixSlotNativeCarry.exponentialInBits' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryBridge.lean:376:0: 'SixSlotNativeCarry.equalNativeRepliesASLS' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryBridge.lean:377:0: 'SixSlotNativeCarry.cursorLastKeepsSelf' depends on axioms: [propext]
+info: ././././NativeCarryBridge.lean:378:0: 'SixSlotNativeCarry.linearCarryBits' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryBridge.lean:379:0: 'SixSlotNativeCarry.equalNativeReplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryBridge.lean:380:0: 'SixSlotNativeCarry.polynomialBelowBudget' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryBridge.lean:381:0: 'SixSlotNativeCarry.noFastOppositeVerdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryBridge.lean:382:0: 'SixSlotNativeCarry.noPolynomialController' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/13] Built NativeCarryWitness
+info: ././././NativeCarryWitness.lean:210:0: 'SixSlotNativeCarry.PaddedWitness.exactWidth' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryWitness.lean:211:0: 'SixSlotNativeCarry.PaddedWitness.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryWitness.lean:212:0: 'SixSlotNativeCarry.PaddedWitness.equalExplicitReplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryWitness.lean:213:0: 'SixSlotNativeCarry.PaddedWitness.positiveCore' does not depend on any axioms
+info: ././././NativeCarryWitness.lean:214:0: 'SixSlotNativeCarry.PaddedWitness.negativeCore' depends on axioms: [propext]
+info: ././././NativeCarryWitness.lean:215:0: 'SixSlotNativeCarry.PaddedWitness.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryWitness.lean:216:0: 'SixSlotNativeCarry.PaddedWitness.noPolynomialDIMACS' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/13] Built NativeDIMACS
+info: ././././NativeDIMACS.lean:318:0: 'SixSlotNativeCarry.NativeDIMACS.scanExtraWhitespace' depends on axioms: [propext, Quot.sound]
+info: ././././NativeDIMACS.lean:319:0: 'SixSlotNativeCarry.NativeDIMACS.parsedPadded' depends on axioms: [propext, Quot.sound]
+info: ././././NativeDIMACS.lean:320:0: 'SixSlotNativeCarry.NativeDIMACS.wordOneDiffers' depends on axioms: [propext, Quot.sound]
+info: ././././NativeDIMACS.lean:321:0: 'SixSlotNativeCarry.NativeDIMACS.paddedSemantics' depends on axioms: [propext, Quot.sound]
+ℹ [12/13] Built NativeCarryRAM
+info: ././././NativeCarryRAM.lean:354:0: 'SixSlotNativeCarry.NativeRAM.sixSlots' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryRAM.lean:355:0: 'SixSlotNativeCarry.NativeRAM.continuingRefines' depends on axioms: [propext]
+info: ././././NativeCarryRAM.lean:356:0: 'SixSlotNativeCarry.NativeRAM.prefixReplay' depends on axioms: [propext]
+info: ././././NativeCarryRAM.lean:357:0: 'SixSlotNativeCarry.NativeRAM.nativePairObservations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryRAM.lean:358:0: 'SixSlotNativeCarry.NativeRAM.executionReplay' depends on axioms: [propext]
+info: ././././NativeCarryRAM.lean:359:0: 'SixSlotNativeCarry.NativeRAM.traceCost' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryRAM.lean:360:0: 'SixSlotNativeCarry.NativeRAM.extractController' depends on axioms: [propext, Quot.sound]
+info: ././././NativeCarryRAM.lean:361:0: 'SixSlotNativeCarry.NativeRAM.nativePairStepBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././NativeCarryRAM.lean:362:0: 'SixSlotNativeCarry.NativeRAM.noPolynomialNativeDIMACS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+Batch 11 build passed: 0 sorrys, 0 custom axioms
