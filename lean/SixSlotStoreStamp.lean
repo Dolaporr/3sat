@@ -1,10 +1,10 @@
-import Std
+import SixSlotResidues
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
 namespace SixSlotStoreStamp
-abbrev R := Fin 8
+open SixSlotResidues
 
 inductive Op | plus | minus | reverse deriving DecidableEq, Repr
 
@@ -60,9 +60,6 @@ theorem fourWalk : walk 7 0 = [0,7,1,6,2,5,3,4] := by decide
 theorem fourCovers : ∀ r : R, r ∈ walk 7 0 := by decide
 
 -- Wrap at the full word range before projecting to the three low bits.
-theorem project (a Q : Nat) (h : 8 ∣ Q) : a % Q % 8 = a % 8 :=
-  Nat.mod_mod_of_dvd _ h
-
 theorem subtractProject (p x Q : Nat) (hx : x ≤ Q) (hQ : 8 ∣ Q) :
     (p + Q - x) % Q % 8 = (p % 8 + 8 - x % 8) % 8 := by
   rw [project _ _ hQ]
@@ -76,8 +73,6 @@ inductive Action (S W : Type)
   | jump (next : S)
   | load (address : Nat) (next : W → S)
   | store (address : Nat) (value : W) (next : S)
-
-def put (m : Nat → W) (a : Nat) (v : W) := fun b => if b = a then v else m b
 
 def memoryOK (m : Nat → Nat) (c v : Nat) : Prop :=
   ∀ a, m a % 8 = 0 ∨ m a % 8 = a % 8 ∨ (a % 8 = c % 8 ∧ m a % 8 = v % 8)

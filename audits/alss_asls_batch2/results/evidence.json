@@ -1,0 +1,87 @@
+{
+  "upstream": "5224727a56617baf2268d27d8aa1c0cb0b193d59",
+  "research_base": "43b3a9a8b21a2d9be6c9da581883b1aa90b09b5b",
+  "command": "python3 audits/alss_asls_batch2/run.py UPSTREAM --lean LEAN --output OUTPUT",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "z3": "4.13.3.0",
+  "cluster_count": 19,
+  "entries": 114,
+  "exhaustive_sparse_toy_cases": 52992,
+  "width_and_support_scope": "width 3 all zero; width 4 zero or one nonzero word, three cyclic orders, all entries and independent markers, at most 32 LOADs",
+  "selected_cluster": [
+    "x-p",
+    "c/c"
+  ],
+  "tied_sparse_cases_without_all_residue_trace": 3360,
+  "upstream_status": "six keys in selected cluster still open",
+  "status": "counterexample to all-residue lockout with independent markers",
+  "witness": {
+    "order": "LPXA",
+    "entry": 1,
+    "width": 4,
+    "p_marker": 1,
+    "x_marker": 4,
+    "nonzero": 14,
+    "loads": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        7,
+        0
+      ]
+    ]
+  },
+  "smt_scope": "fixed witnessed cyclic order and entry, width 4, one symbolic nonzero word, native zero registers",
+  "smt_results": {
+    "independent_at_11": "unsat",
+    "tied_at_12": "unsat",
+    "fixed_witness_at_12": "sat"
+  },
+  "smt_sha256": "f31e84bd7348a3efa5e8820226224a189cb2bc6d29d2014c4eea914f04e15510",
+  "lean_exit": 0,
+  "lean_output": "'SixSlotMixedMask.checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]\n'SixSlotMixedMask.allPaths' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]\n'SixSlotStoreStamp.afterOverwrite' depends on axioms: [propext, Quot.sound]\n'SixSlotStoreStamp.fourCovers' depends on axioms: [propext]\n'SixSlotStoreStamp.baseOK' does not depend on any axioms\n'SixSlotStoreStamp.stampOK' depends on axioms: [propext]\n'SixSlotStoreStamp.markerOK' depends on axioms: [propext]\n'SixSlotStoreStamp.addProject' depends on axioms: [propext]\n'SixSlotStoreStamp.closed' depends on axioms: [propext]\n'SixSlotStoreStamp.unread' depends on axioms: [propext]\n'SixSlotResidues.project' depends on axioms: [propext]\n'SixSlotStoreStamp.subtractProject' depends on axioms: [propext, Quot.sound]\n'SixSlotStoreStamp.editReplay' depends on axioms: [propext]\n'SixSlotSingleMarkerMul.closed' depends on axioms: [propext]\n'SixSlotSingleMarkerMul.unread' depends on axioms: [propext]\n'SixSlotMarkerRegression.covers' depends on axioms: [propext]\n'SingleMarkerBridge.upstreamTurns' depends on axioms: [propext]\n",
+  "elapsed_seconds": 10.845
+}

@@ -1,7 +1,7 @@
-import Std
+import SixSlotResidues
 
 namespace SixSlotMixedMask
-abbrev R := Fin 8
+open SixSlotResidues
 abbrev State := R × Nat
 inductive Op | plus | minus | reverse
 

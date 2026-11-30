@@ -2,7 +2,7 @@ import LangtonsAntArithRefinement
 import SixSlotSingleMarkerMul
 
 namespace SingleMarkerBridge
-open LangtonsAntArithRefinement SixSlotSingleMarkerMul
+open LangtonsAntArithRefinement SixSlotSingleMarkerMul SixSlotResidues
 
 /-- For all four upstream turn conventions, take the upstream ALU to be
     x ↦ kx mod Q. k and the STORE literal v are independent. -/

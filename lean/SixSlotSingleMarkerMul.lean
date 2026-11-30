@@ -1,9 +1,8 @@
-import Std
+import SixSlotResidues
 
 namespace SixSlotSingleMarkerMul
-abbrev R := Fin 8
+open SixSlotResidues
 
-def low (a : Nat) : R := ⟨a % 8, Nat.mod_lt _ (by decide)⟩
 def good (k v a : R) := a = 0 ∨ a = v ∨ a = k*v ∨ a = k*(k*v)
 instance (k v a : R) : Decidable (good k v a) := by unfold good; infer_instance
 
@@ -12,12 +11,6 @@ theorem missing (k v : R) : ∃ a : R, ¬ good k v a := by
   refine ⟨if ¬good k v 1 then 1 else if ¬good k v 2 then 2 else
     if ¬good k v 3 then 3 else if ¬good k v 4 then 4 else 5, ?_⟩
   revert k v; decide
-
-theorem mulLow (k x Q : Nat) (h : 8 ∣ Q) :
-    low ((k*x)%Q) = low k * low x := by
-  apply Fin.ext
-  change (k*x)%Q%8 = (k%8*(x%8))%8
-  rw [Nat.mod_mod_of_dvd _ h, Nat.mul_mod]
 
 structure State where
   p : Nat
@@ -30,7 +23,7 @@ inductive Step (Q k v : Nat) : State → State → Prop
   | load (s) : Step Q k v s {s with x := s.mem s.p}
   | multiply (s) : Step Q k v s {s with p := (k*s.x)%Q}
   | write (s : State) (addr value) : (value = v ∨ value = s.p) →
-      Step Q k v s {s with mem := fun b => if b = addr then value else s.mem b}
+      Step Q k v s {s with mem := put s.mem addr value}
   | branch (s) : Step Q k v s s
 
 def Safe (k v : Nat) (s : State) :=
@@ -53,13 +46,10 @@ theorem preserve {k v Q : Nat} {s t} (hQ : 8 ∣ Q) (h : Safe k v s)
     rw [mulLow _ _ _ hQ]
     exact closed _ _ _ hx
   | write a val hv =>
-    refine ⟨hp,hx,fun b => ?_⟩
-    change good _ _ (low (if b = a then val else _))
-    split
-    · rcases hv with rfl | rfl
-      · exact Or.inr (Or.inl rfl)
-      · exact hp
-    · exact hm b
+    refine ⟨hp,hx,putPreserves (P := fun word => good (low k) (low v) (low word)) hm ?_⟩
+    rcases hv with rfl | rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact hp
   | branch => exact ⟨hp,hx,hm⟩
 
 inductive Steps (Q k v : Nat) (s : State) : State → Prop

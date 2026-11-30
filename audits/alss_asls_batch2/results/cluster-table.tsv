@@ -1,0 +1,20 @@
+rank	cursor	payload_at_p/at_x	count	basis
+1	x-p	c/c	6	Selected: fixed replies, reverse subtraction, explicit aliasing
+2	x-p	c/p	6	One fixed marker; value/address provenance needed
+2	x-p	p/c	6	One fixed marker; value/address provenance needed
+3	p+x	c/c	6	Context-free graph allows an odd reply to span all residues
+3	p+x	c/p	6	Context-free graph allows an odd reply to span all residues
+3	p+x	c/x	6	Context-free graph allows an odd reply to span all residues
+3	p-x	c/c	6	Context-free graph allows an odd reply to span all residues
+3	p-x	c/p	6	Context-free graph allows an odd reply to span all residues
+3	p-x	c/x	6	Context-free graph allows an odd reply to span all residues
+3	p-x	p/c	6	Context-free graph allows an odd reply to span all residues
+4	x+c	c/p	6	Odd translation spans all residues in the palette relaxation
+4	x+c	p/c	6	Odd translation spans all residues in the palette relaxation
+4	x+c	p/p	6	Odd translation spans all residues in the palette relaxation
+4	x+c	p/x	6	Odd translation spans all residues in the palette relaxation
+4	x-c	c/p	6	Odd translation spans all residues in the palette relaxation
+4	x-c	p/c	6	Odd translation spans all residues in the palette relaxation
+4	x-c	p/p	6	Odd translation spans all residues in the palette relaxation
+4	x-c	p/x	6	Odd translation spans all residues in the palette relaxation
+5	p+x	p/c	6	Moving raw-address marker already has a full-scan toy example

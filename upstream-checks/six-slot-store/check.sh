@@ -8,5 +8,7 @@ modules=$(mktemp -d)
 trap 'rm -rf "$modules"' EXIT
 export LEAN_PATH="$modules"
 (cd "$upstream/lean" && lean -o "$modules/LangtonsAntArithRefinement.olean" LangtonsAntArithRefinement.lean)
-(cd "$project/lean" && lean -o "$modules/SixSlotSingleMarkerMul.olean" SixSlotSingleMarkerMul.lean)
+(cd "$project/lean" &&
+  lean -o "$modules/SixSlotResidues.olean" SixSlotResidues.lean &&
+  lean -o "$modules/SixSlotSingleMarkerMul.olean" SixSlotSingleMarkerMul.lean)
 (cd "$here" && lean SingleMarkerBridge.lean)
