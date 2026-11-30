@@ -1,0 +1,26 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+build LangtonsAntArithRefinement
+build ZeroReset
+'SixSlotZeroReset.resetIff' depends on axioms: [propext, Quot.sound]
+'SixSlotZeroReset.prefixSource' depends on axioms: [propext]
+'SixSlotZeroReset.fixedMiss' depends on axioms: [propext, Quot.sound]
+'SixSlotZeroReset.resetEntersSink' depends on axioms: [propext, Quot.sound]
+'SixSlotZeroReset.allRunDual' depends on axioms: [propext, Quot.sound]
+'SixSlotZeroReset.advanceSink' depends on axioms: [propext, Quot.sound]
+build AddSubPalettes
+'SixSlotAddSub.cursorLastMiss' depends on axioms: [propext, Quot.sound]
+'SixSlotAddSub.alignedMarker' depends on axioms: [propext, Quot.sound]
+build UnaryPalettes
+'SixSlotUnary.alignedOrbit' depends on axioms: [propext, Quot.sound]
+'SixSlotUnary.zeroStepPalette' depends on axioms: [propext]
+build Information
+'SixSlotInformation.reverseAligned' depends on axioms: [propext, Quot.sound]
+'SixSlotInformation.rawOverwriteSupport' does not depend on any axioms
+'SixSlotInformation.overwritePrefix' depends on axioms: [propext, Quot.sound]
+'SixSlotInformation.completeAgreement' depends on axioms: [propext, Quot.sound]
+'SixSlotInformation.overwrite' depends on axioms: [propext, Quot.sound]
+'SixSlotInformation.markerLasso' depends on axioms: [propext, Quot.sound]
+build MarkerBoundary
+'SixSlotMarkerBoundary.unary_pc_six_load_erasure' depends on axioms: [propext, Quot.sound]
+'SixSlotMarkerBoundary.repeated_period' does not depend on any axioms
+Batch 8 build passed: 0 sorrys, 0 custom axioms

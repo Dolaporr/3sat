@@ -1,0 +1,857 @@
+[
+  {
+    "marker": 0,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "word_zero_loaded_first": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766528
+    },
+    "zero_literal": 1,
+    "marker_word_pair_available": true,
+    "example": {
+      "step": 1,
+      "status": "distinguished",
+      "loads": 1
+    },
+    "interval_count": 0
+  },
+  {
+    "marker": 1,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132719,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132719,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 36
+  },
+  {
+    "marker": 2,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137348,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132718,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132718,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 38
+  },
+  {
+    "marker": 3,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132717,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132717,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 41
+  },
+  {
+    "marker": 4,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137350,
+      "read_first": 0
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 43
+  },
+  {
+    "marker": 5,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132715,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132715,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 46
+  },
+  {
+    "marker": 6,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137348,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132714,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132714,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 48
+  },
+  {
+    "marker": 7,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132713,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132713,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 51
+  },
+  {
+    "marker": 8,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137350,
+      "read_first": 0
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 53
+  },
+  {
+    "marker": 9,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132711,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132711,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 56
+  },
+  {
+    "marker": 10,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137348,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132710,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132710,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 58
+  },
+  {
+    "marker": 11,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132709,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132709,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 61
+  },
+  {
+    "marker": 12,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137350,
+      "read_first": 0
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 63
+  },
+  {
+    "marker": 13,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132707,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132707,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 66
+  },
+  {
+    "marker": 14,
+    "counts": {
+      "alignment": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766527,
+      "erased": 248661585268476826907751092479885795356778730468544887160249328334200297366532034629178,
+      "unresolved_by_load_6": 32936416494169940031593524624693449344930128971559982660112379451139734653137348,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132706,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132706,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 68
+  },
+  {
+    "marker": 15,
+    "counts": {
+      "alignment": 0,
+      "erased": 497323170536953653815502184959771590713557460937089774320498656668400594733064069258355,
+      "unresolved_by_load_6": 65872832988339880063187049249386898689860257943119965320224758902279469306274698,
+      "read_first": 2
+    },
+    "zero_literal": 1,
+    "samples": {
+      "alssPX": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132705,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      },
+      "aslsLSAS": {
+        "erased": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        },
+        "unresolved_by_load_6": {
+          "step": 62409164102291010738448884296546052728435021410858104494414005556270694240177245622840,
+          "status": "unresolved_by_load_6",
+          "loads": 6
+        },
+        "read_first": {
+          "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132705,
+          "status": "read_first",
+          "loads": 2
+        },
+        "unit_step": {
+          "step": 1,
+          "status": "erased",
+          "loads": 6
+        }
+      }
+    },
+    "marker_word_pair_available": true,
+    "interval_count": 71
+  }
+]

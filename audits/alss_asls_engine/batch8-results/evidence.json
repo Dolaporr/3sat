@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "upstream_revision": "a092b7f268e432cd1023854dad68b14e4de80a3a",
+  "reconciled_with": "d3800747d2d6b407894cbd0670ba28b7ceb09b1f",
+  "base": "4f9b7205caa5bcd99de4485a5e82d08b17b9aada",
+  "remaining": 104,
+  "word_width": 288,
+  "negative_step_domain": "canonical magnitudes 1..2^288-1; zero separate",
+  "marker_domain": "0..15",
+  "continuations": [
+    {
+      "rule": "x-c",
+      "payload": "p/c",
+      "entry": 3,
+      "order": "aslsLSAS",
+      "width": 288,
+      "marker": 1,
+      "alu_literal": 5,
+      "edit": 32,
+      "trace": "x-minus-c-pc.jsonl.gz",
+      "stream_sha256": "5eed0028e6e1394428768201264af3562437b62a40a3ddfa048a2475d48cc262",
+      "status": "matched_prefix",
+      "load": 8192
+    },
+    {
+      "rule": "x-c",
+      "payload": "p/p",
+      "entry": 0,
+      "order": "aslsLSAS",
+      "width": 288,
+      "marker": 0,
+      "alu_literal": 1,
+      "edit": 32,
+      "trace": "x-minus-c-pp.jsonl.gz",
+      "stream_sha256": "5d35703411eead8fd6c9f6112f44c01fb04e6a08a86bdb1341bbab7b41b0f468",
+      "status": "matched_prefix",
+      "load": 8192
+    },
+    {
+      "rule": "x-c",
+      "payload": "p/x",
+      "entry": 0,
+      "order": "alssPX",
+      "width": 288,
+      "marker": 0,
+      "alu_literal": 1,
+      "edit": 32,
+      "trace": "x-minus-c-px.jsonl.gz",
+      "stream_sha256": "2bad97260e6f69cad9a12f8e8e2d6a4a7de7f2b39b88b6c1e1be71a5a377d7e2",
+      "status": "matched_prefix",
+      "load": 8192
+    },
+    {
+      "rule": "x+c",
+      "payload": "p/c",
+      "entry": 3,
+      "order": "aslsLSAS",
+      "width": 288,
+      "marker": 1,
+      "alu_literal": 3,
+      "edit": 32,
+      "trace": "x-plus-c-pc.jsonl.gz",
+      "stream_sha256": "b93ad61088f53d548743d01c633ca009c050e83f0bb836b9372ef04bd9e5094b",
+      "status": "matched_prefix",
+      "load": 8192
+    }
+  ],
+  "proof": "MarkerBoundary.lean for the positive-marker exterior-prefix case",
+  "conditional_change": "raw-last LOAD entry; fixed integer marker >=16 replaced by fixed positive integer marker; fixed negative step; sufficiently large native width",
+  "boundary": "marker 0 with odd step open under this proof; marker word is the initial LOAD",
+  "solver_history": "Batch 7 array query UNSAT at width 8 and UNKNOWN at widths 16 and 288; Batch 8 uses exact interval partitions"
+}
