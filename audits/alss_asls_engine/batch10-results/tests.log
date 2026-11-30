@@ -1,0 +1,30 @@
+test_carry_rejects_a_preserved_self_stamp (test_batch10.Batch10Tests.test_carry_rejects_a_preserved_self_stamp) ... ok
+test_native_pair_geometry (test_batch10.Batch10Tests.test_native_pair_geometry) ... ok
+test_prior_survivors_outside_scope (test_batch10.Batch10Tests.test_prior_survivors_outside_scope) ... ok
+test_published_evidence_keeps_bounded_and_proved_separate (test_batch10.Batch10Tests.test_published_evidence_keeps_bounded_and_proved_separate) ... ok
+test_all_four_native_trajectory_artifacts (test_batch8.Batch8Tests.test_all_four_native_trajectory_artifacts) ... ok
+test_all_positive_small_marker_layouts_and_word_zero (test_batch8.Batch8Tests.test_all_positive_small_marker_layouts_and_word_zero) ... ok
+test_hashed_state_requires_exact_cycle_and_tracks_r1 (test_batch8.Batch8Tests.test_hashed_state_requires_exact_cycle_and_tracks_r1) ... ok
+test_incremental_hash_cancels_restored_values (test_batch8.Batch8Tests.test_incremental_hash_cancels_restored_values) ... ok
+test_interval_execution_matches_every_tiny_literal (test_batch8.Batch8Tests.test_interval_execution_matches_every_tiny_literal) ... ok
+test_count_signed_residues_by_interval (test_batch9.Batch9Tests.test_count_signed_residues_by_interval) ... ok
+test_partition_tag_order (test_batch9.Batch9Tests.test_partition_tag_order) ... ok
+test_published_counts_and_full_state_streams (test_batch9.Batch9Tests.test_published_counts_and_full_state_streams) ... ok
+test_zero_store_marker_does_not_force_zero_literal (test_batch9.Batch9Tests.test_zero_store_marker_does_not_force_zero_literal) ... ok
+test_distinguish_on_original_read (test_information.InformationTests.test_distinguish_on_original_read) ... ok
+test_equal_numeric_store_still_kills_original_identity (test_information.InformationTests.test_equal_numeric_store_still_kills_original_identity) ... ok
+test_preemption_support_and_conditional_residue (test_information.InformationTests.test_preemption_support_and_conditional_residue) ... ok
+test_repeated_cursor_does_not_hide_changed_state (test_information.InformationTests.test_repeated_cursor_does_not_hide_changed_state) ... ok
+test_same_overwrite_then_same_branch_halt (test_information.InformationTests.test_same_overwrite_then_same_branch_halt) ... ok
+test_footprint_does_not_count_post_write_load_as_original (test_regressions.Regression.test_footprint_does_not_count_post_write_load_as_original) ... ok
+test_independent_markers_preserve_alias_counterexample (test_regressions.Regression.test_independent_markers_preserve_alias_counterexample) ... ok
+test_parametric_spots (test_regressions.Regression.test_parametric_spots) ... ok
+test_raw_last_still_covers_and_cursor_last_stays_at_zero (test_regressions.Regression.test_raw_last_still_covers_and_cursor_last_stays_at_zero) ... ok
+test_reject_finite_or_conditional_promotion (test_regressions.Regression.test_reject_finite_or_conditional_promotion) ... ok
+test_shared_marker_preserves_two_counterexamples (test_regressions.Regression.test_shared_marker_preserves_two_counterexamples) ... ok
+test_unary_prefix_may_execute_alu_and_store_at_shifted_address (test_regressions.Regression.test_unary_prefix_may_execute_alu_and_store_at_shifted_address) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.461s
+
+OK
