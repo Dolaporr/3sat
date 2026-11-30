@@ -1,0 +1,3 @@
+cluster	keys	theoretical_residues	empirical_max	SMT	status
+x-p p/c	6	3	3	16/24 UNSAT for >=4	Lean-Verified Exclusion
+x-p c/p	6	8	8	SAT control for >=3	Open

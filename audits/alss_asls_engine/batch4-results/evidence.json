@@ -1,0 +1,2250 @@
+{
+  "arithmetic_working_set": 114,
+  "cegis": [
+    {
+      "attempts": [
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00285,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b00110",
+                "nextP": "#b00100",
+                "p": "#b00000",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "false",
+                "x": "#b00100"
+              },
+              "seconds": 0.00401,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.00923,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [],
+          "repair": "address_guard"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00426,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b10111",
+                "nextP": "#b00000",
+                "p": "#b00001",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "true",
+                "x": "#b00001"
+              },
+              "seconds": 0.10869,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.05817,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard"
+          ],
+          "repair": "stable_zero"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00474,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b10010",
+                "nextP": "#b00000",
+                "p": "#b10110",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "true",
+                "x": "#b10110"
+              },
+              "seconds": 0.09001,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.25428,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard",
+            "stable_zero"
+          ],
+          "repair": "reset_sink"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00518,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "seconds": 0.1493,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.04443,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard",
+            "stable_zero",
+            "reset_sink"
+          ]
+        }
+      ],
+      "finite_candidate": [
+        "address_guard",
+        "stable_zero",
+        "reset_sink"
+      ],
+      "width": 5
+    },
+    {
+      "attempts": [
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00282,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b000110",
+                "nextP": "#b000100",
+                "p": "#b000000",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "false",
+                "x": "#b000100"
+              },
+              "seconds": 0.00457,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.00534,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [],
+          "repair": "address_guard"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00628,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b001111",
+                "nextP": "#b000000",
+                "p": "#b110001",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "true",
+                "x": "#b110001"
+              },
+              "seconds": 0.57344,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 1.70447,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard"
+          ],
+          "repair": "stable_zero"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.00928,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "model": {
+                "c": "#b000001",
+                "nextP": "#b000000",
+                "p": "#b010111",
+                "prefixMarker": "false",
+                "prefixOwn": "false",
+                "rawLast": "true",
+                "x": "#b010111"
+              },
+              "seconds": 0.46765,
+              "status": "sat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 1.08629,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard",
+            "stable_zero"
+          ],
+          "repair": "reset_sink"
+        },
+        {
+          "checks": {
+            "implication": {
+              "seconds": 0.01169,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "inductiveness": {
+              "seconds": 0.53352,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            },
+            "initialization": {
+              "seconds": 0.32102,
+              "status": "unsat",
+              "z3": "4.13.3.0"
+            }
+          },
+          "clauses": [
+            "address_guard",
+            "stable_zero",
+            "reset_sink"
+          ]
+        }
+      ],
+      "finite_candidate": [
+        "address_guard",
+        "stable_zero",
+        "reset_sink"
+      ],
+      "width": 6
+    }
+  ],
+  "command": "python3 audits/alss_asls_engine/validate_provenance.py UPSTREAM --lean LEAN --output OUTPUT",
+  "controls": [
+    {
+      "loads": 12,
+      "model": {
+        "c": "#b00011",
+        "p0": "#b00000",
+        "p1": "#b01000",
+        "p2": "#b11011",
+        "x0": "#b01000",
+        "x1": "#b00011",
+        "x2": "#b01000"
+      },
+      "payload": "p/c",
+      "seconds": 0.12064,
+      "status": "sat",
+      "threshold": 3,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 12,
+      "model": {
+        "c": "#b00101",
+        "p0": "#b00000",
+        "p1": "#b01000",
+        "p2": "#b11000",
+        "x0": "#b01000",
+        "x1": "#b00000",
+        "x2": "#b00000"
+      },
+      "payload": "c/p",
+      "seconds": 0.03423,
+      "status": "sat",
+      "threshold": 3,
+      "width": 5,
+      "z3": "4.13.3.0"
+    }
+  ],
+  "development_failures": [
+    "Lean initial Fin subtraction rewrite used an unavailable lemma; Fin.sub_def corrected it.",
+    "First runner import order selected the legacy machine; loading the engine machine before the solver fixed it."
+  ],
+  "empirical": [
+    {
+      "best": {
+        "entry": 0,
+        "initial": {
+          "0": 16,
+          "1": 8,
+          "2": 24,
+          "3": 16,
+          "5": 24,
+          "6": 24,
+          "8": 24,
+          "9": 16,
+          "10": 24,
+          "11": 24,
+          "12": 8,
+          "16": 24,
+          "17": 8,
+          "19": 8,
+          "20": 24,
+          "21": 8,
+          "22": 24,
+          "23": 16,
+          "24": 8,
+          "25": 24,
+          "29": 8,
+          "31": 8
+        },
+        "marker": 2,
+        "order": "alssPX",
+        "residues": 3,
+        "trace": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "payload": "p/c",
+      "trials": 2048,
+      "width": 5
+    },
+    {
+      "best": {
+        "entry": 0,
+        "initial": {
+          "0": 8,
+          "1": 24,
+          "2": 16,
+          "3": 8,
+          "5": 24,
+          "7": 8,
+          "8": 16,
+          "9": 8,
+          "10": 16,
+          "11": 16,
+          "13": 8,
+          "14": 16,
+          "16": 8,
+          "17": 16,
+          "18": 16,
+          "21": 8,
+          "22": 24,
+          "23": 16,
+          "24": 8,
+          "25": 16,
+          "27": 24,
+          "28": 8,
+          "30": 16
+        },
+        "marker": 23,
+        "order": "alssPX",
+        "residues": 8,
+        "trace": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            24,
+            8
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            24,
+            23
+          ],
+          [
+            31,
+            0
+          ],
+          [
+            1,
+            24
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            2,
+            23
+          ],
+          [
+            21,
+            8
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            27,
+            24
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            24
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            28,
+            8
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            16
+          ],
+          [
+            30,
+            16
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            5,
+            23
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "payload": "c/p",
+      "trials": 2048,
+      "width": 5
+    },
+    {
+      "best": {
+        "entry": 0,
+        "initial": {
+          "0": 8,
+          "1": 48,
+          "2": 56,
+          "4": 16,
+          "6": 8,
+          "7": 8,
+          "8": 16,
+          "10": 40,
+          "11": 8,
+          "12": 56,
+          "13": 32,
+          "14": 56,
+          "15": 40,
+          "16": 48,
+          "17": 8,
+          "19": 8,
+          "20": 24,
+          "21": 48,
+          "22": 24,
+          "23": 48,
+          "24": 32,
+          "25": 48,
+          "26": 40,
+          "27": 48,
+          "28": 40,
+          "30": 16,
+          "31": 16,
+          "32": 24,
+          "34": 24,
+          "35": 32,
+          "36": 24,
+          "37": 40,
+          "38": 24,
+          "39": 24,
+          "40": 48,
+          "41": 48,
+          "42": 24,
+          "44": 56,
+          "46": 8,
+          "49": 8,
+          "50": 40,
+          "51": 32,
+          "52": 24,
+          "53": 16,
+          "54": 56,
+          "55": 48,
+          "56": 16,
+          "57": 24,
+          "59": 8,
+          "60": 24,
+          "61": 8,
+          "62": 48,
+          "63": 24
+        },
+        "marker": 39,
+        "order": "alssPX",
+        "residues": 3,
+        "trace": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            39
+          ],
+          [
+            31,
+            16
+          ],
+          [
+            49,
+            8
+          ],
+          [
+            23,
+            48
+          ],
+          [
+            25,
+            48
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            39
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "payload": "p/c",
+      "trials": 2048,
+      "width": 6
+    },
+    {
+      "best": {
+        "entry": 0,
+        "initial": {
+          "0": 40,
+          "1": 16,
+          "3": 40,
+          "4": 24,
+          "5": 40,
+          "6": 8,
+          "7": 48,
+          "8": 56,
+          "11": 8,
+          "12": 24,
+          "13": 8,
+          "14": 24,
+          "15": 24,
+          "16": 24,
+          "18": 48,
+          "20": 8,
+          "21": 8,
+          "22": 32,
+          "24": 8,
+          "25": 24,
+          "26": 32,
+          "27": 32,
+          "28": 48,
+          "29": 16,
+          "30": 16,
+          "31": 40,
+          "32": 56,
+          "33": 48,
+          "34": 48,
+          "35": 40,
+          "36": 56,
+          "37": 40,
+          "38": 24,
+          "39": 56,
+          "40": 48,
+          "41": 56,
+          "43": 16,
+          "44": 56,
+          "46": 16,
+          "47": 8,
+          "48": 8,
+          "49": 56,
+          "50": 8,
+          "51": 56,
+          "52": 8,
+          "53": 8,
+          "55": 32,
+          "56": 48,
+          "57": 24,
+          "58": 56,
+          "60": 24,
+          "61": 40,
+          "62": 40,
+          "63": 8
+        },
+        "marker": 11,
+        "order": "alssPX",
+        "residues": 8,
+        "trace": [
+          [
+            0,
+            40
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            24,
+            8
+          ],
+          [
+            48,
+            8
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            51,
+            56
+          ],
+          [
+            5,
+            40
+          ],
+          [
+            35,
+            40
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            62,
+            40
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            22,
+            32
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            54,
+            0
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            1,
+            16
+          ],
+          [
+            15,
+            24
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            55,
+            32
+          ],
+          [
+            41,
+            56
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            60,
+            24
+          ],
+          [
+            28,
+            48
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            52,
+            8
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            55,
+            11
+          ],
+          [
+            20,
+            11
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "payload": "c/p",
+      "trials": 2048,
+      "width": 6
+    }
+  ],
+  "entries": [
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "alssPX",
+        "p",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    },
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "alssPX",
+        "p",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    },
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "alssXP",
+        "p",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    },
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "alssXP",
+        "p",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    },
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "asls",
+        "p",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    },
+    {
+      "dimacs_scope": "standard width; relies on upstream's editable modulo-eight DIMACS family",
+      "key": [
+        "asls",
+        "p",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "Lean-Verified Exclusion"
+    }
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "lean_exit": 0,
+  "lean_output": "'SixSlotZeroReset.resetIff' depends on axioms: [propext, Quot.sound]\n'SixSlotZeroReset.prefixSource' depends on axioms: [propext]\n'SixSlotZeroReset.fixedMiss' depends on axioms: [propext, Quot.sound]\n'SixSlotZeroReset.resetEntersSink' depends on axioms: [propext, Quot.sound]\n'SixSlotZeroReset.allRunDual' depends on axioms: [propext, Quot.sound]\n'SixSlotZeroReset.advanceSink' depends on axioms: [propext, Quot.sound]\n",
+  "lean_source_sha256": "4fa1d302717395d33214f26161e69a06aa51aaccc0b27e4acad3c71ee64cdd62",
+  "native_dimacs_replay": {
+    "entry_pairs": 96,
+    "j": 80,
+    "loads": 64,
+    "markers": 6,
+    "status": "matched",
+    "width": 288
+  },
+  "parent": "6801d5aa312436b7d766789a913ed27480d606f6",
+  "proof_scope": "Lean residue bound on runDual; native DIMACS witness bridge in the research note",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "schema_version": 1,
+  "seconds": 41.244,
+  "sweep": [
+    {
+      "attempts": [
+        {
+          "seconds": 1.51736,
+          "smt_sha256": "d3f3e08aff9add0b80fddd647c1753aba475ff2bb2c335ed93d932f322bc8fc8",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 1.51736,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.13338,
+          "smt_sha256": "a73123a9a9cf662f47eba923b552f3236654c913ba7db799d7f9ca3c8c484111",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.13338,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 1.23078,
+          "smt_sha256": "9e96c9904d54b0ef4a52794ee1b96f65b844cdae36cc52804e9eba38369d20f3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 1.23078,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.07473,
+          "smt_sha256": "44a95f56b4617f63c40a77002dbb67503a88fe9d905b0b1d1fc0796d1ee1c655",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.07473,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.58391,
+          "smt_sha256": "6544f518f54017b958ead39a3a14303e8e2f234dee5d47fb566a303e446de88e",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.04201,
+          "smt_sha256": "fe448c40b0b5acf75ae119a008e60ed10d742d514f3639676744b5e97de8774c",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 12.04201,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.94759,
+          "smt_sha256": "49e9f65794583d94c4b82843af928b0e3ee38c32cba7a7925fd7563497ef427f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.94759,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.53976,
+          "smt_sha256": "4835f9e22d3f3dd662005b467086ad1322e27d23750eee99bc977aa389406fea",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.04656,
+          "smt_sha256": "2086936a8b1fad88c3b2d2ca20d6ac4b1a66176a978f4b8151b7bae50e51ca32",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 12.04656,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.00614,
+          "smt_sha256": "3aa8dcabc2665d4f9fe1febe266df38f574ed69b1a8aacd2908e89ad43ee338d",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.00614,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.562,
+          "smt_sha256": "059c316a7ce91d710a3b0093f194de5469647e2e069246bdc4092bb588ef8225",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.06581,
+          "smt_sha256": "fce4b2a92ce6247efdc94cc199b4ff5b64bdd9afeaf7517ef05cf06023ac5f04",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 12.06581,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.67902,
+          "smt_sha256": "c0d5aef914fab559256d62601a47edba16d524dd11a3f5f2fd36fc84d012bd38",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.67902,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.5545,
+          "smt_sha256": "cba0175d6e3e531c9a82463921fd82c6d8dad70188965c0b508f0507e85013ab",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.06826,
+          "smt_sha256": "b51f84c9625b453e0d4261c077aeda90c235ab28d14f964ccc0a5d383781e3b1",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 12.06826,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.01241,
+          "smt_sha256": "c72e3d1744cae011ebd10ea3b9570e4bf196ca87054fda64d0e779254df3e6df",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.01241,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 1.28283,
+          "smt_sha256": "139063be4f717897ff825538a746ca00804a11e466c6efeed1c5ded9a2b6f207",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 1.28283,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.01965,
+          "smt_sha256": "7f2efde8240542d58d0846692b1bd1a67fc8d3c1642c6f8a0066bfbcf757e56e",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.01965,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 1.58097,
+          "smt_sha256": "8a32deda7ee68133fa02980b52a798d0358eeee93c8245d14d5033309cc5232e",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 1.58097,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.00362,
+          "smt_sha256": "bcf3b128853fa555e8eb8c877df960373aea458ebf8a70ceea1f0e063199fbf1",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 12,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.00362,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.5455,
+          "smt_sha256": "defd35a7370c13ab1ae1a54a9161ce6d723f12344e4a60522efb31ac8a3edd8d",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.04462,
+          "smt_sha256": "b3d7d6ced0c60193bcfb4c885ee3e8e8ad925de6f01e0cc00a9e440b6deec552",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 12.04462,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.52834,
+          "smt_sha256": "58da609b42e68b2fcee81b7a23b8cd4d5c68c64d5a35580721429a5d9d4872a6",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.52834,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.53946,
+          "smt_sha256": "edcde03c47f7d4a2c5a6f15186deab8397fa3d133fef691fcd852792f9de9b5c",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.04755,
+          "smt_sha256": "21ee9b6d1366ed74fa992c7219db6312820b72bd127e0f37395342edce8e9644",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 12.04755,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.00589,
+          "smt_sha256": "a5db45c5bafd7a47c63f7ba3f60400270897a2b91bdd367c376100efdc55b27c",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 21,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.00589,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.56175,
+          "smt_sha256": "69c0dfa540ccfbc938253b1404d9a5a7e0a2fdbdcf7350d2f48f7d0d5453bf11",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.76754,
+          "smt_sha256": "3670a89b7f06560682c7ba0d65766d5ac41c6a67a16d2792a793e3a55bc91b97",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssPX",
+          0
+        ],
+        [
+          "alssPX",
+          3
+        ],
+        [
+          "aslsLSAS",
+          0
+        ],
+        [
+          "aslsSLSA",
+          1
+        ]
+      ],
+      "seconds": 12.76754,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.96708,
+          "smt_sha256": "555dad48f7795e5b68f9ca35c76ac01155142f0df0be4e22ec36529a3e497ce5",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssPX",
+          1
+        ],
+        [
+          "alssPX",
+          2
+        ],
+        [
+          "aslsLSAS",
+          1
+        ],
+        [
+          "aslsLSAS",
+          2
+        ],
+        [
+          "aslsLSAS",
+          3
+        ],
+        [
+          "aslsSLSA",
+          0
+        ],
+        [
+          "aslsSLSA",
+          2
+        ],
+        [
+          "aslsSLSA",
+          3
+        ]
+      ],
+      "seconds": 0.96708,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 3.55472,
+          "smt_sha256": "f77aeadddf2f0ebeabbc13721a0641dd7370fffe1efe5dca8679ff4ecb80eac2",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        },
+        {
+          "seconds": 12.08004,
+          "smt_sha256": "25f039bd65b89caec3f8e1d3c0c9190bd2c27ceceec124bcd13c27cd4215d1d2",
+          "status": "unknown",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssXP",
+          0
+        ],
+        [
+          "alssXP",
+          3
+        ]
+      ],
+      "seconds": 12.08004,
+      "status": "unknown",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "attempts": [
+        {
+          "seconds": 0.00577,
+          "smt_sha256": "e677676774aff284c469ab9dab7d1b915198992b4b7c74c197fdedafbdcacac4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "loads": 24,
+      "orders": [
+        [
+          "alssXP",
+          1
+        ],
+        [
+          "alssXP",
+          2
+        ]
+      ],
+      "seconds": 0.00577,
+      "status": "unsat",
+      "threshold": 4,
+      "width": 6,
+      "z3": "4.13.3.0"
+    }
+  ],
+  "upstream": "1a29cbb7aa5f5688b2b4f2328f23e698e852712d"
+}
