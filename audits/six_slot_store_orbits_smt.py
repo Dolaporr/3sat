@@ -10,7 +10,7 @@ def name(stage, p, q):
     return f"r_{stage}_{p}_{q}"
 
 
-def main():
+def emit_closure(stamp=False):
     print("(set-logic QF_BV)")
     for var in ("u", "v", "c"):
         print(f"(declare-const {var} (_ BitVec 3))")
@@ -23,12 +23,18 @@ def main():
         x = f"(ite (= op #b00) {bv(q-p)} (ite (= op #b01) {bv(p-q)} {bv(q+p)}))"
         raw_target = f"(or (= {bv(p)} #b000) (= {bv(p)} u) (= {bv(p)} v))"
         allowed = f"(or unrestricted (= x #b000) (and (= x u) {raw_target}) (and (= x v) (= {bv(p)} c)))"
+        if stamp:
+            allowed = f"(or unrestricted (= x #b000) (= x {bv(p)}) (and (= x v) (= {bv(p)} c)))"
         edge = "true" if p == q else f"(let ((x {x})) {allowed})"
         print(f"(define-fun {name(0,p,q)} () Bool {edge})")
     for k in range(8):
         for p, q in pairs:
             via = f"(and {name(k,p,k)} {name(k,k,q)})"
             print(f"(define-fun {name(k+1,p,q)} () Bool (or {name(k,p,q)} {via}))")
+
+
+def main():
+    emit_closure()
     for q in range(8):
         print(f"(assert {name(8,0,q)})")
     for p, q in combinations(range(8), 2):

@@ -1,0 +1,190 @@
+{
+  "upstream": "ad930a1143146fc5b3d5acd822425d61b4aff4d2",
+  "research_parent": "699a9861a1af01bf5475685d637cda1eaa7e68d3",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "utc": "2026-11-30T05:18:02.849481+00:00",
+  "inputs": {
+    "audits/six_slot_store_orbits.py": "73eebf68ff89a270e3efdabc14f0e32781acade4777b1e38b0c146ee0d8465de",
+    "audits/six_slot_store_orbits_smt.py": "71c31e762749b5235e75917924f2ed56f1c6a0d1eb48a4d73f5bf15ff17037a6",
+    "audits/store_orbit_review/barrier.py": "e84b0c0e0d481667324f1e6521a47eae60cea119f6cd4d8d4891aee172270f89",
+    "audits/store_orbit_review/machine.py": "7aed427860a79939271962faecfc6710508d260cf324b9afdd8280117863cf42",
+    "audits/store_orbit_review/multiplier.py": "f81e475227821958fcd4aa5ae2b143f86015d36fbdb82bc167d886bed624abaf",
+    "audits/store_orbit_review/partition.py": "d4005102968029fc9f6385e8e3c90c7de9328c7e230c72b62290fb6abd92bfef",
+    "audits/store_orbit_review/replay.py": "726e491f8a72adbd8220166a89c5e89388da401603c26b364e3b15e09fa71bfa",
+    "audits/store_orbit_review/residual.tsv": "b1d284e04187741c4ae4701d844bafe2ef3df86beef1fb89c5d7a9a7b4ca6754",
+    "audits/store_orbit_review/stress.py": "a15e4e94301ed6cee4688b9691373c3ec146be04d4038bf62095e9223ef864c3",
+    "audits/store_orbit_review/symbolic.py": "07e32b5c994f3403a80fc21ca8f54ae7f3c4d11e523bf6e77def0e5cb463dd0a",
+    "lean/SixSlotMixedMask.lean": "9dd427d85c351d8db9484e366e0a8f0e2d62565f472cefd0ed63803f55ac07c8",
+    "lean/SixSlotSingleMarkerMul.lean": "cae4e16aaed61656641f906a2640d34c1eae855db1379cf652d8b867eeba12ed",
+    "lean/SixSlotStoreStamp.lean": "10a5b988a22adb07bdcf0c90a9f9a4b058fe2d1e03a2ed234b4547a79d19e1c1"
+  },
+  "runs": [
+    {
+      "command": "python3 audits/campaign_master_ledger_v6_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 0.0675,
+      "exit_code": 0,
+      "output_sha256": "3d64e5ba395efc1cd41631754c01416c8f93c2595336f00d8158565a5aec14d3",
+      "output": "[OK] Check 1: All 53/53 Lean+Audit+Note triplets exist on disk (17,095 Lean lines, ZERO sorry/admit/axiom).\n[OK] Check 2: V6 Ledger verified \u2014 Primary: 107,581/115,066 (93.50% resolved); Expanded binary-ISA: 294,389/331,066 (88.92% resolved); L1S1A2B2 binary-ISA: 195,064/230,400 (84.66%); G{LAA}: 1,562/1,600 (97.62%).\n\nALL 2 CHECKS PASSED.\n"
+    },
+    {
+      "command": "python3 audits/langtons_ant_arith_refinement_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 0.1079,
+      "exit_code": 0,
+      "output_sha256": "900820d6e33764af30cb96b01bd897348d9554f121dbc3665966a1e4d9a4a8b6",
+      "output": "[OK] Check 1: All 192 concrete arithmetic residual tuples classified (66/192 = 34.38% newly closed; effective L1S2A1B2 {C:ALSS, C:ASLS} closure = 99.82%).\n[OK] Check 2: Unary (c - x) involution closure (<= 2|B| addrs) & all-c (x * c) mod-8 lockout verified.\n[OK] Check 3: Binary (x - p) with (vp, vx) = (c, x) stays strictly inside {0, M0[0], c} across 400 random runs.\n\nALL 3 CHECKS PASSED.\n"
+    },
+    {
+      "command": "python3 audits/langtons_ant_core_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 0.1836,
+      "exit_code": 0,
+      "output_sha256": "3cbe4f54ae903aea735b93cccccf8580fc677525bc1ad73aaa48ed65621bc2b4",
+      "output": "[OK] Check 1: Exact 246-tuple adaptive core partition verified (198/246 = 80.49% newly closed; 48 residual: 32 ALSS + 16 ASLS; total ALSS+ASLS closure = 17,448/17,496 = 99.73%).\n[OK] Check 2: Bitwise two-equal-bits lockout verified across 1080 configurations (including c = 255 = -1).\n[OK] Check 3: Shift/rotate O_P(w) orbit bound verified across 480 configs (max visited = 11 <= 49).\n[OK] Check 4: All arithmetic closures (bounded-palette, mod-8 literal-free, self-(x,x) != 3 mod 8, p*x=0) verified; Langton's Ant witness escapes to 254/256 addresses.\n\nALL 4 CHECKS PASSED.\n"
+    },
+    {
+      "command": "python3 audits/one_load_two_store_alss_asls_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 0.0333,
+      "exit_code": 0,
+      "output_sha256": "d825716f7ee45f46274243115e2bb0e34270c3c11a3e7967efbd88f970d7dcef",
+      "output": "[OK] Check 1: All 8,748 C:ALSS (8584/8,748 = 98.13% closed; 164 open) and all 8,748 C:ASLS (8666/8,748 = 99.06% closed; 82 open) classified with 0 uncovered.\n[OK] Check 2: 2-word public flush erases ALL private dependence across 4 full laps for all 48 combinations of d in {1,3,-1,-3}, v_p in {p,c}, v_x in {p,x,c}, and both store orders.\n[OK] Check 3: Langton's Ant 1-bit-tape barrier (`M[p]<-p; M[x]<-1; p<-p+x`) visits all 256/256 cells.\n\nALL 3 CHECKS PASSED.\n"
+    },
+    {
+      "command": "python3 audits/multi_accumulator_public_scan_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 0.0723,
+      "exit_code": 0,
+      "output_sha256": "43bec9b88f698edf0c73f56663af139cfed68e163652a56b34e44fe7c1b4f8e4",
+      "output": "[OK] Check 1: Remaining 11 OPEN classes verified (total 111,600 labeled graphs).\n[OK] Check 2: All 3,375 four-register C:AAAL triples classified (1,375 public-unary, 180 public-2reg, 1,042 no-literal-to-p, 711 <=1-self-reg, 67 interacting).\n[OK] Check 3: Carry-mixing separation witness verified (w=8, k=8): all 256/256 strings induce distinct nonlinear transfer maps y0 |-> z_out(y0).\n[OK] Check 4: Triangular orbit bijectivity, exact reverse symmetry, and <= 2 ownership switches verified for w=3..9; XOR-prefix misses residue 2 mod 4 for all tested w and odd d.\n[OK] Check 5: Barrier gadgets verified \u2014 L2S1A1B2 C:ALLS 6-instruction equality gadget passes all 256 4-bit pairs in O(k) steps (while collapsing to O(2^h) states on bounded alphabet), and L1S2A1B2 C:ALSS Langton's Ant visits all 256/256 cells as a 1-bit-per-cell tape.\n\nALL 5 CHECKS PASSED.\n"
+    },
+    {
+      "command": "python3 audits/mod_eight_one_site_trap_audit.py",
+      "checkout": "upstream",
+      "elapsed_seconds": 1.459,
+      "exit_code": 0,
+      "output_sha256": "bb04060a63256b4bf7a5003a2a03e92bb76a4c3122abbd86e719d3569184d474",
+      "output": "mod-8 DIMACS base verified (j=3 exact SAT/UNSAT on 25 edits, |H|=18; j=80 wb=36 tail word palette=4, every word == 0 mod 8)\n30000 adversarial traces passed: max G{LA} pre:S mod-8 classes=3/5, max mul odd classes=2/2, max revSub mod-8 classes=5/5\n"
+    },
+    {
+      "command": "python3 audits/six_slot_store_orbits.py",
+      "checkout": "PR",
+      "elapsed_seconds": 0.4273,
+      "exit_code": 0,
+      "output_sha256": "a5842f6c88fdfab82867b2a497e4fbbc94370bb95de12c244d432fb122d392c3",
+      "output": "{\"abstract_checks\": 768, \"concrete_runs\": 9216, \"four_exception_counterexample\": [0, 1, 7, 1, 2, 6, 2, 3, 5, 3, 4], \"mixed_checks\": 1536, \"mixed_maxima\": {\"add\": 5, \"reverse_sub\": 7, \"sub\": 4}, \"mixed_runs\": 36864}\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/partition.py",
+      "checkout": "PR",
+      "elapsed_seconds": 0.0255,
+      "exit_code": 0,
+      "output_sha256": "7a65e7e5fcda152aec85c0b11f534caa11416ed4af28d9fdb69fe75d2c7b0f59",
+      "output": "{\"ASLS overwrite before LOAD\": 105, \"PR3 fixed targets\": 54, \"PR3 indirect markers\": 6, \"PR3 mixed markers\": 12, \"fixed LOAD\": 680, \"one mutable destination\": 32, \"other numerical instruction\": 135, \"remaining cursor STORE pairs\": 312, \"self-addressed LOAD\": 648, \"self-stamp and fixed marker\": 24}\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/stress.py",
+      "checkout": "PR",
+      "elapsed_seconds": 0.0478,
+      "exit_code": 0,
+      "output_sha256": "501322eaf2b23f92ac4a8d5ceba520b5c11d59f1acdaf56d12db05d40332ebbb",
+      "output": "{\"native\": [5, 4, 7], \"arbitrary_first\": [5, 5, 7], \"stamp\": [4, 2, 3], \"subtraction_non_native\": [4, 2, 1, 0, 7], \"four_orbits\": [0, 5, 3, 6, 2, 7, 1, 4], \"fixed_reply_path\": [0, 7, 1, 6, 2, 5, 3, 4]}\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/replay.py",
+      "checkout": "PR",
+      "elapsed_seconds": 0.3982,
+      "exit_code": 0,
+      "output_sha256": "164527bfca5762ef40781d1327332888d134462e35b2b2aa53ae551bb1258583",
+      "output": "{\"alias_controls\": 2, \"edit_residues\": [0, 1, 2, 3, 4, 5, 6, 7], \"mixed_pairs\": 4320, \"native_width\": 288, \"outcomes\": {\"NO\": 4869, \"REPEAT\": 7005, \"TIMEOUT\": 75, \"YES\": 5331}, \"stamp_pairs\": 17280}\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/barrier.py",
+      "checkout": "PR",
+      "elapsed_seconds": 6.1643,
+      "exit_code": 0,
+      "output_sha256": "34a64cff9034156f0692995e6b5f5d56ce3b9682beb3f53297d88872007efdfb",
+      "output": "12 zero-memory toy runs: all addresses read for widths 3..8, ALSS and ASLS\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/symbolic.py",
+      "checkout": "PR",
+      "elapsed_seconds": 0.1591,
+      "exit_code": 0,
+      "output_sha256": "47f8c5cea94d572f037f80cb627cc4040e7c5a2031941b08948bfa20ba33e402",
+      "output": "4.13.3.0 mixed (5, 4, 7) ['sat', 'unsat', 'sat', 'unsat', 'sat', 'unsat']\n4.13.3.0 stamp (4, 2, 3) ['sat', 'unsat', 'sat', 'unsat', 'sat', 'unsat']\n"
+    },
+    {
+      "command": "python3 audits/store_orbit_review/multiplier.py $UPSTREAM",
+      "checkout": "PR",
+      "elapsed_seconds": 0.0552,
+      "exit_code": 0,
+      "output_sha256": "39b0e3a1e4206a13e4bb0de773769508d37aa882ced809b24fbb2083393aa3c6",
+      "output": "432 paired native-width replays on the 12 exact tuple keys\n192 keys, 66 prior exclusions, 12 proposed D=1 exclusions, 114 remaining\n64 independent marker/multiplier pairs; closure sizes at most 4 even / 3 odd\n"
+    },
+    {
+      "command": "lean lean/SixSlotMixedMask.lean",
+      "checkout": "PR",
+      "elapsed_seconds": 0.4028,
+      "exit_code": 0,
+      "output_sha256": "a5b3e0dedc9e4d869f22218c3472bcbf1ac36e9e6e78c272af30f60125dccd5c",
+      "output": "'SixSlotMixedMask.checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]\n'SixSlotMixedMask.allPaths' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]\n"
+    },
+    {
+      "command": "lean lean/SixSlotStoreStamp.lean",
+      "checkout": "PR",
+      "elapsed_seconds": 6.7003,
+      "exit_code": 0,
+      "output_sha256": "0a18cecad42339c649a67dffe88629f08bd5c8870524a06236597ed350f4db24",
+      "output": "'SixSlotStoreStamp.afterOverwrite' depends on axioms: [propext, Quot.sound]\n'SixSlotStoreStamp.fourCovers' depends on axioms: [propext]\n'SixSlotStoreStamp.baseOK' does not depend on any axioms\n'SixSlotStoreStamp.stampOK' depends on axioms: [propext]\n'SixSlotStoreStamp.markerOK' depends on axioms: [propext]\n'SixSlotStoreStamp.addProject' depends on axioms: [propext]\n'SixSlotStoreStamp.closed' depends on axioms: [propext]\n'SixSlotStoreStamp.unread' depends on axioms: [propext]\n'SixSlotStoreStamp.project' depends on axioms: [propext]\n'SixSlotStoreStamp.subtractProject' depends on axioms: [propext, Quot.sound]\n'SixSlotStoreStamp.editReplay' depends on axioms: [propext]\n"
+    },
+    {
+      "command": "lean lean/SixSlotSingleMarkerMul.lean",
+      "checkout": "PR",
+      "elapsed_seconds": 0.8431,
+      "exit_code": 0,
+      "output_sha256": "22aae4acd1ac95d026106f15da4212bb7296fad06e1138fa46ef6ceda4ba6b02",
+      "output": "'SixSlotSingleMarkerMul.closed' depends on axioms: [propext]\n'SixSlotSingleMarkerMul.unread' depends on axioms: [propext]\n"
+    }
+  ],
+  "failed_or_negative": [
+    {
+      "claim": "p-x at most four with arbitrary first cursor",
+      "result": "counterexample",
+      "path": [
+        4,
+        2,
+        1,
+        0,
+        7
+      ],
+      "command": "python3 audits/store_orbit_review/stress.py"
+    },
+    {
+      "claim": "four exceptional address orbits miss some residue",
+      "result": "counterexample even with deterministic replies",
+      "path": [
+        0,
+        7,
+        1,
+        6,
+        2,
+        5,
+        3,
+        4
+      ],
+      "command": "python3 audits/store_orbit_review/stress.py"
+    },
+    {
+      "claim": "fixed-marker-address proof extends to a moving raw-address marker",
+      "result": "all addresses visited in zero-memory toy controls",
+      "command": "python3 audits/store_orbit_review/barrier.py"
+    },
+    {
+      "stage": "Lean proof development",
+      "result": "initial bv_decide unsupported negation and shift; replaced by Fin 8 kernel decide. Initial multiplication proof named one excess constructor argument; corrected before successful compilation."
+    }
+  ]
+}
