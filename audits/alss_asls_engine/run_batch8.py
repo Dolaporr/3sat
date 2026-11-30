@@ -23,10 +23,10 @@ CHECKED_PIN = "a092b7f268e432cd1023854dad68b14e4de80a3a"
 SOURCES = ("lean/LangtonsAntArithRefinement.lean","audits/langtons_ant_arith_refinement_audit.py")
 
 
-def reconcile(upstream):
+def reconcile(upstream, expected_pin=CHECKED_PIN):
     def git(*args):
         return subprocess.check_output(["git","-C",upstream,*args])
-    assert git("rev-parse","HEAD").decode().strip()==CHECKED_PIN
+    assert git("rev-parse","HEAD").decode().strip()==expected_pin
     for name in SOURCES:
         assert git("show",ORIGINAL_PIN+":"+name)==(upstream/name).read_bytes()
     sys.path.insert(0,str(upstream/"audits"))
@@ -117,12 +117,12 @@ def survivors(out):
     return output
 
 
-def lean_build(lean,upstream):
+def lean_build(lean,upstream,extra_modules=(),batch=8):
     logs=[subprocess.check_output([lean,"--version"],text=True)]
     with tempfile.TemporaryDirectory() as p:
         env={**os.environ,"LEAN_PATH":p}
         modules=[(upstream/"lean","LangtonsAntArithRefinement")]
-        modules += [(HERE,x) for x in ("ZeroReset","AddSubPalettes","UnaryPalettes","Information","MarkerBoundary")]
+        modules += [(HERE,x) for x in ("ZeroReset","AddSubPalettes","UnaryPalettes","Information","MarkerBoundary",*extra_modules)]
         for root,name in modules:
             cmd=[lean,"-DwarningAsError=true","-o",Path(p)/(name+".olean"),name+".lean"]
             logs.append(f"build {name}\n")
@@ -133,7 +133,7 @@ def lean_build(lean,upstream):
     axioms = {p for group in re.findall(r"depends on axioms: \[([^\]]*)\]",output)
               for p in group.split(", ")}
     assert axioms <= {"propext","Quot.sound"}
-    output += "Batch 8 build passed: 0 sorrys, 0 custom axioms\n"
+    output += f"Batch {batch} build passed: 0 sorrys, 0 custom axioms\n"
     return output
 
 

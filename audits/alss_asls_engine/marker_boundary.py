@@ -6,7 +6,7 @@ from math import gcd
 
 class BoundaryPair:
     """Thirteen clauses with inter-clause whitespace selecting native width."""
-    def __init__(self, width, marker, builder):
+    def __init__(self, width, marker, builder, *, header_spaces=1):
         if width < 256 or width % 16 or not 0 <= marker < 16:
             raise ValueError("expected a native width and a small marker")
         self.w = width
@@ -17,7 +17,9 @@ class BoundaryPair:
         prior, clause, edit, _ = builder(2)
         forcing = prior.split(b"\n",1)[1].splitlines(keepends=True)
         self.suffix = forcing.pop()
-        header = b"p cnf 808 13 \n"
+        header = b"p"+b" "*header_spaces+b"cnf 808 13 \n"
+        if header_spaces % 2 != 1 or len(header)+len(clause)>self.W:
+            raise ValueError("header must be even and leave space for the zero-word control")
         offset = marker*self.W if marker else len(header)
         self.base = header.ljust(offset,b" ") + clause + b"".join(forcing)
         self.peer = self.base[:offset]+edit+self.base[offset+len(edit):]
@@ -117,14 +119,15 @@ def split(lo,hi,p,target):
     return hit,list(remove(lo,hi,hit))
 
 
-def sweep(pair):
+def sweep(pair, *, store_marker=None, horizon=6):
     """Partition all k=1..Q−1 for both raw-last LOAD-first orders."""
     q=1<<pair.w
     original = tuple(pair.ranges())
     marker = pair.marker
+    stored_marker = marker if store_marker is None else store_marker
     pending=[(1,q-1,(0,0),[])]
     result=[]
-    for load in range(1,7):
+    for load in range(1,horizon+1):
         following=[]
         for lo,hi,p,writes in pending:
             hit,remaining=split(lo,hi,p,marker)
@@ -137,9 +140,9 @@ def sweep(pair):
                         result.append((*erases,"erased",load))
                     for first,last in rest:
                         for c,d,nxt in reduced(first,last,(x[0]-1,x[1]),q):
-                            following.append((c,d,nxt,[(x,(0,marker)),(p,p),*writes]))
+                            following.append((c,d,nxt,[(x,(0,stored_marker)),(p,p),*writes]))
         pending=following
-    result.extend((lo,hi,"unresolved_by_load_6",6) for lo,hi,_,_ in pending)
+    result.extend((lo,hi,f"unresolved_by_load_{horizon}",horizon) for lo,hi,_,_ in pending)
     records=sorted(result)
     last=0
     counts=Counter()
@@ -148,7 +151,7 @@ def sweep(pair):
         last=hi
         size=hi-lo+1
         even=hi//2-(lo-1)//2
-        aligned=even if marker%2==0 else 0
+        aligned=even if stored_marker%2==0 else 0
         counts["alignment"]+=aligned
         counts[status]+=size-aligned
     assert last==q-1 and sum(counts.values())==q-1
