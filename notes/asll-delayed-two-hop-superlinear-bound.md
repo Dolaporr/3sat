@@ -1,0 +1,19 @@
+# Monochromatic-segment dirty-set bounds and $\Omega_P(N^D \log N)$ superlinear time machinery for the `C:ASLL` / `C:ALSL` `|d| ≥ 3` delayed two-hop scan
+
+In [reducing-two-load-one-store-asll-to-two-hop-scan.md](reducing-two-load-one-store-asll-to-two-hop-scan.md), all `16,384` distinct-register configurations of `L2S1A1B2 C:ASLL` (`720` labeled graphs) were excluded at every speed ($D \ge 1$) except the `18` syntactic tuples of the `|d| ≥ 3` delayed two-hop shifted crossed scan (`p ← p + d; M[x_2] ← p; x_1 ← M[p]; x_2 ← M[x_1]`).
+
+This note proves that even on the remaining `|d| ≥ 3` delayed two-hop scan, the dirty-memory frontier grows **completely independently of file length $L$ and word universe $Q$** as a function of the lap count $P$, providing a clean $\Omega_P(N^D \log N)$ superlinear time obstruction (strictly superlinear $\Omega_P(N \log N)$ at $D = 1$) on solid-space 2-bit XOR DIMACS files whenever the private sites and sign words avoid the bounded dirty set $D_P$:
+
+1. **Monochromatic-segment lemma (`monochromatic_tail_single_write`, `monochromatic_segment_at_most_2_writes`):** Along any contiguous segment of arbitrary length $k$ (e.g., an untouched zero-memory interval $[L, Q)$ with $v = 0$, or a solid ASCII whitespace block `'    '` inside $[0, L)$ with $v = h_{\text{space}}$), `stepAsll` modifies **at most 2 distinct addresses** when $M[v] \ne v$ (and **at most 3 distinct addresses** in the corner case $M[v] = v$), completely independent of $k$, $L$, and $Q$.
+2. **Exact $L, Q$-independent per-lap recurrence (`dirty_recurrence_bound`, `dirty_recurrence_bound5`):** On a base file with $E_0 = O_P(1)$ non-space words and boundary transitions, partitioning $\mathbb Z_Q$ by $D_P \cup B_0$ yields at most $|D_P| + E_0$ monochromatic segments, giving
+   $$|D_{P+1}| \le |D_P| + (|D_P| + E_0) + 3(|D_P| + E_0) = 5|D_P| + 4 E_0 \implies |D_P| \le E_0 \cdot 5^P.$$
+   Empirically (Check 2 of [asll_delayed_two_hop_superlinear_audit.py](../audits/asll_delayed_two_hop_superlinear_audit.py)), $|D_P|$ is even tighter ($O(|d| \cdot P)$) and **bit-for-bit identical** across $L \in \{64, 128, 256\}$ ($Q \in \{512, 1024, 2048\}$), with **zero** private-bit leaks across 20 full laps for `d ∈ {3, 5, -1, -5}`!
+3. **Zero-leak public-prefix invariant (`asll_public_step_zero_leak`) and two-step self-wipe (`asll_s0_wiped_in_2_steps`):** As long as $D_P$ avoids $\{s_0, s_1, w_0, w_1\}$ (where $E_0 \cdot 5^P \ll \min(L, 9^{w/8})$ holds up to $P = \Omega(\log N)$ laps, i.e., $T = P \cdot Q = \Omega_{d,P}(N^D \log N)$ steps!), all four 2-bit XOR inputs execute **identical** writes and produce `x_2 = 0` at $s_0, s_1$ (making 2-bit XOR impossible within $P$ laps by `two_bit_single_site_cannot_xor` of [OneLoadOneStoreTwoAluAnalysis.lean](../lean/OneLoadOneStoreTwoAluAnalysis.lean)). Moreover, when $s_0$ is surrounded by untouched `h_space` words, the value `s_0` written to `M[v]` at step `s_0` is immediately overwritten to `s_0 + 2d` just two steps later (`asll_s0_wiped_in_2_steps`).
+
+---
+
+## Verification and standard tests
+
+- **Lean 4.19.0:** [AsllDelayedTwoHopSuperlinear.lean](../lean/AsllDelayedTwoHopSuperlinear.lean) compiles with exit `0`, zero `sorry`s, zero warnings, and zero axioms (`monochromatic_tail_single_write`, `monochromatic_segment_at_most_2_writes`, `dirty_recurrence_bound`, `dirty_bound_le_E0_mul_pow4`, `dirty_recurrence_bound5`, `dirty_bound5_le_E0_mul_pow5`, `asll_public_step_zero_leak`, `asll_s0_wiped_in_2_steps`).
+- **Audit:** [asll_delayed_two_hop_superlinear_audit.py](../audits/asll_delayed_two_hop_superlinear_audit.py) passes all 3 checks.
+- **Scope note:** Formally proves the exact monochromatic-segment bound, $E_0 \cdot 5^P$ recurrence, zero-leak prefix invariance, and 2-step self-wipe; leaves unlimited-time ($P \gg \log N$) exclusion of `|d| ≥ 3` delayed two-hop scans in `C:ASLL` / `C:ALSL` explicitly open (six-instruction map remains at `1,008/0/11`).
