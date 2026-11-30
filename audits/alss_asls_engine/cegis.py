@@ -2,7 +2,7 @@
 from provenance import verify_script
 
 
-def query(width, clauses, obligation):
+def query(width, clauses, obligation, rule="x-p"):
     q = 1 << width
     ty = f"(_ BitVec {width})"
     bv = lambda n: f"(_ bv{n} {width})"
@@ -16,9 +16,20 @@ def query(width, clauses, obligation):
         return f"((_ extract 2 0) {t})"
     def select(mem,a):
         return f"(select {mem} {a})"
+    def palette(cursor):
+        c = low("c")
+        terms = {
+            "x-p": ("#b000",c,f"(bvneg {c})"),
+            "p-x": ("#b000",f"(bvneg {c})"),
+            "p+x": ("#b000",c,f"(bvadd {c} {c})",f"(bvshl {c} #b010)"),
+        }[rule]
+        return "(or " + " ".join(f"(= {low(cursor)} {t})" for t in terms) + ")"
+
+    if rule != "x-p":
+        lines.append("(assert (not rawLast))")
+
     def basic(mem, cursor):
-        rs = [f"(= {low(cursor)} #b000)",f"(= {low(cursor)} {low('c')})",
-              f"(= {low(cursor)} {low('(bvneg c)')})"]
+        rs = [palette(cursor)]
         terms = ["(or " + " ".join(rs) + ")"]
         if "stable_zero" in clauses:
             terms.append(f"(or (= {select(mem,zero)} {zero}) (= {select(mem,zero)} c))")
@@ -41,7 +52,9 @@ def query(width, clauses, obligation):
 
     def turn(mem,cursor):
         lines.append(f"(define-fun x () {ty} {select(mem,cursor)})")
-        lines.append(f"(define-fun nextP () {ty} (bvsub x {cursor}))")
+        update = {"x-p":f"(bvsub x {cursor})","p-x":f"(bvsub {cursor} x)",
+                  "p+x":f"(bvadd {cursor} x)"}[rule]
+        lines.append(f"(define-fun nextP () {ty} {update})")
         lines.append(f"(define-fun nextM () {ar} (ite rawLast "
                      f"(store (store {mem} {cursor} {cursor}) x c) "
                      f"(store (store {mem} x c) {cursor} {cursor})))")
@@ -57,9 +70,7 @@ def query(width, clauses, obligation):
         lines += [f"(assert {inv('m','p')})",f"(assert (not {inv('nextM','nextP')}))"]
     else:
         # The desired uniform obstruction uses a fixed three-element palette.
-        lines += [f"(assert {inv('m','p')})",
-                  f"(assert (not (or (= {low('p')} #b000) (= {low('p')} {low('c')}) "
-                  f"(= {low('p')} {low('(bvneg c)')}))))"]
+        lines += [f"(assert {inv('m','p')})", f"(assert (not {palette('p')}))"]
     lines.append("(check-sat)")
     fields = ["p","c","rawLast","prefixMarker","prefixOwn"]
     if obligation != "implication":

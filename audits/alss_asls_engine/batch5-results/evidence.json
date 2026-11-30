@@ -1,0 +1,5033 @@
+{
+  "cegis": [
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00293,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "model": {
+            "c": "#b00111",
+            "nextP": "#b01011",
+            "p": "#b00111",
+            "prefixMarker": "false",
+            "prefixOwn": "false",
+            "rawLast": "false",
+            "x": "#b00100"
+          },
+          "seconds": 0.00399,
+          "status": "sat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.00459,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [],
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00449,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "seconds": 0.15284,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.17396,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [
+        "address_guard"
+      ],
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00268,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "model": {
+            "c": "#b00100",
+            "nextP": "#b11101",
+            "p": "#b00100",
+            "prefixMarker": "false",
+            "prefixOwn": "false",
+            "rawLast": "false",
+            "x": "#b00111"
+          },
+          "seconds": 0.00391,
+          "status": "sat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.00413,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [],
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00387,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "seconds": 0.06764,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.15904,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [
+        "address_guard"
+      ],
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00258,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "model": {
+            "c": "#b000111",
+            "nextP": "#b001011",
+            "p": "#b000111",
+            "prefixMarker": "false",
+            "prefixOwn": "false",
+            "rawLast": "false",
+            "x": "#b000100"
+          },
+          "seconds": 0.00412,
+          "status": "sat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.00437,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [],
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.0049,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "seconds": 0.34278,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.86661,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [
+        "address_guard"
+      ],
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00256,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "model": {
+            "c": "#b000100",
+            "nextP": "#b111101",
+            "p": "#b000100",
+            "prefixMarker": "false",
+            "prefixOwn": "false",
+            "rawLast": "false",
+            "x": "#b000111"
+          },
+          "seconds": 0.00388,
+          "status": "sat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.00433,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [],
+      "rule": "p-x",
+      "width": 6
+    },
+    {
+      "checks": {
+        "implication": {
+          "seconds": 0.00415,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "inductiveness": {
+          "seconds": 0.27558,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        "initialization": {
+          "seconds": 0.79793,
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      },
+      "clauses": [
+        "address_guard"
+      ],
+      "rule": "p-x",
+      "width": 6
+    }
+  ],
+  "cleanup": [
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 0,
+          "seconds": 0.06923,
+          "sha256": "6fed806b17bbecd35964f736b348424a3591fb5aa31ed8387f508c8029284479",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 0,
+          "seconds": 0.07119,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 0,
+          "seconds": 0.06568,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 0,
+          "seconds": 0.07828,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 0,
+          "seconds": 0.08057,
+          "sha256": "8cc506e6fdd8670a112e90cb7343a20e757b31377e9d7740a2137d7ce76b2bd0",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 0,
+          "seconds": 0.0806,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 0,
+          "seconds": 0.02177,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 0,
+          "seconds": 0.03232,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.58391,
+            "smt_sha256": "6544f518f54017b958ead39a3a14303e8e2f234dee5d47fb566a303e446de88e",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.04201,
+            "smt_sha256": "fe448c40b0b5acf75ae119a008e60ed10d742d514f3639676744b5e97de8774c",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 21,
+        "orders": [
+          [
+            "alssPX",
+            0
+          ],
+          [
+            "alssPX",
+            3
+          ],
+          [
+            "aslsLSAS",
+            0
+          ],
+          [
+            "aslsSLSA",
+            1
+          ]
+        ],
+        "seconds": 12.04201,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 5,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 1,
+          "seconds": 0.01165,
+          "sha256": "6fed806b17bbecd35964f736b348424a3591fb5aa31ed8387f508c8029284479",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 1,
+          "seconds": 0.02497,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 1,
+          "seconds": 0.01824,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 1,
+          "seconds": 0.02278,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 1,
+          "seconds": 0.00753,
+          "sha256": "8cc506e6fdd8670a112e90cb7343a20e757b31377e9d7740a2137d7ce76b2bd0",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 1,
+          "seconds": 0.02867,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 1,
+          "seconds": 0.00912,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 1,
+          "seconds": 0.02053,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.53976,
+            "smt_sha256": "4835f9e22d3f3dd662005b467086ad1322e27d23750eee99bc977aa389406fea",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.04656,
+            "smt_sha256": "2086936a8b1fad88c3b2d2ca20d6ac4b1a66176a978f4b8151b7bae50e51ca32",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 21,
+        "orders": [
+          [
+            "alssXP",
+            0
+          ],
+          [
+            "alssXP",
+            3
+          ]
+        ],
+        "seconds": 12.04656,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 5,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 2,
+          "seconds": 0.00532,
+          "sha256": "a79080c2013ed0c3d43a40606c710a208ef129b512d1b7e2fa37135fae68162c",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 2,
+          "seconds": 0.02107,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 2,
+          "seconds": 0.01836,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 2,
+          "seconds": 0.02139,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 2,
+          "seconds": 0.00925,
+          "sha256": "ade9876bad67b550532621209e6d4d9dac6d81fbc22a7d122beac3fc336cd972",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 2,
+          "seconds": 0.02773,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 2,
+          "seconds": 0.01718,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 2,
+          "seconds": 0.017,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.562,
+            "smt_sha256": "059c316a7ce91d710a3b0093f194de5469647e2e069246bdc4092bb588ef8225",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.06581,
+            "smt_sha256": "fce4b2a92ce6247efdc94cc199b4ff5b64bdd9afeaf7517ef05cf06023ac5f04",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 24,
+        "orders": [
+          [
+            "alssPX",
+            0
+          ],
+          [
+            "alssPX",
+            3
+          ],
+          [
+            "aslsLSAS",
+            0
+          ],
+          [
+            "aslsSLSA",
+            1
+          ]
+        ],
+        "seconds": 12.06581,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 5,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 3,
+          "seconds": 0.00582,
+          "sha256": "a79080c2013ed0c3d43a40606c710a208ef129b512d1b7e2fa37135fae68162c",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 3,
+          "seconds": 0.02171,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 3,
+          "seconds": 0.01314,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 3,
+          "seconds": 0.02713,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 3,
+          "seconds": 0.0093,
+          "sha256": "ade9876bad67b550532621209e6d4d9dac6d81fbc22a7d122beac3fc336cd972",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 3,
+          "seconds": 0.0301,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 3,
+          "seconds": 0.01357,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 3,
+          "seconds": 0.02196,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.5545,
+            "smt_sha256": "cba0175d6e3e531c9a82463921fd82c6d8dad70188965c0b508f0507e85013ab",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.06826,
+            "smt_sha256": "b51f84c9625b453e0d4261c077aeda90c235ab28d14f964ccc0a5d383781e3b1",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 24,
+        "orders": [
+          [
+            "alssXP",
+            0
+          ],
+          [
+            "alssXP",
+            3
+          ]
+        ],
+        "seconds": 12.06826,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 5,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 4,
+          "seconds": 0.0052,
+          "sha256": "6fed806b17bbecd35964f736b348424a3591fb5aa31ed8387f508c8029284479",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 4,
+          "seconds": 0.01365,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 4,
+          "seconds": 0.01181,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 4,
+          "seconds": 0.01563,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 4,
+          "seconds": 0.00858,
+          "sha256": "8cc506e6fdd8670a112e90cb7343a20e757b31377e9d7740a2137d7ce76b2bd0",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 4,
+          "seconds": 0.01635,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 4,
+          "seconds": 0.01141,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 4,
+          "seconds": 0.01625,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.5455,
+            "smt_sha256": "defd35a7370c13ab1ae1a54a9161ce6d723f12344e4a60522efb31ac8a3edd8d",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.04462,
+            "smt_sha256": "b3d7d6ced0c60193bcfb4c885ee3e8e8ad925de6f01e0cc00a9e440b6deec552",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 21,
+        "orders": [
+          [
+            "alssPX",
+            0
+          ],
+          [
+            "alssPX",
+            3
+          ],
+          [
+            "aslsLSAS",
+            0
+          ],
+          [
+            "aslsSLSA",
+            1
+          ]
+        ],
+        "seconds": 12.04462,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 6,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 5,
+          "seconds": 0.00411,
+          "sha256": "6fed806b17bbecd35964f736b348424a3591fb5aa31ed8387f508c8029284479",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 5,
+          "seconds": 0.01743,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 5,
+          "seconds": 0.00839,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 5,
+          "seconds": 0.02308,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 5,
+          "seconds": 0.00849,
+          "sha256": "8cc506e6fdd8670a112e90cb7343a20e757b31377e9d7740a2137d7ce76b2bd0",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 5,
+          "seconds": 0.02211,
+          "sha256": "c36421ba45abc2aacb1f597f9deddeb7c841be45361c6ced7a6d551733edf98b",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 5,
+          "seconds": 0.00903,
+          "sha256": "842de613f284365155c5d2b57ba498fffe39c970841fb7e2f8aeb0a6978e7d82",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 5,
+          "seconds": 0.01749,
+          "sha256": "f42734a88b822295d6aa4559e28d4e9d79c8a97a52c44f89502a23f7f2df96f4",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.53946,
+            "smt_sha256": "edcde03c47f7d4a2c5a6f15186deab8397fa3d133fef691fcd852792f9de9b5c",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.04755,
+            "smt_sha256": "21ee9b6d1366ed74fa992c7219db6312820b72bd127e0f37395342edce8e9644",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 21,
+        "orders": [
+          [
+            "alssXP",
+            0
+          ],
+          [
+            "alssXP",
+            3
+          ]
+        ],
+        "seconds": 12.04755,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 6,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 6,
+          "seconds": 0.00455,
+          "sha256": "a79080c2013ed0c3d43a40606c710a208ef129b512d1b7e2fa37135fae68162c",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 6,
+          "seconds": 0.02069,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 6,
+          "seconds": 0.0155,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 6,
+          "seconds": 0.02113,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 6,
+          "seconds": 0.00932,
+          "sha256": "ade9876bad67b550532621209e6d4d9dac6d81fbc22a7d122beac3fc336cd972",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 6,
+          "seconds": 0.02104,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 6,
+          "seconds": 0.01535,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 6,
+          "seconds": 0.02198,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.56175,
+            "smt_sha256": "69c0dfa540ccfbc938253b1404d9a5a7e0a2fdbdcf7350d2f48f7d0d5453bf11",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.76754,
+            "smt_sha256": "3670a89b7f06560682c7ba0d65766d5ac41c6a67a16d2792a793e3a55bc91b97",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 24,
+        "orders": [
+          [
+            "alssPX",
+            0
+          ],
+          [
+            "alssPX",
+            3
+          ],
+          [
+            "aslsLSAS",
+            0
+          ],
+          [
+            "aslsSLSA",
+            1
+          ]
+        ],
+        "seconds": 12.76754,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 6,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    },
+    {
+      "cases": [
+        {
+          "marker_residue": 0,
+          "query": 7,
+          "seconds": 0.00526,
+          "sha256": "a79080c2013ed0c3d43a40606c710a208ef129b512d1b7e2fa37135fae68162c",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 1,
+          "query": 7,
+          "seconds": 0.02085,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 2,
+          "query": 7,
+          "seconds": 0.01649,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 3,
+          "query": 7,
+          "seconds": 0.01931,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 4,
+          "query": 7,
+          "seconds": 0.00854,
+          "sha256": "ade9876bad67b550532621209e6d4d9dac6d81fbc22a7d122beac3fc336cd972",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 5,
+          "query": 7,
+          "seconds": 0.02254,
+          "sha256": "9334a3948eab2aff134725e7540f624e2dae44ae76befcf685247d842c1b38c3",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 6,
+          "query": 7,
+          "seconds": 0.01136,
+          "sha256": "5150961bb8b36fe1ce89d4fb829a1e120b5fe7c7ff09f521c80d825fa533f800",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        },
+        {
+          "marker_residue": 7,
+          "query": 7,
+          "seconds": 0.01414,
+          "sha256": "66e833b58976638ebfefd4f61715f25a9ffd3c36b63c2079cad2b1094e35816f",
+          "status": "unsat",
+          "z3": "4.13.3.0"
+        }
+      ],
+      "lemma": "SixSlotZeroReset.allRunDual",
+      "method": "proved palette; erase transition equations; split c mod 8",
+      "previous": {
+        "attempts": [
+          {
+            "seconds": 3.55472,
+            "smt_sha256": "f77aeadddf2f0ebeabbc13721a0641dd7370fffe1efe5dca8679ff4ecb80eac2",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          },
+          {
+            "seconds": 12.08004,
+            "smt_sha256": "25f039bd65b89caec3f8e1d3c0c9190bd2c27ceceec124bcd13c27cd4215d1d2",
+            "status": "unknown",
+            "z3": "4.13.3.0"
+          }
+        ],
+        "loads": 24,
+        "orders": [
+          [
+            "alssXP",
+            0
+          ],
+          [
+            "alssXP",
+            3
+          ]
+        ],
+        "seconds": 12.08004,
+        "status": "unknown",
+        "threshold": 4,
+        "width": 6,
+        "z3": "4.13.3.0"
+      },
+      "status": "unsat_by_checked_lemma_and_exhaustive_marker_split"
+    }
+  ],
+  "command": "python3 audits/alss_asls_engine/run_addsub.py UPSTREAM --lean LEAN --output OUTPUT",
+  "coverage": [
+    {
+      "minimum": 13,
+      "payload": "c/c",
+      "rule": "p+x",
+      "seconds": 0.0202,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          true,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 13,
+        "max_residues": 8,
+        "order": "alssPX",
+        "states": 13,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 14,
+      "payload": "c/p",
+      "rule": "p+x",
+      "seconds": 0.01631,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          false,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 14,
+        "max_residues": 8,
+        "order": "alssXP",
+        "states": 14,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 13,
+      "payload": "c/x",
+      "rule": "p+x",
+      "seconds": 0.01234,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          false,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 13,
+        "max_residues": 8,
+        "order": "alssXP",
+        "states": 13,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 26,
+      "payload": "p/c",
+      "rule": "p+x",
+      "seconds": 0.07645,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          true,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 26,
+        "max_residues": 8,
+        "order": "alssPX",
+        "states": 26,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 14,
+      "payload": "c/c",
+      "rule": "p-x",
+      "seconds": 0.0173,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          true,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 14,
+        "max_residues": 8,
+        "order": "alssPX",
+        "states": 14,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 14,
+      "payload": "c/p",
+      "rule": "p-x",
+      "seconds": 0.02304,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          false,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 14,
+        "max_residues": 8,
+        "order": "alssXP",
+        "states": 14,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 14,
+      "payload": "c/x",
+      "rule": "p-x",
+      "seconds": 0.02591,
+      "status": "sat",
+      "witness": {
+        "cut": [
+          false,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 14,
+        "max_residues": 8,
+        "order": "alssXP",
+        "states": 14,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "width": 3
+      },
+      "z3": "4.13.3.0"
+    },
+    {
+      "minimum": 254,
+      "payload": "p/c",
+      "rule": "p-x",
+      "status": "bfs_and_replay",
+      "witness": {
+        "cut": [
+          true,
+          false,
+          1
+        ],
+        "entry": 1,
+        "initial": {},
+        "loads": 254,
+        "max_residues": 8,
+        "order": "alssPX",
+        "states": 254,
+        "status": "coverage",
+        "trace": [
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "width": 3
+      }
+    }
+  ],
+  "exclusions": [
+    [
+      "alssXP",
+      "p",
+      "c",
+      "p",
+      "x",
+      "add"
+    ],
+    [
+      "alssXP",
+      "p",
+      "c",
+      "p",
+      "x",
+      "sub"
+    ],
+    [
+      "alssXP",
+      "p",
+      "c",
+      "x",
+      "p",
+      "add"
+    ],
+    [
+      "alssXP",
+      "p",
+      "c",
+      "x",
+      "p",
+      "rsub"
+    ]
+  ],
+  "finite_screen": [
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 13,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 13,
+          "status": "coverage",
+          "width": 3
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p+x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 355,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 172,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 355,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 172,
+          "status": "coverage",
+          "width": 4
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p+x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 9,
+          "max_residues": 6,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 9,
+          "max_residues": 6,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 5,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 5,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 15,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p+x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 16,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 224,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 366,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 209,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "aslsLSAS",
+          "states": 211,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p+x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 9,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 10,
+          "max_residues": 6,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 9,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 6,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 6,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 13,
+          "status": "coverage",
+          "width": 3
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p+x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 181,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 192,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 13,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 178,
+          "status": "coverage",
+          "width": 4
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p+x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 9,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 9,
+          "max_residues": 6,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 5,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 27,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 27,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 26,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 26,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p+x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 29,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 4695,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 28,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 4069,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 75,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p+x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 6,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 5,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p+x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 5,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p+x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 15,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 15,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p-x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 529,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 354,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 529,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 354,
+          "status": "coverage",
+          "width": 4
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p-x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 5,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        }
+      ],
+      "payload": "c/c",
+      "rule": "p-x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 15,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p-x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 16,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 439,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 603,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 436,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "entry": 0,
+          "loads": 16,
+          "max_residues": 8,
+          "order": "aslsLSAS",
+          "states": 439,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p-x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            true,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            true,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        }
+      ],
+      "payload": "c/p",
+      "rule": "p-x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 15,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 14,
+          "status": "coverage",
+          "width": 3
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p-x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 16,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 365,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 15,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 377,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 14,
+          "max_residues": 8,
+          "order": "alssXP",
+          "states": 362,
+          "status": "coverage",
+          "width": 4
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p-x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 8,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 4,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 8,
+          "max_residues": 5,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 4,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            1
+          ],
+          "loads": 4,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        }
+      ],
+      "payload": "c/x",
+      "rule": "p-x",
+      "width": 6
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 255,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 255,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 254,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 254,
+          "status": "coverage",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 3
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p-x",
+      "width": 3
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "entry": 0,
+          "loads": 255,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 86768,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "entry": 1,
+          "loads": 254,
+          "max_residues": 8,
+          "order": "alssPX",
+          "states": 85510,
+          "status": "coverage",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 17,
+          "status": "fixed_point",
+          "width": 4
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 4
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p-x",
+      "width": 4
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 7,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 6,
+          "max_residues": 3,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 610,
+          "status": "fixed_point",
+          "width": 5
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 5
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p-x",
+      "width": 5
+    },
+    {
+      "outcomes": [
+        {
+          "cut": [
+            true,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            true,
+            false,
+            1
+          ],
+          "loads": 2,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            null
+          ],
+          "loads": 3,
+          "max_residues": 2,
+          "states": 1000,
+          "status": "state_budget",
+          "width": 6
+        },
+        {
+          "cut": [
+            false,
+            false,
+            0
+          ],
+          "loads": 1,
+          "max_residues": 1,
+          "states": 2,
+          "status": "fixed_point",
+          "width": 6
+        }
+      ],
+      "payload": "p/c",
+      "rule": "p-x",
+      "width": 6
+    }
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "lean_output": "'SixSlotAddSub.cursorLastMiss' depends on axioms: [propext, Quot.sound]\n'SixSlotAddSub.alignedMarker' depends on axioms: [propext, Quot.sound]\n",
+  "lean_sha256": "013a8938365f83233d0b239645085261b997d92567b50c7d427f47bf60267c9b",
+  "minimum_scope": "widths 3 and 4, all modulo-eight-aligned initial memories and all order/entry pairs; odd marker normalized to 1",
+  "newly_excluded": 4,
+  "parent": "5d2ed6ea1fa4d92d8f913c469a93e2007ad25f02",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "raw_last_zero_memory_replay": [
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 3
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 3
+    },
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 4
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 4
+    },
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 5
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 5
+    },
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 6
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 6
+    },
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 16
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 16
+    },
+    {
+      "entry": 1,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "alssPX",
+      "width": 288
+    },
+    {
+      "entry": 0,
+      "first_load_by_residue": {
+        "0": 1,
+        "1": 254,
+        "2": 126,
+        "3": 62,
+        "4": 30,
+        "5": 14,
+        "6": 6,
+        "7": 2
+      },
+      "initial": "all zero",
+      "marker": 1,
+      "order": "aslsSLSA",
+      "width": 288
+    }
+  ],
+  "rejected_attempts": [
+    "Solver timeout remained on the split full transition formulas even with the proved palette. The successful replay uses the implied weaker palette-only formula.",
+    "The first Lean version used a reserved theorem identifier; renamed it before compilation."
+  ],
+  "remaining": 104,
+  "schema_version": 1,
+  "seconds": 6.777,
+  "upstream": "c6f59848871f99b0c9b4e35b912425035d154165",
+  "working_set": 108
+}

@@ -1,0 +1,19 @@
+cursor	payload	baseline_open	excluded_now	open	min_width_3_4_toy_loads	unconditional_order_bound	aligned_marker_bound
+x-p	c/c	6	0	6	-	-	-
+x-p	c/p	6	0	6	-	-	-
+p+x	c/c	6	0	6	13	-	8/d for d>1 dividing gcd(c,8)
+p+x	c/p	6	0	6	14	-	8/d for d>1 dividing gcd(c,8)
+p+x	c/x	6	0	6	13	-	8/d for d>1 dividing gcd(c,8)
+p-x	c/c	6	0	6	14	-	8/d for d>1 dividing gcd(c,8)
+p-x	c/p	6	0	6	14	-	8/d for d>1 dividing gcd(c,8)
+p-x	c/x	6	0	6	14	-	8/d for d>1 dividing gcd(c,8)
+p-x	p/c	6	2	4	254	alssXP: 2	8/d for d>1 dividing gcd(c,8)
+x+c	c/p	6	0	6	-	-	-
+x+c	p/c	6	0	6	-	-	-
+x+c	p/p	6	0	6	-	-	-
+x+c	p/x	6	0	6	-	-	-
+x-c	c/p	6	0	6	-	-	-
+x-c	p/c	6	0	6	-	-	-
+x-c	p/p	6	0	6	-	-	-
+x-c	p/x	6	0	6	-	-	-
+p+x	p/c	6	2	4	26	alssXP: 4	8/d for d>1 dividing gcd(c,8)

@@ -1,28 +1,48 @@
-"""Exact reverse-subtraction LOAD cuts with ordered STORE provenance."""
+"""Exact LOAD cuts with ordered STORE provenance."""
 import re
 import time
 from search import solve
 
 
-def cut_script(width, bound, payload, raw_last, premark, target=4, timeout=3500, raw_after_alu=False):
+def cut_script(width, bound, payload, raw_last, premark, target=4, timeout=3500, raw_after_alu=False, rule="x-p", qualified_palette=False, marker_residue=None):
     ty = f"(_ BitVec {width})"
     bv = lambda n: f"(_ bv{n} {width})"
     emit = ["(set-logic QF_BV)", f"(set-option :timeout {timeout})"]
     emit += [f"(declare-const c {ty})"]
     writes = [(bv(0),bv(0))] if premark == "zero" else [(bv(0),"c")] if premark == "marker" else []
+    if marker_residue is not None:
+        emit.append(f"(assert (= ((_ extract 2 0) c) #b{marker_residue:03b}))")
+    def update(p,x):
+        if rule == "x-p":
+            return f"(bvsub {x} {p})"
+        if rule == "p+x":
+            return f"(bvadd {p} {x})"
+        if rule == "p-x":
+            return f"(bvsub {p} {x})"
+        raise ValueError(rule)
     for i in range(bound):
         emit += [f"(declare-const fresh{i} {ty})",
                  f"(assert (= ((_ extract 2 0) fresh{i}) #b000))"]
-        p = bv(0) if i == 0 else f"(bvsub x{i-1} p{i-1})"
+        p = bv(0) if i == 0 else update(f"p{i-1}",f"x{i-1}")
         emit.append(f"(define-fun p{i} () {ty} {p})")
         x = f"fresh{i}"
         for addr, value in writes:
             x = f"(ite (= p{i} {addr}) {value} {x})"
         emit.append(f"(define-fun x{i} () {ty} {x})")
-        p_store = f"p{i}", "c" if payload == "c/p" else f"p{i}"
-        raw_cursor = f"(bvsub x{i} p{i})" if raw_after_alu else f"p{i}"
-        x_store = f"x{i}", raw_cursor if payload == "c/p" else "c"
+        values = {"p": f"p{i}", "c": "c", "x": f"x{i}"}
+        at_p, at_x = payload.split("/")
+        p_store = f"p{i}", values[at_p]
+        if raw_after_alu:
+            values["p"] = update(f"p{i}",f"x{i}")
+        x_store = f"x{i}", values[at_x]
         writes += [p_store,x_store] if raw_last else [x_store,p_store]
+    if qualified_palette:
+        if (rule,payload) != ("x-p","p/c"):
+            raise ValueError("the qualified lemma applies only to Batch 4")
+        for i in range(bound):
+            r = f"((_ extract 2 0) p{i})"
+            emit.append(f"(assert (or (= {r} #b000) (= {r} ((_ extract 2 0) c)) "
+                        f"(= {r} (bvneg ((_ extract 2 0) c)))))")
     hits = []
     for r in range(8):
         matches = " ".join(f"(= ((_ extract 2 0) p{i}) #b{r:03b})" for i in range(bound))
@@ -47,3 +67,25 @@ def verify_script(text, fields=()):
                 r"\(([\w]+) (true|false|#x[0-9a-f]+|#b[01]+)\)", " ".join(model)
             ))
     return record
+
+
+def qualified_fourth_residue(bound, marker_residue):
+    """Drop the transition equations after applying the proved per-LOAD lemma.
+
+    This overapproximation of the exact trace keeps only membership in the
+    fixed three-residue palette, so its UNSAT result entails the original
+    query. Splitting the marker residue makes all 64 jobs deterministic.
+    """
+    palette = sorted({0,marker_residue,(-marker_residue)%8})
+    text = ["(set-logic QF_BV)", "(set-option :timeout 5000)"]
+    for i in range(bound):
+        values = " ".join(f"(= p{i} #b{v:03b})" for v in palette)
+        text += [f"(declare-const p{i} (_ BitVec 3))",f"(assert (or {values}))"]
+    for v in range(8):
+        values = " ".join(f"(= p{i} #b{v:03b})" for i in range(bound))
+        text.append(f"(define-fun hit{v} () Bool (or {values}))")
+    from itertools import combinations
+    four_hits = ["(and " + " ".join(f"hit{v}" for v in chosen) + ")"
+                 for chosen in combinations(range(8),4)]
+    text += ["(assert (or " + " ".join(four_hits) + "))", "(check-sat)"]
+    return "\n".join(text)+"\n"
