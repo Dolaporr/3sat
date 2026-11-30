@@ -1,5 +1,9 @@
 # Research journal
 
+## 30 November, `L1S1A2B2` mixed `shl`/`shr` $O_P(\log^3 N)$ canonical bit-slice orbit closure (`+6,664` closed, `76.88%` resolved)
+
+Closed all `6,664` mixed `(shl/shr, shl/shr)` binary-ISA adaptive configurations of `L1S1A2B2 {C:AALS, C:AASL, C:ALAS}` at every speed ($D \ge 1$) under an omniscient atomic-event schedule, lifting total `L1S1A2B2` binary-ISA resolution from `73.99%` to **`76.88%` (`177,136 / 230,400`)**. Formalized in pure Lean 4 (`MixedShiftSliceOrbitClosure.lean`, zero `sorry`, zero warnings, zero axioms) and audited (`mixed_shift_slice_orbit_audit.py`, all 2 checks passed): proved `inSlice_shl_closed`, `inSlice_shr_closed`, and `l1s1a2_mixed_shl_shr_oracle_inv`, confining `(M, p, y, x)` permanently inside `InSlice w B` of size $\le |B| (w + 1)^3 = O_P(\log^3 N) \ll N$. [Mixed shl/shr bit-slice orbit closure](notes/mixed-shift-slice-orbit-closure.md)
+
 ## 30 November, Moonshot #3 deep dive: external-memory / cache-hierarchy I/O lower bounds and expander disk-block boundary amplification
 
 Extended Moonshot #3 to the External-Memory / Cache-Hierarchy RAM model (fast cache $M_{\text{fast}}$ with free internal random access, slow disk block size $B_{\text{blk}}$). Formalized in pure Lean 4 (`ExternalMemoryExpanderRamLowerBound.lean`, zero `sorry`, zero warnings, zero axioms) and audited (`external_memory_expander_ram_audit.py`, all 2 checks passed): (1) proved Hong–Kung / Aggarwal–Vitter epoch I/O lower bounds (`epoch_io_lower_bound`, `cache_epoch_bandwidth_bound`); (2) proved `expander_disk_block_boundary_amplification` ($\alpha_{\text{num}} N \le 2 \alpha_{\text{den}} \cdot \mathrm{interBlockEdges}$ across *every* disk layout, defeating contiguous block locality); and (3) proved `external_memory_multicut_io_lower_bound`. [External-memory I/O expander RAM bounds](notes/external-memory-io-expander-ram-lower-bounds.md)
