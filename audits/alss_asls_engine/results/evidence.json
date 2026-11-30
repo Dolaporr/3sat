@@ -1,0 +1,528 @@
+{
+  "arithmetic_working_set": 114,
+  "assumptions": "initial registers zero; every original RAM word multiple of 8; shared marker; both entry prefix states",
+  "base": "1db15cf36e46e8489f51f6cec87bdd61d59420f9",
+  "command": "python3 audits/alss_asls_engine/run.py UPSTREAM --lean LEAN --output OUTPUT",
+  "development_failures": [
+    "First validator ignored the wrapped raw-STORE prefix in XLPA; cyclic prefix extraction fixed it.",
+    "Initial generated Lean proof relied on simp_all after splitting; replaced it with case splits and kernel decision."
+  ],
+  "entries": [
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "alssPX",
+        "c",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    },
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "alssPX",
+        "c",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    },
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "alssXP",
+        "c",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    },
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "alssXP",
+        "c",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    },
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "asls",
+        "c",
+        "c",
+        "x",
+        "p",
+        "sub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    },
+    {
+      "formal_trace_ref": "SixSlotSharedMarker.lean",
+      "key": [
+        "asls",
+        "c",
+        "c",
+        "p",
+        "x",
+        "rsub"
+      ],
+      "status": "open in DIMACS; toy residue lockout falsified"
+    }
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "lean_exit": 0,
+  "lean_output": "'SixSlotSharedMarker.covers5' depends on axioms: [propext, Quot.sound]\n'SixSlotSharedMarker.covers6' depends on axioms: [propext, Quot.sound]\n'SixSlotSharedMarker.evenClosure' depends on axioms: [propext, Quot.sound]\n",
+  "lean_source_sha256": "10c063c8b4142dee4aee94cdfa8733a543d7adc7ce3ad69bf24e387566f59ff6",
+  "next_clusters": [
+    {
+      "best_example": {
+        "entry": 0,
+        "memory": {
+          "0": 16,
+          "1": 24,
+          "2": 16,
+          "3": 8,
+          "4": 8,
+          "6": 16,
+          "7": 16,
+          "11": 8,
+          "12": 24,
+          "13": 16,
+          "14": 24,
+          "15": 8,
+          "16": 8,
+          "17": 16,
+          "22": 8,
+          "23": 16,
+          "26": 16,
+          "27": 8,
+          "28": 8,
+          "31": 24
+        },
+        "order": "alssPX",
+        "trace": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            16
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            23,
+            16
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            24,
+            31
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            29,
+            0
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            27,
+            8
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            19,
+            0
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            20,
+            0
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "max_observed_residues": 8,
+      "payload": [
+        "c",
+        "p"
+      ],
+      "status": "finite sample; no closure claimed",
+      "trials": 4096,
+      "width": 5
+    },
+    {
+      "best_example": {
+        "entry": 0,
+        "memory": {
+          "0": 8,
+          "1": 16,
+          "2": 16,
+          "7": 24,
+          "8": 16,
+          "9": 16,
+          "10": 24,
+          "11": 8,
+          "12": 8,
+          "14": 16,
+          "16": 16,
+          "17": 16,
+          "18": 8,
+          "21": 16,
+          "22": 24,
+          "23": 16,
+          "24": 24,
+          "26": 24,
+          "27": 24,
+          "29": 16,
+          "30": 8
+        },
+        "order": "alssPX",
+        "trace": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            25,
+            0
+          ],
+          [
+            7,
+            24
+          ]
+        ]
+      },
+      "load_horizon": 48,
+      "max_observed_residues": 3,
+      "payload": [
+        "p",
+        "c"
+      ],
+      "status": "finite sample; no closure claimed",
+      "trials": 4096,
+      "width": 5
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "schema_version": 1,
+  "search": [
+    {
+      "loads": 32,
+      "seconds": 1.816756,
+      "status": "unsat",
+      "timeout_ms_per_query": 8000,
+      "width": 4,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 13,
+      "seconds": 0.211521,
+      "status": "unsat",
+      "timeout_ms_per_query": 8000,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 14,
+      "seconds": 0.233826,
+      "status": "unsat",
+      "timeout_ms_per_query": 8000,
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 15,
+      "memory": {
+        "0": 16,
+        "10": 24,
+        "11": 24,
+        "13": 24,
+        "14": 24,
+        "17": 24,
+        "20": 24,
+        "26": 8
+      },
+      "premarked": false,
+      "seconds": 0.358256,
+      "status": "sat",
+      "timeout_ms_per_query": 8000,
+      "trace": [
+        [
+          0,
+          16
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          26,
+          8
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          10,
+          24
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          11,
+          24
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          20,
+          24
+        ]
+      ],
+      "width": 5,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 13,
+      "seconds": 0.136369,
+      "status": "unsat",
+      "timeout_ms_per_query": 8000,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 14,
+      "seconds": 0.137502,
+      "status": "unsat",
+      "timeout_ms_per_query": 8000,
+      "width": 6,
+      "z3": "4.13.3.0"
+    },
+    {
+      "loads": 15,
+      "memory": {
+        "0": 40,
+        "3": 16,
+        "11": 24,
+        "13": 16,
+        "25": 40,
+        "34": 24,
+        "50": 40,
+        "52": 24,
+        "54": 24
+      },
+      "premarked": false,
+      "seconds": 0.303682,
+      "status": "sat",
+      "timeout_ms_per_query": 8000,
+      "trace": [
+        [
+          0,
+          40
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          25,
+          40
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          50,
+          40
+        ],
+        [
+          54,
+          24
+        ],
+        [
+          34,
+          24
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          11,
+          24
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          52,
+          24
+        ]
+      ],
+      "width": 6,
+      "z3": "4.13.3.0"
+    }
+  ],
+  "seconds": 8.305,
+  "upstream": "15b95d3e82b0d56712ad43b318d47999ab204032",
+  "width_four_fixed_point": {
+    "max_residues": 3,
+    "method": "reachable-state fixed point",
+    "states": 18,
+    "width": 4
+  }
+}
