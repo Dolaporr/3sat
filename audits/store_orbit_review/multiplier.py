@@ -19,23 +19,33 @@ def closure(k, v):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("upstream", type=Path)
+    parser.add_argument("upstream", type=Path, nargs="?")
     parser.add_argument("--tsv",type=Path)
     args = parser.parse_args()
-    sys.path.insert(0, str(args.upstream.resolve() / "audits"))
-    from langtons_ant_arith_refinement_audit import classify_arith_residual
-    roles = ("p","x","c")
-    rows = []
-    for key in product(("alssPX","alssXP","asls"),("p","c"),roles,roles,roles,
-                       ("add","sub","rsub","mul")):
-        old = classify_arith_residual(*key)
-        if old == "notIn48Residual":
-            continue
-        order, vp, vx, u, v, op = key
-        hit = old == "openUnaryShiftOrOddMul" and op == "mul"
-        if hit:
-            assert {vp,vx} == {"p","c"} and {u,v} == {"x","c"}
-        rows.append((*key,old,"single_marker_mul_D1" if hit else old))
+    if args.upstream is None:
+        if args.tsv:
+            parser.error("--tsv regeneration requires the pinned upstream checkout")
+        fixture = Path(__file__).with_name("residual.tsv")
+        with fixture.open(newline="") as f:
+            reader = csv.reader(f, delimiter="\t")
+            next(reader)
+            rows = [tuple(row) for row in reader]
+        print("Using the committed 192-key fixture; pass the upstream checkout to reclassify")
+    else:
+        sys.path.insert(0, str(args.upstream.resolve() / "audits"))
+        from langtons_ant_arith_refinement_audit import classify_arith_residual
+        roles = ("p","x","c")
+        rows = []
+        for key in product(("alssPX","alssXP","asls"),("p","c"),roles,roles,roles,
+                           ("add","sub","rsub","mul")):
+            old = classify_arith_residual(*key)
+            if old == "notIn48Residual":
+                continue
+            order, vp, vx, u, v, op = key
+            hit = old == "openUnaryShiftOrOddMul" and op == "mul"
+            if hit:
+                assert {vp,vx} == {"p","c"} and {u,v} == {"x","c"}
+            rows.append((*key,old,"single_marker_mul_D1" if hit else old))
     if args.tsv:
         with args.tsv.open("w",newline="") as f:
             writer = csv.writer(f, delimiter="\t",lineterminator="\n")

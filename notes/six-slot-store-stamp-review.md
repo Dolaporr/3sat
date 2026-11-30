@@ -43,6 +43,9 @@ full-word multiply, LOAD, arbitrary-address STORE and inert branch steps,
 and proves a fixed unread residue for every reachable state. The `unread`
 theorem reports only `propext`. Its hypotheses are zero initial mutable
 registers, initial memory zero modulo eight, and 8 dividing the word range.
+The integration proof in `upstream-checks/six-slot-store/SingleMarkerBridge.lean`
+also instantiates upstream’s own `dual_pred_run` for all four turn conventions
+and independent multiplier and marker; `upstreamTurns` reports only `propext`.
 Upstream supplies the existence and SAT semantics of the editable DIMACS
 family. Those encoding claims are not formalized here.
 
@@ -189,6 +192,7 @@ python3 audits/store_orbit_review/symbolic.py
 python3 audits/store_orbit_review/barrier.py
 python3 audits/store_orbit_review/multiplier.py /path/to/upstream-at-ad930a1
 lean lean/SixSlotSingleMarkerMul.lean
+sh upstream-checks/six-slot-store/check.sh /path/to/upstream-at-ad930a1
 lean lean/SixSlotMixedMask.lean
 lean lean/SixSlotStoreStamp.lean
 ```
