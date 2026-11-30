@@ -1,0 +1,242 @@
+{
+  "command": "python3 audits/alss_asls_engine/run_unary.py UPSTREAM --lean LEAN --output OUTPUT",
+  "development_failures": [
+    "The first zero-step Lean proof needed explicit beta reduction before rewrite."
+  ],
+  "experiments": [
+    "x-minus-c-cp.json",
+    "x-minus-c-pc.json",
+    "x-minus-c-pp.json",
+    "x-minus-c-px.json",
+    "x-plus-c-cp.json",
+    "x-plus-c-pc.json",
+    "x-plus-c-pp.json",
+    "x-plus-c-px.json"
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "parent": "38d3955d873bab122c70985c7d43a9dbfbdc517f",
+  "proof_output": "'SixSlotUnary.alignedOrbit' depends on axioms: [propext, Quot.sound]\n'SixSlotUnary.zeroStepPalette' depends on axioms: [propext]\n",
+  "remaining": 104,
+  "schema_version": 1,
+  "screened": 48,
+  "seconds": 7.821,
+  "triangular_zero_memory": [
+    {
+      "checked_through_load": 29,
+      "coset": 8,
+      "literal": 1,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 29,
+      "rule": "x+c",
+      "width": 3
+    },
+    {
+      "checked_through_load": 7,
+      "coset": 4,
+      "literal": 2,
+      "original_reads": 4,
+      "predicted_full_coset_loads": 7,
+      "rule": "x+c",
+      "width": 3
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 8,
+      "literal": 1,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 29,
+      "rule": "x-c",
+      "width": 3
+    },
+    {
+      "checked_through_load": 7,
+      "coset": 4,
+      "literal": 2,
+      "original_reads": 4,
+      "predicted_full_coset_loads": 7,
+      "rule": "x-c",
+      "width": 3
+    },
+    {
+      "checked_through_load": 121,
+      "coset": 16,
+      "literal": 1,
+      "original_reads": 16,
+      "predicted_full_coset_loads": 121,
+      "rule": "x+c",
+      "width": 4
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 8,
+      "literal": 2,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 29,
+      "rule": "x+c",
+      "width": 4
+    },
+    {
+      "checked_through_load": 121,
+      "coset": 16,
+      "literal": 1,
+      "original_reads": 16,
+      "predicted_full_coset_loads": 121,
+      "rule": "x-c",
+      "width": 4
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 8,
+      "literal": 2,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 29,
+      "rule": "x-c",
+      "width": 4
+    },
+    {
+      "checked_through_load": 497,
+      "coset": 32,
+      "literal": 1,
+      "original_reads": 32,
+      "predicted_full_coset_loads": 497,
+      "rule": "x+c",
+      "width": 5
+    },
+    {
+      "checked_through_load": 121,
+      "coset": 16,
+      "literal": 2,
+      "original_reads": 16,
+      "predicted_full_coset_loads": 121,
+      "rule": "x+c",
+      "width": 5
+    },
+    {
+      "checked_through_load": 497,
+      "coset": 32,
+      "literal": 1,
+      "original_reads": 32,
+      "predicted_full_coset_loads": 497,
+      "rule": "x-c",
+      "width": 5
+    },
+    {
+      "checked_through_load": 121,
+      "coset": 16,
+      "literal": 2,
+      "original_reads": 16,
+      "predicted_full_coset_loads": 121,
+      "rule": "x-c",
+      "width": 5
+    },
+    {
+      "checked_through_load": 2017,
+      "coset": 64,
+      "literal": 1,
+      "original_reads": 64,
+      "predicted_full_coset_loads": 2017,
+      "rule": "x+c",
+      "width": 6
+    },
+    {
+      "checked_through_load": 497,
+      "coset": 32,
+      "literal": 2,
+      "original_reads": 32,
+      "predicted_full_coset_loads": 497,
+      "rule": "x+c",
+      "width": 6
+    },
+    {
+      "checked_through_load": 2017,
+      "coset": 64,
+      "literal": 1,
+      "original_reads": 64,
+      "predicted_full_coset_loads": 2017,
+      "rule": "x-c",
+      "width": 6
+    },
+    {
+      "checked_through_load": 497,
+      "coset": 32,
+      "literal": 2,
+      "original_reads": 32,
+      "predicted_full_coset_loads": 497,
+      "rule": "x-c",
+      "width": 6
+    },
+    {
+      "checked_through_load": 8129,
+      "coset": 128,
+      "literal": 1,
+      "original_reads": 128,
+      "predicted_full_coset_loads": 8129,
+      "rule": "x+c",
+      "width": 7
+    },
+    {
+      "checked_through_load": 2017,
+      "coset": 64,
+      "literal": 2,
+      "original_reads": 64,
+      "predicted_full_coset_loads": 2017,
+      "rule": "x+c",
+      "width": 7
+    },
+    {
+      "checked_through_load": 8129,
+      "coset": 128,
+      "literal": 1,
+      "original_reads": 128,
+      "predicted_full_coset_loads": 8129,
+      "rule": "x-c",
+      "width": 7
+    },
+    {
+      "checked_through_load": 2017,
+      "coset": 64,
+      "literal": 2,
+      "original_reads": 64,
+      "predicted_full_coset_loads": 2017,
+      "rule": "x-c",
+      "width": 7
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 497323236409786642155382248146820840100456150797347717440463976893159497012533375533056,
+      "literal": 1,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 123665200736552267030251260509823595017565674550605919957031528046448612553265933585157951869003317601477758021883996259255632289077976931125052845562500004209797119386583041,
+      "rule": "x+c",
+      "width": 288
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766528,
+      "literal": 2,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 30916300184138066757562815127455898754391418637651479989257882011612153138316483396289425801846278177039170082689980712208895515250644564316583153393513356115322713174704129,
+      "rule": "x+c",
+      "width": 288
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 497323236409786642155382248146820840100456150797347717440463976893159497012533375533056,
+      "literal": 1,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 123665200736552267030251260509823595017565674550605919957031528046448612553265933585157951869003317601477758021883996259255632289077976931125052845562500004209797119386583041,
+      "rule": "x-c",
+      "width": 288
+    },
+    {
+      "checked_through_load": 29,
+      "coset": 248661618204893321077691124073410420050228075398673858720231988446579748506266687766528,
+      "literal": 2,
+      "original_reads": 8,
+      "predicted_full_coset_loads": 30916300184138066757562815127455898754391418637651479989257882011612153138316483396289425801846278177039170082689980712208895515250644564316583153393513356115322713174704129,
+      "rule": "x-c",
+      "width": 288
+    }
+  ],
+  "upstream": "d3800747d2d6b407894cbd0670ba28b7ceb09b1f"
+}

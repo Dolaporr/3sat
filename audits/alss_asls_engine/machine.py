@@ -37,7 +37,7 @@ class OperandConfig:
             raise ValueError("unsupported STORE payload")
 
 
-def replay(spec, operands, initial, load_limit, *, read_original=None, tagged=False):
+def replay(spec, operands, initial, load_limit, *, read_original=None, tagged=False, observer=None):
     q = spec.memory_size
     if any(not 0 <= a < q or not 0 <= v < q for a, v in initial.items()):
         raise ValueError("initial words or addresses out of range")
@@ -50,15 +50,22 @@ def replay(spec, operands, initial, load_limit, *, read_original=None, tagged=Fa
         site = code[(spec.entry + step) % 4]
         if site == "L":
             x = memory[p] if p in memory else (read_original(p) if read_original else 0)
-            trace.append((p, x, provenance.get(p, "original")) if tagged else (p, x))
+            source = provenance.get(p, "original")
+            trace.append((p, x, source) if tagged else (p, x))
+            if observer:
+                observer("L",p,x,source,memory)
             if len(trace) == load_limit:
                 break
         elif site == "P":
             provenance[p] = "cursor_store"
             memory[p] = {"p": p, "x": x, "c": operands.p_marker % q}[operands.p_payload]
+            if observer:
+                observer("P",p,memory[p],"cursor_store",memory)
         elif site == "X":
             provenance[x] = "raw_store"
             memory[x] = {"p": p, "x": x, "c": operands.x_marker % q}[operands.x_payload]
+            if observer:
+                observer("X",x,memory[x],"raw_store",memory)
         else:
             c = operands.alu_literal
             p = {"x-p": x-p, "p+x": p+x, "p-x": p-x, "x+c": x+c, "x-c": x-c}[operands.rule] % q

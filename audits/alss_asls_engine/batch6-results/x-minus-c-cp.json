@@ -1,0 +1,844 @@
+{
+  "axiom_dependencies": {
+    "SixSlotUnary.alignedOrbit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotUnary.zeroStepPalette": [
+      "propext"
+    ]
+  },
+  "cluster": [
+    "x-c",
+    "c/p"
+  ],
+  "counterexample_traces": [
+    {
+      "alu_literal": 7,
+      "entry": 0,
+      "loads": 20,
+      "max_residues": 8,
+      "order": "aslsLSAS",
+      "original": {},
+      "states": 20,
+      "status": "coverage",
+      "store_marker": 1,
+      "trace": [
+        [
+          0,
+          0,
+          "original"
+        ],
+        [
+          1,
+          0,
+          "original"
+        ],
+        [
+          1,
+          1,
+          "cursor_store"
+        ],
+        [
+          2,
+          0,
+          "original"
+        ],
+        [
+          1,
+          2,
+          "raw_store"
+        ],
+        [
+          3,
+          0,
+          "original"
+        ],
+        [
+          1,
+          1,
+          "cursor_store"
+        ],
+        [
+          2,
+          3,
+          "raw_store"
+        ],
+        [
+          4,
+          0,
+          "original"
+        ],
+        [
+          1,
+          2,
+          "raw_store"
+        ],
+        [
+          3,
+          4,
+          "raw_store"
+        ],
+        [
+          5,
+          0,
+          "original"
+        ],
+        [
+          1,
+          1,
+          "cursor_store"
+        ],
+        [
+          2,
+          3,
+          "raw_store"
+        ],
+        [
+          4,
+          5,
+          "raw_store"
+        ],
+        [
+          6,
+          0,
+          "original"
+        ],
+        [
+          1,
+          2,
+          "raw_store"
+        ],
+        [
+          3,
+          4,
+          "raw_store"
+        ],
+        [
+          5,
+          6,
+          "raw_store"
+        ],
+        [
+          7,
+          0,
+          "original"
+        ]
+      ],
+      "width": 3
+    },
+    {
+      "alu_literal": 1,
+      "entry": 1,
+      "loads": 20,
+      "max_residues": 8,
+      "order": "alssPX",
+      "original": {
+        "15": 8
+      },
+      "states": 77,
+      "status": "coverage",
+      "store_marker": 1,
+      "trace": [
+        [
+          15,
+          8,
+          "original"
+        ],
+        [
+          7,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          7,
+          "raw_store"
+        ],
+        [
+          6,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          6,
+          "raw_store"
+        ],
+        [
+          5,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          5,
+          "raw_store"
+        ],
+        [
+          4,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          4,
+          "raw_store"
+        ],
+        [
+          3,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          3,
+          "raw_store"
+        ],
+        [
+          2,
+          0,
+          "original"
+        ],
+        [
+          15,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          2,
+          "raw_store"
+        ],
+        [
+          1,
+          15,
+          "raw_store"
+        ]
+      ],
+      "width": 4
+    },
+    {
+      "alu_literal": 1,
+      "entry": 1,
+      "loads": 22,
+      "max_residues": 8,
+      "order": "aslsLSAS",
+      "original": {},
+      "states": 321,
+      "status": "coverage",
+      "store_marker": 1,
+      "trace": [
+        [
+          31,
+          0,
+          "original"
+        ],
+        [
+          31,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          31,
+          "raw_store"
+        ],
+        [
+          30,
+          0,
+          "original"
+        ],
+        [
+          31,
+          30,
+          "raw_store"
+        ],
+        [
+          29,
+          0,
+          "original"
+        ],
+        [
+          31,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          31,
+          "raw_store"
+        ],
+        [
+          30,
+          29,
+          "raw_store"
+        ],
+        [
+          28,
+          0,
+          "original"
+        ],
+        [
+          31,
+          30,
+          "raw_store"
+        ],
+        [
+          29,
+          28,
+          "raw_store"
+        ],
+        [
+          27,
+          0,
+          "original"
+        ],
+        [
+          31,
+          1,
+          "cursor_store"
+        ],
+        [
+          0,
+          31,
+          "raw_store"
+        ],
+        [
+          30,
+          29,
+          "raw_store"
+        ],
+        [
+          28,
+          27,
+          "raw_store"
+        ],
+        [
+          26,
+          0,
+          "original"
+        ],
+        [
+          31,
+          30,
+          "raw_store"
+        ],
+        [
+          29,
+          28,
+          "raw_store"
+        ],
+        [
+          27,
+          26,
+          "raw_store"
+        ],
+        [
+          25,
+          0,
+          "original"
+        ]
+      ],
+      "width": 5
+    }
+  ],
+  "execution_order": {
+    "alssPX": "LPXA",
+    "alssXP": "LXPA",
+    "aslsLSAS": "LPAX",
+    "aslsSLSA": "XLPA"
+  },
+  "final_evidence_classification": {
+    "basis": "conditional Lean proofs and realized aligned toy coverage",
+    "status": "open"
+  },
+  "invariant_candidates": [
+    {
+      "id": "joint_divisor",
+      "lean_theorem": "SixSlotUnary.alignedOrbit",
+      "scope": "conditional",
+      "status": "lean_verified"
+    },
+    {
+      "id": "zero_literal_palette",
+      "lean_theorem": "SixSlotUnary.zeroStepPalette",
+      "scope": "conditional",
+      "status": "lean_verified"
+    }
+  ],
+  "lean_theorems": [
+    "SixSlotUnary.alignedOrbit",
+    "SixSlotUnary.zeroStepPalette"
+  ],
+  "machine_spec": {
+    "address_space": "all words",
+    "constants": "independent when present",
+    "initial_registers": [
+      0,
+      0
+    ],
+    "original_alignment": 8
+  },
+  "metrics": {
+    "3": {
+      "cut_repeat": {
+        "period": 1,
+        "start_load": 26
+      },
+      "distinct_original_reads": 8,
+      "first_residue_load": {
+        "0": 1,
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 9,
+        "5": 12,
+        "6": 16,
+        "7": 20
+      },
+      "full_address_coverage": true,
+      "ideal_translation_period": 8,
+      "load_provenance": {
+        "cursor_store": 63,
+        "original": 8,
+        "raw_store": 13
+      },
+      "loaded_after_overwrite": 0,
+      "overwritten_without_load": 0,
+      "transition_counts": {
+        "fixed_cursor": 59,
+        "other": 18,
+        "reset": 1,
+        "translation": 5
+      },
+      "unique_addresses": 8
+    },
+    "4": {
+      "cut_repeat": {
+        "period": 1,
+        "start_load": 63
+      },
+      "distinct_original_reads": 13,
+      "first_residue_load": {
+        "0": 4,
+        "1": 20,
+        "2": 17,
+        "3": 14,
+        "4": 11,
+        "5": 8,
+        "6": 5,
+        "7": 1
+      },
+      "full_address_coverage": true,
+      "ideal_translation_period": 16,
+      "load_provenance": {
+        "cursor_store": 41,
+        "original": 13,
+        "raw_store": 30
+      },
+      "loaded_after_overwrite": 3,
+      "overwritten_without_load": 0,
+      "transition_counts": {
+        "fixed_cursor": 22,
+        "other": 42,
+        "reset": 19,
+        "translation": 0
+      },
+      "unique_addresses": 16
+    },
+    "5": {
+      "cut_repeat": null,
+      "distinct_original_reads": 15,
+      "first_residue_load": {
+        "0": 3,
+        "1": 22,
+        "2": 18,
+        "3": 13,
+        "4": 10,
+        "5": 6,
+        "6": 4,
+        "7": 1
+      },
+      "full_address_coverage": false,
+      "ideal_translation_period": 32,
+      "load_provenance": {
+        "cursor_store": 8,
+        "original": 15,
+        "raw_store": 63
+      },
+      "loaded_after_overwrite": 1,
+      "overwritten_without_load": 1,
+      "transition_counts": {
+        "fixed_cursor": 1,
+        "other": 76,
+        "reset": 8,
+        "translation": 0
+      },
+      "unique_addresses": 16
+    }
+  },
+  "native_dimacs_pair": {
+    "alu_literal": 7,
+    "cut_repeat": {
+      "period": 1,
+      "start_load": 7
+    },
+    "distinct_original_reads": 4,
+    "editable_window": {
+      "loaded": 0,
+      "overwritten_first": 0,
+      "read_original": 0,
+      "size": 64
+    },
+    "edited_word": 32,
+    "entry": 0,
+    "first_residue_load": {
+      "0": 1,
+      "1": 2,
+      "2": 5
+    },
+    "full_address_coverage": false,
+    "ideal_translation_period": 497323236409786642155382248146820840100456150797347717440463976893159497012533375533056,
+    "load_provenance": {
+      "cursor_store": 508,
+      "original": 4
+    },
+    "loaded_after_overwrite": 0,
+    "loads": 512,
+    "match": true,
+    "order": "aslsLSAS",
+    "overwritten_without_load": 2,
+    "same_infinite_load_trace": true,
+    "store_marker": 1,
+    "transition_counts": {
+      "fixed_cursor": 506,
+      "other": 5,
+      "reset": 0,
+      "translation": 0
+    },
+    "unique_addresses": 4,
+    "width": 288,
+    "written_before_original_read": false
+  },
+  "operand_keys": [
+    [
+      "alssPX",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "alssPX",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ],
+    [
+      "alssXP",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "alssXP",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ],
+    [
+      "asls",
+      "c",
+      "p",
+      "x",
+      "c",
+      "sub"
+    ],
+    [
+      "asls",
+      "c",
+      "p",
+      "c",
+      "x",
+      "rsub"
+    ]
+  ],
+  "rejected_conjectures": [
+    {
+      "basis": "the shortest realized full-residue trajectory includes nontranslation steps",
+      "id": "odd_forces_realized_translation",
+      "status": "refuted"
+    },
+    {
+      "basis": {
+        "model": {
+          "c": "#b001",
+          "k": "#b000",
+          "p": "#b000",
+          "x": "#b001"
+        },
+        "seconds": 0.00331,
+        "status": "sat",
+        "z3": "4.13.3.0"
+      },
+      "id": "literal_alignment_without_marker_guard",
+      "status": "refuted"
+    }
+  ],
+  "reproduction_commands": [
+    "python3 audits/alss_asls_engine/run_unary.py UPSTREAM --lean LEAN --output OUTPUT"
+  ],
+  "schema_version": 2,
+  "search_bounds": [
+    {
+      "constants": "all up to odd units",
+      "counts": {
+        "coverage": 6,
+        "fixed_point": 180
+      },
+      "state_cap_per_cut": 5000,
+      "width": 3
+    },
+    {
+      "constants": "all up to odd units",
+      "counts": {
+        "coverage": 24,
+        "fixed_point": 375
+      },
+      "state_cap_per_cut": 5000,
+      "width": 4
+    },
+    {
+      "constants": "seven selected pairs",
+      "counts": {
+        "budget": 14,
+        "coverage": 3,
+        "fixed_point": 43
+      },
+      "state_cap_per_cut": 1200,
+      "width": 5
+    },
+    {
+      "constants": "seven selected pairs",
+      "counts": {
+        "budget": 52,
+        "fixed_point": 8
+      },
+      "state_cap_per_cut": 1200,
+      "width": 6
+    }
+  ],
+  "shared_literal_control": {
+    "alu_literal": 1,
+    "entry": 1,
+    "loads": 22,
+    "max_residues": 8,
+    "order": "aslsLSAS",
+    "original": {},
+    "states": 22,
+    "status": "coverage",
+    "store_marker": 1,
+    "trace": [
+      [
+        7,
+        0,
+        "original"
+      ],
+      [
+        7,
+        1,
+        "cursor_store"
+      ],
+      [
+        0,
+        7,
+        "raw_store"
+      ],
+      [
+        6,
+        0,
+        "original"
+      ],
+      [
+        7,
+        6,
+        "raw_store"
+      ],
+      [
+        5,
+        0,
+        "original"
+      ],
+      [
+        7,
+        1,
+        "cursor_store"
+      ],
+      [
+        0,
+        7,
+        "raw_store"
+      ],
+      [
+        6,
+        5,
+        "raw_store"
+      ],
+      [
+        4,
+        0,
+        "original"
+      ],
+      [
+        7,
+        6,
+        "raw_store"
+      ],
+      [
+        5,
+        4,
+        "raw_store"
+      ],
+      [
+        3,
+        0,
+        "original"
+      ],
+      [
+        7,
+        1,
+        "cursor_store"
+      ],
+      [
+        0,
+        7,
+        "raw_store"
+      ],
+      [
+        6,
+        5,
+        "raw_store"
+      ],
+      [
+        4,
+        3,
+        "raw_store"
+      ],
+      [
+        2,
+        0,
+        "original"
+      ],
+      [
+        7,
+        6,
+        "raw_store"
+      ],
+      [
+        5,
+        4,
+        "raw_store"
+      ],
+      [
+        3,
+        2,
+        "raw_store"
+      ],
+      [
+        1,
+        0,
+        "raw_store"
+      ]
+    ],
+    "width": 3
+  },
+  "solver_status": {
+    "coverage": {
+      "seconds": 0.00526,
+      "status": "sat",
+      "z3": "4.13.3.0"
+    },
+    "parity": [
+      {
+        "checks": {
+          "implication": {
+            "seconds": 0.00223,
+            "status": "unsat",
+            "z3": "4.13.3.0"
+          },
+          "inductiveness": {
+            "model": {
+              "c": "#b001",
+              "k": "#b000",
+              "p": "#b000",
+              "x": "#b001"
+            },
+            "seconds": 0.00331,
+            "status": "sat",
+            "z3": "4.13.3.0"
+          },
+          "initialization": {
+            "seconds": 0.0027,
+            "status": "unsat",
+            "z3": "4.13.3.0"
+          }
+        },
+        "marker_aligned": false
+      },
+      {
+        "checks": {
+          "implication": {
+            "seconds": 0.00232,
+            "status": "unsat",
+            "z3": "4.13.3.0"
+          },
+          "inductiveness": {
+            "seconds": 0.00241,
+            "status": "unsat",
+            "z3": "4.13.3.0"
+          },
+          "initialization": {
+            "seconds": 0.00217,
+            "status": "unsat",
+            "z3": "4.13.3.0"
+          }
+        },
+        "marker_aligned": true
+      }
+    ]
+  },
+  "upstream_revision": "d3800747d2d6b407894cbd0670ba28b7ceb09b1f"
+}

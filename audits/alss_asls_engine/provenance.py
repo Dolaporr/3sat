@@ -4,12 +4,21 @@ import time
 from search import solve
 
 
-def cut_script(width, bound, payload, raw_last, premark, target=4, timeout=3500, raw_after_alu=False, rule="x-p", qualified_palette=False, marker_residue=None):
+def cut_script(width, bound, payload, raw_last, premark, target=4, timeout=3500, raw_after_alu=False, rule="x-p", qualified_palette=False, marker_residue=None, initial_cursor=0, prefix_writes=None,
+               alu_literal=None, store_marker=None):
     ty = f"(_ BitVec {width})"
     bv = lambda n: f"(_ bv{n} {width})"
     emit = ["(set-logic QF_BV)", f"(set-option :timeout {timeout})"]
     emit += [f"(declare-const c {ty})"]
     writes = [(bv(0),bv(0))] if premark == "zero" else [(bv(0),"c")] if premark == "marker" else []
+    if prefix_writes is not None:
+        writes = [(bv(a),bv(v)) for a,v in prefix_writes.items()]
+    if rule in ("x+c","x-c"):
+        emit.append(f"(declare-const k {ty})")
+        if alu_literal is not None:
+            emit.append(f"(assert (= k {bv(alu_literal)}))")
+    if store_marker is not None:
+        emit.append(f"(assert (= c {bv(store_marker)}))")
     if marker_residue is not None:
         emit.append(f"(assert (= ((_ extract 2 0) c) #b{marker_residue:03b}))")
     def update(p,x):
@@ -19,11 +28,15 @@ def cut_script(width, bound, payload, raw_last, premark, target=4, timeout=3500,
             return f"(bvadd {p} {x})"
         if rule == "p-x":
             return f"(bvsub {p} {x})"
+        if rule == "x+c":
+            return f"(bvadd {x} k)"
+        if rule == "x-c":
+            return f"(bvsub {x} k)"
         raise ValueError(rule)
     for i in range(bound):
         emit += [f"(declare-const fresh{i} {ty})",
                  f"(assert (= ((_ extract 2 0) fresh{i}) #b000))"]
-        p = bv(0) if i == 0 else update(f"p{i-1}",f"x{i-1}")
+        p = bv(initial_cursor) if i == 0 else update(f"p{i-1}",f"x{i-1}")
         emit.append(f"(define-fun p{i} () {ty} {p})")
         x = f"fresh{i}"
         for addr, value in writes:
