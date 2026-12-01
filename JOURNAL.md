@@ -1,5 +1,16 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #74 (ZERO-STRAWMAN `H19` / `Chain 127`: Afshani–Freksen–Kamma–Larsen `STOC 2019` Network Coding Conjecture `Li–Li 2004` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified by 4 Exact Obstructions! → Zero-Strawman `H20` Descriptive Complexity / `CFI 1992` Queued for Cycle #75!)
+
+Completed **Cycle #74** (`H19` / `Chain 127`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain127_h19_afkl_network_coding_falsification.py`](audits/domino_chain127_h19_afkl_network_coding_falsification.py) — PASS; [H19 Attack #127](notes/domino-attack-127-h19-afkl-network-coding-falsification.md)):
+1. **Full Hypothesis `H19` (Zero-Strawman!):** `X` (`Li–Li 2004` ⇒ `AFKL STOC 2019` `Ω(n log n)` unrestricted `B_2` circuit LB, granted as free axiom!) → `Y` (scales past `SIZE(O(n log⁴ n))` (`Y1`) OR contradicts `O(n)` word-RAM (`Y2`)) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 4 EXACT OBSTRUCTIONS!):**
+   - **Single-Output `k = 1` Collapse:** For Decision `3-SAT`, `H(f(X)) ≤ 1` bit caps total recoverable multicommodity flow at `≤ 1` bit (`O(1)` bound)!
+   - **Universal `4 n log₂ n - 2 n` Beneš `B_2` Ceiling:** Built an explicit `4`-gate `B_2` `2×2` switch (`8/8` exact) + recursive 2-coloring Beneš router + exact `B_2` circuit simulator, verifying **`200/200` exact permutation routing** across `n = 8, 16, 32, 64` in exact **`4 n log₂ n - 2 n` gates** — capping ALL unit-rate `n`-in/`n`-out `Li–Li` lower bounds a factor **`Θ(log³ n)` BELOW `SIZE(n log⁴ n)`** (`450.8×` at `2^{12}` → `8,322.0×` at `2^{32}`)!
+   - **Exact `w`-Bit Word-RAM Capacity Cancellation:** Each `G_mem` edge carries `w = Θ(log n)` bits (`T · w ≥ Ω(n log n) ⇒ T ≥ Ω(n)` cancels `log n` identically!); constructively verified `200/200` exact `Shift_n` in **`O(n / log n)` word ops** (`0.30 n` at `n = 4000`, `39.9×` faster than `n log₂ n`!) and `30/30` exact arbitrary `Perm_n` in **`5.00 n` word ops**!
+   - **Word-Clock Linear Floor:** Even `M`-pair `w`-bit word routing gives `T_word_LB = M log₂ M = 1.000 · N` (strictly linear in bit-length `N = M w`)!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #75 — `H20` / `Chain 128`!):** Descriptive Complexity (`Fagin 1974` + `Immerman–Vardi 1982` + `Grandjean 1996` `NLIN = SO∃(1)` + `Cai–Fürer–Immerman 1992` `Ω(n)`-Variable `LFP` Lower Bound) vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #73 (ZERO-STRAWMAN `H18` / `Chain 126`: Barak `FOCS 2002` / Fortnow–Santhanam–Williams `2009` Non-Black-Box Advice Diagonalization vs `SIZE(O(n log⁴ n))` — Link `Y` Falsified by 3 Independent Exact Obstructions! → Zero-Strawman `H19` `AFKL STOC 2019` Network Coding Conjecture Queued for Cycle #74!)
 
 Completed **Cycle #73** (`H18` / `Chain 126`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain126_h18_barak_nonblackbox_advice_falsification.py`](audits/domino_chain126_h18_barak_nonblackbox_advice_falsification.py) — PASS; [H18 Attack #126](notes/domino-attack-126-h18-barak-nonblackbox-advice-falsification.md)):
