@@ -1,5 +1,12 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #70 (ZERO-STRAWMAN `H15` / `Chain 122`: `c^3`-Locally Testable Codes `2022` & `O(1)`-Query `PCP`s vs `Ω(n)` `3-SAT` Input-Sensitivity Query Floor — Link `X` Falsified by `98.38%` `1`-Clause Forgery! → Zero-Strawman `H16` `GGKS 2018` Query-to-Communication Lifting Queued for Cycle #71!)
+
+Completed **Cycle #70** (`H15` / `Chain 122`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain122_h15_c3_ltc_pcp_query_falsification.py`](audits/domino_chain122_h15_c3_ltc_pcp_query_falsification.py) — PASS; [H15 Attack #122](notes/domino-attack-122-h15-c3-ltc-pcp-query-falsification.md)):
+1. **Full Hypothesis `H15` (Zero-Strawman!):** `X` (`3-SAT ∈ O(n)` + `2022` `c^3`-LTCs & `O(1)`-query `PCP`s yield an `o(n)`-query randomized `3-SAT` verifier) → `Y` (Yao Minimax `≥ (m-1)/3 = Ω(n)` queries, 100% TRUE!) → `Z` (contradiction).
+2. **#1 Weakest Link Falsified (`X` KILLED!):** `O(1)`-query testing applies ONLY to pre-encoded `Enc_{LTC}(φ)` (which takes `Ω(n)` time to compute from raw `φ`); delegating `Enc_{LTC}(φ)` to an untrusted prover on our `1`-clause sensitive `3-CNF` family (`rel_dist = 1/m`) suffers **`86.84% → 98.38%` (`→ 100%`) forgery acceptance** across `m = 64..4096` even at `q = √m ≫ O(1)` queries, while Yao Minimax forces `q ≥ (m - 1)/3` (`1,365` queries at `m = 4096`)!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #71 — `H16` / `Chain 123`!):** Query-to-Communication Lifting (`GGKS FOCS 2018` / `GPW 2018`) on `Search-Tseitin ∘ IND_m` vs `SIZE(O(n log⁴ n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #69 (ZERO-STRAWMAN `H14` / `Chain 121`: Valiant `1977` Depth-Reduction + Håstad `AC^0` / Smolensky `AC^0[p]` Lower Bounds — Falsified by 3 Independent Mechanisms! → Zero-Strawman `H15` `c^3`-LTCs & `O(1)`-Query `PCP`s Queued for Cycle #70!)
 
 Completed **Cycle #69** (`H14` / `Chain 121`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain121_h14_valiant_hastad_smolensky_falsification.py`](audits/domino_chain121_h14_valiant_hastad_smolensky_falsification.py) — PASS; [H14 Attack #121](notes/domino-attack-121-h14-valiant-hastad-smolensky-falsification.md)):
