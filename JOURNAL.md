@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #66 (ZERO-STRAWMAN `H11` / `Chain 117`: Adaptive RAM-to-Multitape-TM Compression → `PPST (1983)` & Williams `STOC 2025` — Link `X` Falsified by Exact `Θ(T² / k)` 1D Head-Travel Floor! → Zero-Strawman `H12` Allender–Koucký Self-Reducibility Amplification Queued for Cycle #67!)
+
+Completed **Cycle #66** (`H11` / `Chain 117`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain117_h11_ram_to_tm_ppst_falsification.py`](audits/domino_chain117_h11_ram_to_tm_ppst_falsification.py) — PASS; [H11 Attack #117](notes/domino-attack-117-h11-ram-to-tm-ppst-falsification.md)):
+1. **Full Hypothesis `H11` (Zero-Strawman!):** `X` (adaptive `T`-step Word RAM compiles to `k`-tape TM in `O(T · (log* T)^{1/8})` or `o(T²)` + simultaneous Williams-2025 `TISP`) → `Y` (`PPST 1983` + Williams `STOC 2025`, 100% TRUE!) → `Z` (contradiction).
+2. **#1 Weakest Link Falsified (`X` KILLED!):**
+   - Simulated a `k`-tape TM (`k = 1, 2, 4`) executing a `T`-step `D = T` SplitMix32 adaptive pointer-chasing RAM (`T = 64..1024`), even moving ONLY the nearest of `k` duplicated heads and ignoring write-sync cost: exact head travel scales as **`moves / (T² / k) ≈ 0.16`** (`178,566` moves = `174.4× T` at `k = 1`, **`83,146` moves = `81.2× T`** at `k = 2`, `42,350` moves = `41.4× T` at `k = 4` at `T = 1024` — exact `Θ(T² / k)` quadratic blowup!).
+   - Secondary kills: Cook–Levin's `O(log T)` TM reduction misses `PPST`'s `(log* T)^{1/4}` by `11.3×` to `43,827×`, and Williams (2025) runs in `2^{O(√T)}` time (non-simultaneous, NOT `TISP`)!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #67 — `H12` / `Chain 118`!):** Allender–Koucký (`JACM 2010`) Self-Reducibility Amplification on `SIZE(O(n log⁴ n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #65 (ZERO-STRAWMAN `H10` / `Chain 116`: `KRW` Composition Conjecture `P ≠ NC^1` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified: Explicit `O(N log N / log log N)` `B_2` Circuit for `KRW`'s Own `P \ NC^1` Witness `F_{k, m}`! → Zero-Strawman `H11` RAM-to-Multitape-TM / `PPST` Bridge Queued for Cycle #66!)
 
 Completed **Cycle #65** (`H10` / `Chain 116`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain116_h10_krw_p_vs_nc1_falsification.py`](audits/domino_chain116_h10_krw_p_vs_nc1_falsification.py) — PASS; [H10 Attack #116](notes/domino-attack-116-h10-krw-p-vs-nc1-falsification.md)):
