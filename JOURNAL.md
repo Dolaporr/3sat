@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #60 (ZERO-STRAWMAN `H5` / `Chain 110`: Unconditional `Ω(n log n)` Cell-Probe & Dynamic Data-Structure Lower Bounds vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `X` Falsified by Cell-Probe Free-Oracle Immunity & Exact `e · n ln n` Floor! → Zero-Strawman `H6` `GCT`/`VP ≠ VNP` Bridge Queued for Cycle #61!)
+
+Completed **Cycle #60** (`H5` / `Chain 110`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain110_h5_cellprobe_dynamic_ds_falsification.py`](audits/domino_chain110_h5_cellprobe_dynamic_ds_falsification.py) — PASS; [H5 Attack #110](notes/domino-attack-110-h5-cellprobe-dynamic-ds-falsification.md)):
+1. **Full Hypothesis `H5` (Zero-Strawman!):** `X` (`3-SAT ∈ DTIME_RAM(O(n))` answers `n` online Dynamic Partial-Sums ops in `O(n)` total time) → `Y` (Patrascu–Demaine 2006 unconditional `Ω(n log n)` Word-RAM lower bound, 100% TRUE!) → `Z` (contradiction).
+2. **#1 Weakest Link Ranked & Falsified (`X` KILLED!):**
+   - **Cell-Probe Free-Oracle Immunity:** Patrascu–Demaine (2006), Fredman–Saks (1989), & Clifford–Grønlund–Larsen (2015) hold in the cell-probe model with **UNLIMITED FREE COMPUTATION** (including a free `O(1)` `3-SAT` oracle and the Halting Problem!), so `3-SAT ∈ O(n)` adds ZERO online cell-probe power!
+   - **Exact Online-via-Batch Floor & Offline Word-RAM Radix Sort:** Optimal `k`-level Bentley–Saxe dynamization hits **`2.7184 · n ln n ≥ e · n ln n = Θ(n log n)`** (`k* = 7..28` across `n = 2^{10}..2^{40}`), matching Patrascu–Demaine; meanwhile offline Sorting & Element Distinctness on `[0, n^2)` runs in exact **`9.00 · n` Word-RAM ops** (`n = 64..4096`), bypassing Ben-Or!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #61 — `H6` / `Chain 111`!):** `GCT` / Algebraic `VP ≠ VNP` / `3`-Tensor Border Rank → Boolean `SIZE(O(n log⁴ n))` for `3-SAT`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #59 (ZERO-STRAWMAN `H4` / `Chain 109`: Extended Frege `EF` Automatability, Cook–Reckhow Reflection, & Propositional Gödel Diagonalization — Falsified at BOTH Joints! → Zero-Strawman `H5` Cell-Probe / Dynamic Data-Structure `ω(n)` Bridge Queued for Cycle #60!)
 
 Completed **Cycle #59** (`H4` / `Chain 109`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain109_h4_ef_automatability_and_godel_falsification.py`](audits/domino_chain109_h4_ef_automatability_and_godel_falsification.py) — PASS; [H4 Attack #109](notes/domino-attack-109-h4-ef-automatability-and-godel-falsification.md)):
