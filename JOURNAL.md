@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #69 (ZERO-STRAWMAN `H14` / `Chain 121`: Valiant `1977` Depth-Reduction + Håstad `AC^0` / Smolensky `AC^0[p]` Lower Bounds — Falsified by 3 Independent Mechanisms! → Zero-Strawman `H15` `c^3`-LTCs & `O(1)`-Query `PCP`s Queued for Cycle #70!)
+
+Completed **Cycle #69** (`H14` / `Chain 121`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain121_h14_valiant_hastad_smolensky_falsification.py`](audits/domino_chain121_h14_valiant_hastad_smolensky_falsification.py) — PASS; [H14 Attack #121](notes/domino-attack-121-h14-valiant-hastad-smolensky-falsification.md)):
+1. **Full Hypothesis `H14` (Zero-Strawman!):** `X` (Valiant 1977 compiles `O(n log⁴ n)` `3-SAT` circuits to depth-2/3 `AC^0` of size `2^{O(n/log log n)}`) → `Y` (Håstad `2^{Ω(n^{1/(d-1)})}` & Smolensky `2^{Ω(n^{1/(2d)})}`, TRUE) → `Z` (contradiction).
+2. **Falsified by 3 Independent Mechanisms:**
+   - **Depth-2 vs Depth-3 Collapse:** Valiant outputs depth-3 `Σ_3` (not depth-2); verified explicit depth-3 Valiant-form `Parity_n` circuit `256/256`, `512/512`, & **`4096/4096` (`100.0%` exact, `73.1×` smaller than Depth-2 DNF!)**, and at `n = 2^{20}` Valiant's `2^{242,617.6}` exponentially exceeds Håstad (`2^{1024}`) AND Smolensky (`2^{10.1}`)!
+   - **Depth-`Θ(n)` Ceiling & `S = n log⁴ n` Overflow:** RAM circuits have depth `Θ(n)` (`CVP`), not `O(log n)`, and even at `O(log n)` depth `n log⁴ n / log log n` overflows `n` by **`37,020.5×`** at `n = 2^{20}`!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #70 — `H15` / `Chain 122`!):** `c^3`-Locally Testable Codes (`2022`) & `O(1)`-Query `PCP`s vs `Ω(n)` `3-SAT` Input-Sensitivity Query Floor!
+
 ## 1 December, GRAND MILESTONE CYCLE #68 (`120/120` CHAINS AUDITED + `40/40` FRONTIER PURE LEAN 4 THEOREMS = `3,470` PURE LINES! Zero-Strawman `H13` `Decision-to-Search` Witness Entropy + `DominoMinCutObstructions.lean` → `34/34` Theorems / `2,606` Pure Lines! → Zero-Strawman `H14` Valiant Depth-Reduction vs Håstad/Smolensky Queued for Cycle #69!)
 
 Completed **GRAND MILESTONE CYCLE #68 (`120/120` Chains Audited + `40/40` Frontier Pure Lean 4 Theorems!)** (`H13` + `Core-H2`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain119_and_120_milestone_h13_search_and_lean40.py`](audits/domino_chain119_and_120_milestone_h13_search_and_lean40.py) — PASS; [Grand Milestone #119 & #120](notes/domino-attack-119-and-120-grand-milestone-120-chains-and-lean40.md)):
