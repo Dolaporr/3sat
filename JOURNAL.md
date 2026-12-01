@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #58 (ZERO-STRAWMAN `H3` / `Chain 108`: Scaled Santhanam 2007 `MA/1` & Trevisan–Vadhan `PSPACE`-Complete Checkable Polynomials — Link `Y` Falsified by Merlin Proof-Length Inversion! → Zero-Strawman `H4` Extended Frege `EF` Automatability & Reflection Queued for Cycle #59!)
+
+Completed **Cycle #58** (`H3` / `Chain 108`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain108_h3_santhanam_ma1_falsification.py`](audits/domino_chain108_h3_santhanam_ma1_falsification.py) — PASS; [H3 Attack #108](notes/domino-attack-108-h3-santhanam-ma1-falsification.md)):
+1. **Full Hypothesis `H3` (Zero-Strawman!):** `X` (`MA-TIME(T)/1 ⊆ SIZE(O(T log^7 T))`, generously assuming 0 randomness penalty) → `Y` (scaled Santhanam STOC 2007 + Trevisan–Vadhan `PSPACE`-complete instance-checkable polynomials yields `MA-TIME(T)/1 ⊄ SIZE(S_LB)` with `S_LB > T · log^7 T`, bypassing `H1`'s `S²` blowup!) → `Z` (contradiction).
+2. **#1 Weakest Link Ranked & Falsified (`Y` KILLED in BOTH Cases!):** Although `H3` genuinely eliminates `H1`'s `S²` verification blowup (beating `H1` by `2^{12.0}×` to `2^{62.0}×` across `s_m = m^2..2^{m/4}`!), **Link `Y` STILL FAILS** via the **Merlin Proof-Length Inversion Barrier**:
+   - **Case 1:** Merlin MUST write `C_m` (`≥ s_m log₂ s_m` bits), and even downward self-reducibility (`C_{m-1}` + `q(m)` queries) obeys `q(m) · s_{m-1} ≥ s_m = S_LB`, forcing `S_sim / S_LB ≥ 2^{40.1}×` to `2^{51.2}×`!
+   - **Case 2 (`PSPACE ⊆ SIZE(S)`):** Space diagonalization needs `DSPACE(S log S)` ⇒ TV input length `m' ≥ S log S`, forcing `S_sim / S_LB ≥ 2^{41.5}×` to `2^{56.5}×` (plus Link `X` bonus kill: Adleman union-bound over `2^T` Merlin proofs squares `MA` runtime to `O(T²)`!).
+3. **Next Zero-Strawman Full Hypothesis (Cycle #59 — `H4` / `Chain 109`!):** Extended Frege `EF` Automatability & Cook–Reckhow / Pich–Santhanam Reflection Under `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #57 (`H2` / `Chain 107`: Random `3-SAT` / `3-XOR` Feige Refutation vs `SOS` / Low-Degree Barrier — Link `Y` Falsified by Explicit `O(n)` `L_pad3XOR` Counterexample! → Zero-Strawman `H3` Santhanam `MA/1` / `PSPACE`-Complete Checkable Polynomials Queued for Cycle #58!)
 
 Completed **Cycle #57** (`H2` / `Chain 107`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain107_h2_feige_3xor_sos_falsification.py`](audits/domino_chain107_h2_feige_3xor_sos_falsification.py) — PASS; [H2 Attack #107](notes/domino-attack-107-h2-feige-3xor-sos-falsification.md)):
