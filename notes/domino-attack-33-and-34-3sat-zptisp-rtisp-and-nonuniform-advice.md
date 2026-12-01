@@ -1,4 +1,6 @@
-# Domino Attack #33 & #34 (Cycle #13 — 100% `3-SAT` ONLY): Unconditional Bit-Clock `ZPTISP`/`RTISP`/`coRTISP` `3-SAT` Band (`b > 2a + 7`) & `O(N^{1 - ε})` Nonuniform Advice Tolerance!
+# Domino Attack #33 & #34 (Cycle #13 — 100% `3-SAT` ONLY): Unconditional Bit-Clock `ZPTISP`/`coRTISP` `3-SAT` Band & `O(N^{1 - ε})` Nonuniform Advice Tolerance!
+
+> **Cycle #14 Self-Audit & Breakthrough Supersession:** See [`domino-attack-35-and-36-3sat-nisan-zptisp-and-quasilinear-advice.md`](domino-attack-35-and-36-3sat-nisan-zptisp-and-quasilinear-advice.md), which corrects two subtleties in §1 below (`RTISP` is trivial for `3-SAT`; naive randomized checkpointing incurs `f`-floor growth capping at `c = 34/15`), **shatters** the randomized bound all the way down to **`b > 1.71828175 a + 7.15484525`** via Nisan's PRG + explicit irreducible trinomials + mixed checkpointing, and pushes nonuniform advice tolerance from `O(N^{1 - ε})` up to **`O(N / log^{1.644 a + 5.932} N)`** (strictly exceeding RAM workspace at `a = 0`!).
 
 **Audit script:** [`audits/domino_chain33_and_34_attack.py`](../audits/domino_chain33_and_34_attack.py) (PASS)
 
