@@ -28,9 +28,9 @@ This batch achieves TWO major campaign milestones simultaneously:
 
 All seven barriers in `notes/what-any-proof-of-superlinear-sat-time-must-get-past.md` are now **100% machine-verified in zero-import pure Lean 4.19.0 core**:
 - **Barrier (a)** Unrestricted-text ceiling (`N + ⌈N/w⌉`) — Batch 161 (`UnrestrictedTextCeilingAndCountingFloor.lean`)
-- **Barrier (b)** Relativization (`NTIME^O[n] = DTIME^O[n]` vs `A_RAM`) — Batch 148 (`RelativizedLinearSatBarrier.lean`)
-- **Barrier (c)** Multilinear-extension algebrization (`DTIME^A[n²] ⊄ ATIME^{A,Ã}[o(n²)]`) — Batch 152 (`AlgebrizationAndHardTableBarriers.lean`)
+- **Barrier (b)** Relativization (`NTIME^O[n] = DTIME^O[n]` vs `A_RAM`) — Batch 148 (`CalibratedRelativizedSatClockAndPopulationRecovery.lean`)
+- **Barrier (c)** Multilinear-extension algebrization (`DTIME^A[n²] ⊄ ATIME^{A,Ã}[o(n²)]`) — Batch 152 (`DescriptionFirstHardTableAndAlgebrizationBarrier.lean`)
 - **Barrier (d)** Snapshot checkpoints & time-space band (`6.15484525`, inverse frontier) — Batches 139, 149, 152
 - **Barrier (e)** Proof-system bounds (PC degree `Ω(t)` / Res width `Ω(t)` vs `O(N / log N)` RAM) — **Batch 164 (`PcDegreeBarrierAndWeightedParityRepair.lean`)**
-- **Barrier (f)** Two-plane directed grates & three-page segregators — Batch 144 (`TwoPlaneGrateAndThreePageSegregator.lean`)
+- **Barrier (f)** Two-plane directed grates & three-page segregators — Batch 144 (`TwoPlaneDirectedGratesAndBlockGraphBarrier.lean`)
 - **Barrier (g)** Per-path capacity ceiling (`≤ n / c*`) & `MC(MUX_k) = 2^k - 1` vs `1` indirect load — Batch 162 (`QuadraticConditionalDegreeAndCapacityBarrier.lean`)
