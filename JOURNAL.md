@@ -1,5 +1,15 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #81 (ZERO-STRAWMAN `H26` / `Chain 136`: Stockmeyer `1985` Approximate Counting + Aaronson–Arkhipov `STOC 2011` `BosonSampling` / `Perm(X)` Sign-Cancellation & `Toda 1991` `#P` Separation vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H27` Statistical Query (`SQ`) Lower Bounds Queued for Cycle #82!)
+
+Completed **Cycle #81** (`H26` / `Chain 136`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain136_h26_stockmeyer_bosonsampling_sharp_p_falsification.py`](audits/domino_chain136_h26_stockmeyer_bosonsampling_sharp_p_falsification.py) — PASS; [H26 Attack #136](notes/domino-attack-136-h26-stockmeyer-bosonsampling-sharp-p-falsification.md)):
+1. **Full Hypothesis `H26` (Zero-Strawman!):** `X` (`3-SAT ∈ O(n)` collapses `PH = BPP = P`, putting Stockmeyer `(1 ± ε)` `#P` approx in `P`, TRUE) → `Y` (collapses signed `Perm(X)` / `BosonSampling` / exact `P^{#P}` into `P`) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 3 EXACT OBSTRUCTIONS!):**
+   - **`JSV (2004)`:** `(1 ± ε)` nonnegative `Perm(A ≥ 0)` is ALREADY in `BPP` unconditionally.
+   - **Catastrophic Sign Cancellation (`Perm(X) = P_+ - P_-`, Exact Ryser Verification!):** Relative error amplifies by `C(X) = n! / |Perm(X)|` — across `n = 4..12`, random `{-1,+1}` matrices hit **`34,650×` median / `187,110×` max**, near-canceling hits **`935,550×`** (`ε < 1.07 × 10^{-6}` → `Ω(n!)` time), exact-zero hits `C = ∞`, AND at `n = 10` (`Perm = +1,024`) a tiny `1%` Stockmeyer error flips the estimate to **`-35,264.0`** (WRONG SIGN, **`3,543.8%` error**)!
+   - **Exact `#P` Separation Under `O_lin`:** `BosonSampling`'s PH-collapse consequence is tautological under `P = NP`, while exact `#P` / `PP` remains `Ω(2^n)`-query separated from `P^{O_lin}`!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #82 — `H27` / `Chain 137`!):** Statistical Query (`SQ`) Lower Bounds (`Kearns JACM 1998` `2^{Ω(n)}` Parity `SQ` LB + `Feldman et al. STOC 2013` `n^{Ω(log n)}` Planted-Clique `SQ` LB) vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, MILESTONE CYCLE #80 (`135` CHAINS AUDITED + `46/46` FRONTIER PURE LEAN 4 THEOREMS = `3,756` PURE LINES! Zero-Strawman `H25` Extended Formulations + `DominoMinCutObstructions.lean` → `40/40` Theorems / `2,892` Pure Lines! → Zero-Strawman `H26` Stockmeyer / `BosonSampling` / `#P` Queued for Cycle #81!)
 
 Completed **Milestone Cycle #80** (`H25` + `Core-H5`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain134_and_135_milestone_h25_extended_formulations_and_lean46.py`](audits/domino_chain134_and_135_milestone_h25_extended_formulations_and_lean46.py) — PASS; [Milestone #134 & #135](notes/domino-attack-134-and-135-milestone-h25-extended-formulations-and-lean46.md)):
