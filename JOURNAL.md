@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #86 (ZERO-STRAWMAN `H31` / `Chain 142`: `MIP* = RE` `JNVWY 2020` & `Mermin–Peres` / `CHSH` Entangled-Value Gap vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H32` Parallel `CREW`/`CRCW`-`PRAM` Lower Bounds Queued for Cycle #87!)
+
+Completed **Cycle #86** (`H31` / `Chain 142`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain142_h31_mip_star_mermin_peres_falsification.py`](audits/domino_chain142_h31_mip_star_mermin_peres_falsification.py) — PASS; [H31 Attack #142](notes/domino-attack-142-h31-mip-star-mermin-peres-falsification.md)):
+1. **Full Hypothesis `H31` (Zero-Strawman!):** `X` (`MIP = NEXP` `BFL 1991` & `MIP* = RE` `JNVWY 2020`, TRUE) → `Y` (`3-SAT ∈ O(n)` collapses `MIP*` entangled value `val*` into decidable `EXP`) → `Z` (`RE ⊆ EXP` contradicts Turing undecidability, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED CONSTRUCTIVELY & STRUCTURALLY!):**
+   - **Constructive Classical vs Entangled Value Gap:** Exhaustive checks verified exact `val(CHSH) = 3/4 = 0.7500` (`16/16`) vs Bell-state `val*(CHSH) = cos²(π/8) = 0.8536`, AND **`val(MagicSq) = 8/9 = 0.8889` (`4,096/4,096` — classical `3-SAT` = UNSAT!)** vs explicit `4 × 4` Pauli-tensor observables on `2` Bell pairs (`rows → +I_4, cols → -I_4`) achieving exact **`+1.000000` correlation on ALL `9/9` cells (`val* = 1.000000`)**!
+   - **Finite-Witness `MIP = EXP` vs Unbounded `dim(H) → ∞`:** `3-SAT ∈ O(n)` collapses ONLY finite-witness classical `MIP = NEXP = EXP` (decidable, 100% consistent), NEVER the unbounded Hilbert-dimension quantifier powering `MIP* = RE`!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #87 — `H32` / `Chain 143`!):** Parallel `PRAM` Lower Bounds (`Cook–Dwork–Reischuk 1986` `Ω(log n)` `CREW-PRAM` LB + `Beame–Håstad 1989` `CRCW-PRAM` Parity LB) & Brent's Principle vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #85 (ZERO-STRAWMAN `H30` / `Chain 141`: Raz–Tal `STOC 2019` `BQP ⊄ PH` Forrelation Separation & Explicit `FWHT` Evaluation vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H31` `MIP* = RE` / Mermin–Peres Queued for Cycle #86!)
 
 Completed **Cycle #85** (`H30` / `Chain 141`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain141_h30_raz_tal_forrelation_falsification.py`](audits/domino_chain141_h30_raz_tal_forrelation_falsification.py) — PASS; [H30 Attack #141](notes/domino-attack-141-h30-raz-tal-forrelation-falsification.md)):
