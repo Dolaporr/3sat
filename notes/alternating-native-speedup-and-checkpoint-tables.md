@@ -1,0 +1,17 @@
+# Alternating Native Speedups, Native Unary-Clock Space Band, Lupanov Checkpoint Selectors, and Materialized Input Census (`2a + 7` Band)
+
+**Batch 192 (Wave 32 Unrestricted-RAM Moonshot #2)**
+- Pure Lean 4.19.0 Core Proof: [`lean/AlternatingNativeSpeedupAndCheckpointTables.lean`](../lean/AlternatingNativeSpeedupAndCheckpointTables.lean) (`711` lines, zero imports, zero Mathlib, zero `sorry`/`admit`/`axiom`/`native_decide`, zero warnings)
+- Independent Audit: [`audits/alternating_native_checkpoints_audit.py`](../audits/alternating_native_checkpoints_audit.py) (**ALL 4 CHECKS PASSED**)
+- Supersedes `lean/AlternatingNativeCutoffs.lean` (removing its `Std` dependency) and kernel-verifies [alternating-native-speedup.md](alternating-native-speedup.md), [native-unary-clock-band.md](native-unary-clock-band.md), [checkpoint-table-selection-for-sat.md](checkpoint-table-selection-for-sat.md), and [materialized-input-census.md](materialized-input-census.md).
+
+## Verified Theorems
+
+1. **Zero-Import Two-Default Monotone Cutoff Game & Alternating Native Speedup (`universal_refutation`, `cutoff_bounds`, `agreement_decides`, `untruncated_agrees`, `doubling_round_clock_bound`, `satVerifierClock_closed_form`, `k_block_sat_speedup_contradicts_diagonal`):**
+   - Proves signed-query duality `!(combine .universal f) = combine .existential (fun i => !(f i))`, monotonicity of prefix-closed truncation under defaults `false` and `true`, exact root-verdict recovery upon agreement, doubling-search root-clock budget `2^j · K^j · ⌊D / (2K)^j⌋ ≤ D`, and the exact `L^3`-per-alternation SAT-compiler schedule `H_k = (K L^3)^k · P`.
+2. **All-Lengths, Both-Verdicts `≥ ε_A N` Nonzero-Work-Space Lower Bound for `U_RAM` (`twoCallOutcome_exact`, `native_unary_clock_forces_overflow_both_signs`, `opponent_beats_diagonal_clock`, `am_gm_nat`, `kannan_split_saturates_at_linear_snapshot`, `kannan_split_no_saving_at_linear_s`):**
+   - Proves exact two-call `{accept, reject, overflow}` recovery, forces `Outcome.overflow` and true verdict `!b` for BOTH `b = false` (accepting) and `b = true` (rejecting) at every large length `N` once `2 C K ≤ p`, AND proves via exact natural-number AM-GM `4 N s ≤ (r + p s)^2` why Kannan's `p`-block split cannot beat `2 N` once snapshot size `s ≥ N`.
+3. **Lupanov Shared-OR Two-Row Checkpoint-Table Selector & Counting LB (`subsetOrGates_length`, `subsetOrGates_exact`, `lupanov_group_lookup_exact`, `listOrAnd_oneHotAux`, `lupanovChunkedLookup_exact`, `binStringsUpTo_exact`, `checkpoint_selector_3a_plus_11_recurrence`):**
+   - Proves exact bit-mask evaluation and full chunked two-row lookup soundness of the Lupanov shared-OR circuit for arbitrary `(p, D, ℓ)` (including partial final chunks and out-of-range indices), exact binary-string counting `∑_{i=0}^s 2^i = 2^{s+1} - 1` yielding the `pD - b` information lower bound, and the exact `B = 3A - 1` (`3a + 11`) `-1/2`-per-round monitor recurrence.
+4. **Materialized Input Census (`O(RL^3 + mL^2)`) & Exact `SAT ∉ TimeSpace(n log^a n, n / log^{2a+7} n)` Band (`superconcentrator_merged_reads_sound`, `materialized_census_2a_plus_7_contraction`):**
+   - Proves inductive soundness of the superconcentrator-port + sorted-group input-read verifier (every active read matches `pubWord r.addr`) AND exact cleared-denominator (`×12`) verification of the two-step halving (`e_1 = A/2`, `e_2 = A/4`) + nested 2-level checkpoint split (`x_1 = 11A/12`, `x_2 = 2A/3`) giving common bracket exponent **`-A/12 < 0`** and snapshot exponent **`-9A/12 < 0`**.
