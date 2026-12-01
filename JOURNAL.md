@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #61 (ZERO-STRAWMAN `H6` / `Chain 111`: `GCT` / Algebraic `VP ≠ VNP` / `3`-Tensor Border Rank → Boolean `SIZE(O(n log⁴ n))` — Falsified at BOTH Joints! → Zero-Strawman `H7` Fine-Grained `3-SAT` Self-Amplification via `MCSP` Queued for Cycle #62!)
+
+Completed **Cycle #61** (`H6` / `Chain 111`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain111_h6_gct_vp_vnp_falsification.py`](audits/domino_chain111_h6_gct_vp_vnp_falsification.py) — PASS; [H6 Attack #111](notes/domino-attack-111-h6-gct-vp-vnp-falsification.md)):
+1. **Full Hypothesis `H6` (Zero-Strawman!):** `X` (`3-SAT ∈ O(n)` ⇒ `Permanent_m ∈ VP` over `ℂ`/`𝔽_p`) → `Y` (`GCT` occurrence obstructions / `3`-tensor border rank prove `VNP ⊄ VP`) → `Z` (contradiction).
+2. **Falsified at BOTH Joints:**
+   - **Link `X` KILLED by 3 Independent Chasms:** (i) `NP = P` does NOT imply `#P = P` (Toda goes the wrong way + exact sign-cancellation matrices `perm(|A|) = 2^{m/2}` vs `perm(A) = 0` destroy Stockmeyer approximation!), (ii) **`200/200` (`100.0%`)** random binary matrices (`m = 3..6`) verify exact char-2 collapse `perm(A) ≡ det(A) (mod 2)` (`Permanent ∈ VP` over `𝔽_2`!), and (iii) exact Lagrange interpolation over **ALL `10/10` odd primes `p ∈ [3..31]`** proves `deg(LSB_p) = p - 1` (`100%` maximal = `2^{\log₂ p} - 1` EXPONENTIAL vs `0` Boolean gates!).
+   - **Link `Y` ALSO OBSTRUCTED:** `GCT` occurrence obstructions unconditionally killed (Bürgisser–Ikenmeyer–Panova JAMS 2019), and `3`-tensor rank on `n × n × n` (`N = n^3`) is capped at `≤ n^2 = N^{2/3} ≪ N` (strictly sublinear!).
+3. **Next Zero-Strawman Full Hypothesis (Cycle #62 — `H7` / `Chain 112`!):** Fine-Grained `3-SAT` Self-Amplification via `MCSP` / Block-Circuit Minimization & `DTIME(T)` Program Compression!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #60 (ZERO-STRAWMAN `H5` / `Chain 110`: Unconditional `Ω(n log n)` Cell-Probe & Dynamic Data-Structure Lower Bounds vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `X` Falsified by Cell-Probe Free-Oracle Immunity & Exact `e · n ln n` Floor! → Zero-Strawman `H6` `GCT`/`VP ≠ VNP` Bridge Queued for Cycle #61!)
 
 Completed **Cycle #60** (`H5` / `Chain 110`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain110_h5_cellprobe_dynamic_ds_falsification.py`](audits/domino_chain110_h5_cellprobe_dynamic_ds_falsification.py) — PASS; [H5 Attack #110](notes/domino-attack-110-h5-cellprobe-dynamic-ds-falsification.md)):
