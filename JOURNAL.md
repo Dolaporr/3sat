@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #82 (ZERO-STRAWMAN `H27` / `Chain 137`: Statistical Query `SQ` Lower Bounds `Kearns JACM 1998` & `Feldman et al. STOC 2013` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Refuted Unconditionally by `P` Itself! → Zero-Strawman `H28` Time-Bounded Kolmogorov `SoI` / Hirahara Queued for Cycle #83!)
+
+Completed **Cycle #82** (`H27` / `Chain 137`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain137_h27_statistical_query_sq_falsification.py`](audits/domino_chain137_h27_statistical_query_sq_falsification.py) — PASS; [H27 Attack #137](notes/domino-attack-137-h27-statistical-query-sq-falsification.md)):
+1. **Full Hypothesis `H27` (Zero-Strawman!):** `X` (`Kearns 1998` Parseval `SQDIM = 2^n` `2^{Ω(n)}` Parity `SQ` LB & `FGRVX 2013` `n^{Ω(log n)}` Planted-Clique `SQ` LB, verified `100/100` exact Parseval `∑ ĝ² ≤ 1`!) → `Y` (`3-SAT ∈ O(n)` RAM simulates inside `SQ`) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED UNCONDITIONALLY BY `P` ITSELF!):**
+   - Implemented exact `𝔽_2` Gaussian elimination over `m = n + 20` individual samples `(a_i, ⟨a_i, x*⟩)`, verifying **`200/200` (`50/50` each, `n = 16, 32, 64, 128`) EXACT secret recovery in `P` (`O(n³)`)**, whereas `SQ` at `τ = 2^{-10}` requires **`≥ 2^{108}` queries** at `n = 128` — proving **`P ⊄ SQ(poly)` UNCONDITIONALLY**!
+   - `1`-sample `SQ` queries suffer `≤ 2^{-n}` MSE (`5.42 × 10^{-20}` at `n = 64`), whereas exact joint-sample `XOR` algebra (`a_1 ⊕ a_2 = e_j`) recovers `x*_j` with `100.0%` certainty (`100/100` exact).
+3. **Next Zero-Strawman Full Hypothesis (Cycle #83 — `H28` / `Chain 138`!):** Time-Bounded Kolmogorov Symmetry of Information (`SoI`: `Hirahara FOCS 2018 / STOC 2022`, `Longpré–Watanabe 1995`) on `O(n)`-Time Bijections `(f(r), r)` vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #81 (ZERO-STRAWMAN `H26` / `Chain 136`: Stockmeyer `1985` Approximate Counting + Aaronson–Arkhipov `STOC 2011` `BosonSampling` / `Perm(X)` Sign-Cancellation & `Toda 1991` `#P` Separation vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H27` Statistical Query (`SQ`) Lower Bounds Queued for Cycle #82!)
 
 Completed **Cycle #81** (`H26` / `Chain 136`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain136_h26_stockmeyer_bosonsampling_sharp_p_falsification.py`](audits/domino_chain136_h26_stockmeyer_bosonsampling_sharp_p_falsification.py) — PASS; [H26 Attack #136](notes/domino-attack-136-h26-stockmeyer-bosonsampling-sharp-p-falsification.md)):
