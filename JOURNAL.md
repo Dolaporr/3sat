@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #85 (ZERO-STRAWMAN `H30` / `Chain 141`: Raz–Tal `STOC 2019` `BQP ⊄ PH` Forrelation Separation & Explicit `FWHT` Evaluation vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H31` `MIP* = RE` / Mermin–Peres Queued for Cycle #86!)
+
+Completed **Cycle #85** (`H30` / `Chain 141`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain141_h30_raz_tal_forrelation_falsification.py`](audits/domino_chain141_h30_raz_tal_forrelation_falsification.py) — PASS; [H30 Attack #141](notes/domino-attack-141-h30-raz-tal-forrelation-falsification.md)):
+1. **Full Hypothesis `H30` (Zero-Strawman!):** `X` (`Raz–Tal STOC 2019` `BQP^A ⊄ PH^A` via `1`-query Forrelation vs `AC^0` Fourier-tail LB, TRUE) → `Y` (`BQP ⊄ PH` collides with `PH = P` (`Y1`) OR explicit `Forrelation` defeats `SIZE(O(N log⁴ N))` (`Y2`)) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 3 EXACT OBSTRUCTIONS!):**
+   - **`O_lin ⊕ A_Forr` Compatibility (`Y1`):** `BQP ⊄ PH` separates `BQP` *above* `PH` (not `NP` from `P`), coexisting cleanly with `3-SAT ∈ DTIME_RAM(O(n))` (`P = NP = PH`)!
+   - **Explicit `O(N log N)` `FWHT` Exact Evaluation (`Y2`):** Cross-checked exact `FWHT` Forrelation `20/20` (`err < 10^{-11}`) against `O(N²)` brute-force, distinguishing correlated Gaussian Forrelation (`mean = 0.6369 ≈ 2/π`) from Uniform **`600/600` (`200/200` each at `N = 256, 1024, 4096`) EXACT** in **`53,248` ops (`1,595.1×` BELOW `N log⁴ N` at `N = 4096`)**!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #86 — `H31` / `Chain 142`!):** `MIP* = RE` (`Ji–Natarajan–Vidick–Wright–Yuen 2020`) & `Mermin–Peres` / `CHSH` Entangled-Value Gap vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, MILESTONE CYCLE #84 (`140` CHAINS AUDITED + `48/48` FRONTIER PURE LEAN 4 THEOREMS = `3,874` PURE LINES! `DominoMinCutObstructions.lean` Crosses `3,010` Pure Lines / `42/42` Theorems! Zero-Strawman `H29` Property Testing / Behrend → Zero-Strawman `H30` Raz–Tal `STOC 2019` Forrelation Queued for Cycle #85!)
 
 Completed **Milestone Cycle #84** (`H29` + `Core-H6`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain139_and_140_milestone_h29_property_testing_and_lean48.py`](audits/domino_chain139_and_140_milestone_h29_property_testing_and_lean48.py) — PASS; [Milestone #139 & #140](notes/domino-attack-139-and-140-milestone-h29-property-testing-and-lean48.md)):
