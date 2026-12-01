@@ -1,5 +1,15 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #62 (ZERO-STRAWMAN `H7` / `Chain 112`: Fine-Grained `3-SAT` Self-Amplification via `MCSP` / Block-Circuit Minimization — Link `Y` Falsified: Exhaustive `s*(χ) = 6/6` `100%` Incompressible + Block Pareto Trap! → Zero-Strawman `H8` Monotone `Clique` + Berkowitz Slice Bridge Queued for Cycle #63!)
+
+Completed **Cycle #62** (`H7` / `Chain 112`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain112_h7_self_amp_mcsp_falsification.py`](audits/domino_chain112_h7_self_amp_mcsp_falsification.py) — PASS; [H7 Attack #112](notes/domino-attack-112-h7-self-amp-mcsp-falsification.md)):
+1. **Full Hypothesis `H7` (Zero-Strawman!):** `X` (`3-SAT ∈ O(n)` ⇒ `MinCirc(C, s) ∈ DTIME(O(|C| log^6 |C|))`, TRUE) → `Y` (block-by-block minimization / global program compression shrinks `DTIME(T)` to `DTIME(o(T))`) → `Z` (contradicts Time Hierarchy, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED by 3 Independent Mechanisms!):**
+   - **Exact Exhaustive `B_2` Incompressibility:** Exhaustive search over ALL 16 binary `B_2` gates proves the 3-bit Keccak `χ` S-box has **`s*(χ) = 6/6` (`100.0%` incompressible — ZERO gates savable even by an omniscient `MinCirc` oracle!)**.
+   - **Block-Minimization Pareto Trap:** Even assuming magical compression to `s* = 1` gate per `B`-gate block, bit-by-bit `MinCirc` reconstruction blows up total runtime by **`1,155×` to `1,584,962× S`** across `B = 8..1024` (and `4.6 × 10^9 × S` at `s* = B/2`)!
+   - **Global Existence & Input-Reading Floor:** `MinCirc` cannot invent nonexistent `o(T)` programs for `L ∈ DTIME(T) \ DTIME(o(T))`, and `M_{3SAT}` at `O(n)` is already at the `Ω(n)` input-reading floor!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #63 — `H8` / `Chain 113`!):** Monotone `Clique` `2^{Ω(N^{1/3})}` Lower Bound + Berkowitz (1982) Slice Negation-Elimination Bridge → Non-Monotone `B_2` `SIZE(O(n log⁴ n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #61 (ZERO-STRAWMAN `H6` / `Chain 111`: `GCT` / Algebraic `VP ≠ VNP` / `3`-Tensor Border Rank → Boolean `SIZE(O(n log⁴ n))` — Falsified at BOTH Joints! → Zero-Strawman `H7` Fine-Grained `3-SAT` Self-Amplification via `MCSP` Queued for Cycle #62!)
 
 Completed **Cycle #61** (`H6` / `Chain 111`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain111_h6_gct_vp_vnp_falsification.py`](audits/domino_chain111_h6_gct_vp_vnp_falsification.py) — PASS; [H6 Attack #111](notes/domino-attack-111-h6-gct-vp-vnp-falsification.md)):
