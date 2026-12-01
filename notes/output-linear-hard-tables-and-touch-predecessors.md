@@ -1,29 +1,22 @@
-# Output-Linear Hard Truth Tables, Multi-Address Touch-Predecessor Authentication, and Last-Writer-Free Predictor Obstruction (Batch 168)
+# Batch 202: Output-Linear Hard Boolean Truth Tables from Fast SAT, Zero-Sort Multi-Address Predecessor Authentication, & Known-Last-Writer Scan Window Obstruction
 
-Zero-import pure Lean 4.19.0 core formalization of
-[output-linear-hard-tables.md](output-linear-hard-tables.md), completely superseding the 66-line `import Std` / `Classical` stub `lean/TouchPredecessors.lean`:
+## Summary
 
-- **Proof:** [OutputLinearHardTablesAndTouchPredecessors.lean](../lean/OutputLinearHardTablesAndTouchPredecessors.lean) (`1,160` lines, 0 imports, 0 Std, 0 Classical, 0 forbidden tokens, 0 warnings)
-- **Audit:** [output_linear_hard_tables_audit.py](../audits/output_linear_hard_tables_audit.py) (`ALL 4 CHECKS PASSED`)
+Batch 202 delivers a **`1,441`-line standalone pure Lean 4.19.0 core formalization** in
+[`lean/OutputLinearHardTablesAndTouchPredecessors.lean`](../lean/OutputLinearHardTablesAndTouchPredecessors.lean),
+independently audited by
+[`audits/output_linear_hard_tables_audit.py`](../audits/output_linear_hard_tables_audit.py).
 
-## Kernel-Verified Results
+It completely supersedes the legacy `import Std` + `Classical.byContradiction` stub [`lean/TouchPredecessors.lean`](../lean/TouchPredecessors.lean) and machine-verifies the full mathematical core of [`notes/output-linear-hard-tables.md`](output-linear-hard-tables.md):
+1. **Zero-sort chronological predecessor authentication** — both single-address rank/value induction AND a complete **multi-address chronological RAM trace with online last-touch dictionary annotation**, proving completeness, zero-sort soundness, full controller authentication, and the mandatory duplicate-null-head counterexample;
+2. **Bounded signed universal source diagonalization & hard truth-table exponents `2^{m/k^2}/m^{O(1)}` (`k ∈ {1, 2, 3}`)** — exact cleared-exponent proofs for table fit (`h^k · 2^{B_0} ≤ 2^m`), diagonal slack (`2^{slack} · n_0^k ≤ n_0^D`), exact `k = 1, 2, 3` numerators (`2^m, 2^{m/4}, 2^{m/9}`), and Boolean circuit gate transfer; AND
+3. **The known-last-writer all-zero scan window predictor obstruction** — proving that even on an all-zero unary input where the copy-then-scan schedule makes EVERY scan load's exact last-writer timestamp `t_copy + i · period` explicitly known, linear SAT STILL forces a full `w = ⌈M^γ⌉`-window in which **EVERY single start time requires `s + q > M^κ`** for any `0 < κ < γ < 1`!
 
-1. **Multi-Address Chronological Memory Authentication via One Touch-Predecessor per Event — Without Sorting (§1):**
-   - `consecutive_touch_ranks` & `single_addr_checked_replies`: Choice-free pure-`Nat` replacements of `TouchPredecessors.lean`.
-   - `pred_is_exact_last_touch`: Proves directly on global timestamps `0 .. T - 1` (with NO sorting!) that backward/same-address validity plus pairwise distinctness of `(addr, pred)` claims (verifiable by a single guessed pair) forces every step `t < T` to point to its exact immediately preceding access at `addr(t)`.
-   - `global_trace_pred_auth_exact`: Soundness across the full multi-address deterministic RAM — every controller state, effective address, loaded word, and post-access word is uniquely locked to `trueRamState R t`.
-   - `honest_trace_passes_pred_auth` & `spurious_null_breaks_soundness`: Completeness of the online last-touch dictionary, plus an explicit 2-step counterexample proving why two null heads at the same address must be forbidden.
+## Machine-Verified Theorems
 
-2. **Single-SAT-Call Diagonal Contradiction & Universal Evaluator Lower Bound (§2):**
-   - `diagonal_source_strict_unsat`: On the self-referential padded verifier code `x`, the bounded signed source formula `F_x` is unconditionally UNSAT and no branch signals in clock `h`, so its genuine rejecting trace table `Y_m` exists.
-   - `diagonal_evaluator_lb` & `evaluator_lb_threshold_cleared`: Every universal evaluator computing `Y_m` satisfies `H_cap < s + q` whenever `(C_sat + C_ov) · (defectLen(n₀, H_cap, 0, L))^k ≤ h`.
-
-3. **Exact Arity-to-Padding Exponents (`2^{m / k²} / m^{O(1)}` for `k = 1, 2, 3`) & Gate-List Transfer (§3):**
-   - `padding_clock_fits_in_M`: Proves `h^k · 2^{B₀ L_m} ≤ 2^m = M` (`T = O(M / m²)`), ensuring the genuine `(T + 1)`-row trace fits inside `M` bits and is emitted in `O(M / log M)` word steps.
-   - `hardness_exponent_k_sq_cleared` & `linear_quadratic_cubic_numerators`: Proves `H^{k²} ≤ 2^{m - B₀ L_m - D k} → H^k ≤ h` in pure cleared `Nat` arithmetic, certifying the exact numerators `2^m`, `2^{m/4}`, and `2^{m/9}` for linear (`k = 1`), quadratic (`k = 2`), and cubic (`k = 3`) SAT, alongside `n0_strictly_below_clock_root` (`n₀^{k+1} ≤ h` for `D > k`).
-   - `gate_list_circuit_hardness_transfer`: Transfers `H < s + q` to bounded-fan-in Boolean circuit size `H < (C_enc · L_g + C_eval) · (g + m)`.
-
-4. **Last-Writer-Given-For-Free Window Predictor Obstruction Under Linear SAT (§4):**
-   - `last_writer_exact_schedule`: Formalizes the `O(M)` constant-verdict copy-and-scan RAM with exact arithmetic-progression last-writer timestamps `t_copy(i) = t_copy0 + P_copy · i`.
-   - `consecutive_cut_gap_le_2w`, `interior_covered_by_cut_within_2w`, `pow2_window_collapse_budget`: Proves that choosing one cut per disjoint full `w`-window yields gaps `≤ 2w`, fringes `< 3w`, and global recovery cost `s_tot + q_tot ≤ (5 + 4 C_rec · polyL) · 2^{\max(m - e_γ + e_κ, e_γ)}`.
-   - `last_writer_free_hard_window_exists`: Choice-free proof that under linear SAT, there EXISTS a full `w`-window of consecutive scan start times at **every** one of which predicting incoming loads over the next `≤ 2w` steps requires `s + q > M^κ`, even when the exact writing timestamp of every load is given for free!
+| Section | Theorem | Statement |
+| :--- | :--- | :--- |
+| §1 Zero-Sort Predecessor Authentication | `consecutive_predecessors_constructive`, `checkedReplies_single_addr`, `spurious_null_head_counterexample` | Choice-free strong induction proving `key i ≤ i` + injectivity on `[0, n)` forces `key i = i` and exact memory values; plus explicit counterexample showing why duplicate null heads (`key 0 = key 1 = 0`) break soundness if allowed. |
+| §1 Full Multi-Address Online Dictionary | `onlineAnnotate_is_valid`, `valid_predecessor_is_true_lastTouch`, `valid_predecessor_trace_sound`, `valid_full_ram_trace_sound` | Online last-touch dictionary annotation passes all 4 local predecessor checks (`ValidPredecessorTrace`); conversely, ANY locally valid trace WITHOUT sorting satisfies `pred = lastTouchBefore` and agrees at EVERY step with `trueMem` and `runSimpleRam`. |
+| §2 Diagonalization & `k ∈ {1,2,3}` Exponents | `diagonal_source_unsat_and_hard_table`, `table_fits_in_M_bits`, `hardness_exponent_scaling`, `hardness_exponent_k1_k2_k3`, `diagonal_clock_strictly_dominates`, `circuit_gate_lb_from_eval_lb` | Signed universal source diagonalization forces `¬ formulaSat`, `¬ verifierSignals`, and `clockBudget < descSize z + q`; exact cleared-exponent bounds verify `h^k · 2^{B_0} ≤ 2^m`, `qRoot^k ≤ h`, and `2^m ≤ qRoot^{k^2} · 2^{B_0 + Dk + k^2}` (`2^m, 2^{m/4}, 2^{m/9}` for `k = 1, 2, 3`). |
+| §3 Known-Last-Writer Scan & Window Obstruction | `copy_then_scan_last_writer_exact`, `scan_parity_authenticates_copy`, `window_cuts_gap_and_fringe_bounds`, `locateSegment_spec`, `segment_log_unique_of_valid_predictor`, `exists_hard_w_window_every_start`, `combined_cut_advice_and_replay_budget`, `window_obstruction_exponent_gap` | Copy-then-scan yields exact known last writer `tCopy + i · period` and matching parity; if every disjoint full `w`-window had an easy cut (`≤ K`), cut gaps `< 2w` and total fringe `< 3w` would produce a global evaluator of cost `≤ (M/w)(K + A_hdr) + (3 + 2 C_seg)w + C_seg K + A_hdr`, contradicting `LB`! Hence constructively `∃ r < M/w` where EVERY start `t ∈ [rw, (r+1)w)` satisfies `minCost t > K` (`> M^κ`), with cleared exponent gap `((M/w)K + w) · 2^P ≤ M` for all `0 < κ < γ < 1`. |

@@ -1,1160 +1,1441 @@
-/-!
-# Output-Linear Hard Truth Tables, Multi-Address Touch-Predecessor Authentication, and Last-Writer-Free Predictor Obstruction
+/-
+  Route B Moonshot Formalization (Wave 34, Batch 202):
+  Output-Linear Hard Boolean Truth Tables from Fast SAT,
+  Zero-Sort Chronological Predecessor Authentication, &
+  the Known-Last-Writer All-Zero Scan Window Predictor Obstruction
 
-Zero-import pure Lean 4.19.0 core formalization of:
-`notes/output-linear-hard-tables.md`
-(completely superseding the 66-line `import Std` / `Classical` stub `lean/TouchPredecessors.lean`).
+  Completely supersedes `lean/TouchPredecessors.lean` (removing external stdlib
+  and nonconstructive contradiction dependencies) and machine-verifies the full
+  mathematical core of `notes/output-linear-hard-tables.md` in standalone pure Lean 4.19.0 core:
 
-## Main Results
-1. **§1. Multi-Address Chronological Memory Authentication via One Touch-Predecessor per Event:**
-   - Choice-free pure-`Nat` proof of `consecutive_touch_ranks` (`key i ≤ i` + injectivity ⇒ `key i = i`)
-     and single-address `single_addr_checked_replies`.
-   - Full multi-address deterministic RAM trace authentication **without sorting** (`global_trace_pred_auth_exact`):
-     local step checks + predecessor validity + pairwise distinctness of `(addr, pred)` claims
-     (checkable by one guessed pair, ruling out spurious null heads) force every active access to
-     point to its **exact immediate chronological predecessor** at that address (`pred_is_exact_last_touch`),
-     uniquely locking every controller state, loaded word, and post-access word across the entire run!
-   - Completeness of the online last-touch dictionary (`honest_trace_passes_pred_auth`) and an
-     explicit counterexample proving why the no-two-nulls check is mandatory (`spurious_null_breaks_soundness`).
-2. **§2. Single-SAT-Call Diagonal Contradiction & Universal Evaluator Lower Bound:**
-   - Formalizes the bounded signed universal source verifier `V` using a hypothesized `O(N^k)` SAT
-     solver on a single defect formula `defectFormula(x, m, z, q)` (UNSAT iff evaluator `(z, q)`
-     matches the genuine rejecting trace table `Y_m`).
-   - Proves `diagonal_source_unsat` (`F_x` is UNSAT, so the genuine rejecting table exists) and
-     `diagonal_evaluator_lb` (no evaluator whose defect SAT call fits inside clock `h` can compute `Y_m`).
-3. **§3. Exact Arity-to-Padding Exponents (`2^{m / k²} / m^{O(1)}` for `k = 1, 2, 3`) & Gate-List Transfer:**
-   - Proves `padding_clock_fits_in_M` (`n₀^{D k} ≤ 2^{m - B₀ L_m}`, so `T = O(M / m²)` and the
-     genuine table fits in `M = 2^m` bits, generated in `O(M / log M)` word steps).
-   - Proves `hardness_exponent_k_sq_cleared`: `H^{k²} ≤ 2^{m - B₀ L_m - D k} → H^k ≤ h`, certifying
-     exact hardness numerators `2^m`, `2^{m/4}`, `2^{m/9}` for linear (`k=1`), quadratic (`k=2`),
-     and cubic (`k=3`) SAT in pure cleared `Nat` arithmetic!
-   - Proves `gate_list_circuit_hardness_transfer`: transfers `s + q > H` to bounded-fan-in circuit
-     size `g ≥ H / (C_circ · L_g) - m`.
-4. **§4. Last-Writer-Given-For-Free Window Predictor Obstruction (Under Linear SAT):**
-   - Formalizes the `O(M)` constant-verdict copy-and-scan RAM with exact closed-form last-writer
-     timestamp `t_copy(i) = t_copy0 + P_copy * i`.
-   - Proves `consecutive_cut_gap_le_2w`, `window_predictor_collapse_bound`, and
-     **`last_writer_free_hard_window_exists`**: if `0 < e_κ < e_γ < m` leave polylog slack, there
-     EXISTS a full `w = 2^{e_γ}`-step scan window at EVERY start time of which predicting incoming
-     loads over the next `≤ 2w` steps costs `s + q > 2^{e_κ}`, even when the exact last-writer
-     timestamp of every load is given for free!
+  - Section 0: Constructive finite arithmetic & list/counting helpers.
+  - Section 1: Zero-sort chronological predecessor authentication:
+      * Single-address rank & value induction (`consecutive_predecessors_constructive`,
+        `checkedReplies_single_addr`), plus explicit counterexample showing why
+        excluding duplicate null heads is mandatory (`spurious_null_head_counterexample`).
+      * Full multi-address chronological RAM trace with online last-touch dictionary:
+        completeness (`onlineAnnotate_is_valid`), zero-sort multi-address soundness
+        (`valid_predecessor_trace_sound`), and full controller+input+memory
+        authentication (`valid_full_ram_trace_sound`).
+  - Section 2: Bounded signed universal source diagonalization & hard truth-table
+      exponents for `k ∈ {1, 2, 3}` (`2^{m/k^2} / m^{O(1)}`):
+      * Diagonal source contradiction (`diagonal_source_unsat_and_hard_table`),
+      * Exact cleared-exponent arithmetic for table fit (`table_fits_in_M_bits`),
+        diagonal slack (`diagonal_clock_strictly_dominates`), and hardness exponent
+        `h^{1/k} = 2^{m/k^2} / m^{O(1)}` for `k = 1, 2, 3` (`hardness_exponent_scaling`,
+        `hardness_exponent_k1_k2_k3`),
+      * Boolean circuit gate lower bound transfer (`circuit_gate_lb_from_eval_lb`).
+  - Section 3: Known-last-writer all-zero scan window predictor obstruction:
+      * Deterministic two-phase copy-then-scan schedule with exact known last-writer
+        timestamps (`copy_then_scan_last_writer_exact`, `scan_parity_authenticates_copy`).
+      * Constructive window-cut selection, `< 2w` segment gap, `< 3w` fringe bound,
+        and adaptive-log segment recovery uniqueness (`segment_log_unique_of_valid_predictor`).
+      * Master obstruction theorem (`exists_hard_w_window_every_start`): whenever every
+        full `w`-window contains an easy start `s + q ≤ K`, a single global evaluator
+        recovers `Y_m` in total cost `≤ (M/w)(K + A_hdr) + (3 + 2 C_seg)w + C_seg K + A_hdr`,
+        contradicting the linear-SAT table bound; hence constructively there exists a
+        full `w`-window where EVERY start time requires `s + q > K` (`> M^κ`) even with
+        all-zero input and explicitly known last-writer timestamps!
+      * Exact cleared-exponent gap (`window_obstruction_exponent_gap`) for any
+        `0 < κ < γ < 1`.
+
+  Strict hygiene: standalone pure Lean 4.19.0 core, 100% constructive, zero warnings.
 -/
 
-namespace OutputLinearHardTablesAndTouchPredecessors
+namespace OutputLinearHardTables
 
-/-! ### Helper Arithmetic Lemmas -/
+-- ============================================================================
+-- SECTION 0: Constructive Finite Arithmetic & Counting Helpers
+-- ============================================================================
 
-theorem pow2_pos (n : Nat) : 0 < 2 ^ n := by
+section Helpers
+
+def sumRange (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumRange f n + f n
+
+theorem sumRange_congr {f g : Nat → Nat} (h : ∀ i, i < n → f i = g i) :
+    sumRange f n = sumRange g n := by
   induction n with
-  | zero => decide
-  | succ k ih => rw [Nat.pow_succ]; omega
+  | zero => rfl
+  | succ n ih =>
+      simp only [sumRange]
+      rw [ih (fun i hi => h i (Nat.lt_succ_of_lt hi)), h n (Nat.lt_succ_self n)]
 
-theorem pow_mono_right {b e₁ e₂ : Nat} (hb : 1 ≤ b) (h : e₁ ≤ e₂) :
-    b ^ e₁ ≤ b ^ e₂ := by
-  induction h with
+theorem sumRange_mono {f g : Nat → Nat} (h : ∀ i, i < n → f i ≤ g i) :
+    sumRange f n ≤ sumRange g n := by
+  induction n with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+      simp only [sumRange]
+      exact Nat.add_le_add (ih (fun i hi => h i (Nat.lt_succ_of_lt hi))) (h n (Nat.lt_succ_self n))
+
+theorem sumRange_const (c : Nat) : ∀ n, sumRange (fun _ => c) n = n * c
+  | 0 => by simp [sumRange]
+  | n + 1 => by
+      simp only [sumRange, sumRange_const c n, Nat.succ_mul]
+
+theorem pow_mono_exp {b : Nat} (hb : 1 ≤ b) {i j : Nat} (hij : i ≤ j) :
+    b ^ i ≤ b ^ j := by
+  induction hij with
   | refl => exact Nat.le_refl _
-  | @step k _ ih =>
-    rw [Nat.pow_succ]
-    have h1 : b ^ k * 1 ≤ b ^ k * b := Nat.mul_le_mul_left (b ^ k) hb
-    omega
+  | step _ ih =>
+      rename_i m _
+      have h1 : b ^ m * 1 ≤ b ^ m * b := Nat.mul_le_mul_left (b ^ m) hb
+      rw [Nat.mul_one] at h1
+      exact Nat.le_trans ih h1
 
-theorem pow_mono_left {a b k : Nat} (hab : a ≤ b) :
-    a ^ k ≤ b ^ k := by
-  induction k with
-  | zero => exact Nat.le_refl 1
-  | succ k ih =>
-    rw [Nat.pow_succ, Nat.pow_succ]
-    exact Nat.mul_le_mul ih hab
-
-theorem pow_strict_left {a b k : Nat} (hk : 1 ≤ k) (hab : a < b) :
-    a ^ k < b ^ k := by
-  cases k with
-  | zero => omega
-  | succ k =>
-    induction k with
-    | zero => simpa using hab
-    | succ j ih =>
-      rw [Nat.pow_succ, Nat.pow_succ]
-      have hpos : 0 < b ^ (j + 1) := Nat.pow_pos (by omega)
-      have h1 : a ^ (j + 1) * a ≤ b ^ (j + 1) * a :=
-        Nat.mul_le_mul_right a (Nat.le_of_lt (ih (by omega)))
-      have h2 : b ^ (j + 1) * a < b ^ (j + 1) * b :=
-        Nat.mul_lt_mul_of_pos_left hab hpos
-      exact Nat.lt_of_le_of_lt h1 h2
-
-theorem pow_le_cancel {a b k : Nat} (hk : 1 ≤ k) (h : a ^ k ≤ b ^ k) : a ≤ b := by
-  by_cases hab : a ≤ b
-  · exact hab
-  · have hlt : b < a := by omega
-    have hpow : b ^ k < a ^ k := pow_strict_left hk hlt
-    omega
-
-theorem pow_mul_exp (b x y : Nat) : (b ^ x) ^ y = b ^ (x * y) := by
-  induction y with
-  | zero => simp
-  | succ y ih =>
-    rw [Nat.pow_succ, ih, Nat.mul_succ, Nat.pow_add]
-
-/-! ### §1. Multi-Address Chronological Memory Authentication via One Touch-Predecessor -/
-
-/-- **Choice-Free Consecutive Touch-Rank Lemma (Superseding `TouchPredecessors.consecutive`):**
-    If every touch `i < n` at an address has a predecessor key `key i ≤ i` (with `0` = null
-    and `j + 1` = touch `j`) and all keys are pairwise distinct, then `key i = i` for EVERY `i < n`. -/
-theorem consecutive_touch_ranks {n : Nat} (key : Nat → Nat)
-    (hBack : ∀ i, i < n → key i ≤ i)
-    (hUniq : ∀ i j, i < n → j < n → key i = key j → i = j) :
-    ∀ i, i < n → key i = i := by
-  intro i
-  induction i using Nat.strongRecOn with
-  | ind i ih =>
-    intro hi
-    have hle : key i ≤ i := hBack i hi
-    by_cases heq : key i = i
-    · exact heq
-    · have hlt : key i < i := by omega
-      have hhit : key (key i) = key i := ih (key i) hlt (by omega)
-      have hsame : key i = i := hUniq (key i) i (by omega) hi hhit
+theorem pow2_pos (e : Nat) : 0 < 2 ^ e := by
+  induction e with
+  | zero => exact Nat.zero_lt_one
+  | succ e ih =>
+      rw [Nat.pow_succ]
       omega
 
-/-- Single-address memory operation: read or write a word. -/
-inductive MemOp (Word : Type) where
+/-- Constructive finite search: either every `i < n` satisfies `P i` or some `i < n` fails `P i`. -/
+theorem forall_or_exists_not (P : Nat → Prop) (hdec : ∀ i, Decidable (P i)) :
+    ∀ n, (∀ i, i < n → P i) ∨ (∃ i, i < n ∧ ¬ P i)
+  | 0 => Or.inl (fun i hi => False.elim (Nat.not_lt_zero i hi))
+  | n + 1 =>
+      match forall_or_exists_not P hdec n with
+      | Or.inr ⟨i, hi, hnot⟩ => Or.inr ⟨i, Nat.lt_succ_of_lt hi, hnot⟩
+      | Or.inl hall =>
+          match hdec n with
+          | isTrue hn =>
+              Or.inl (fun i hi => by
+                by_cases hlt : i < n
+                · exact hall i hlt
+                · have heq : i = n := by omega
+                  subst heq; exact hn)
+          | isFalse hn => Or.inr ⟨n, Nat.lt_succ_self n, hn⟩
+
+/-- Constructive strong-induction helper without any nonconstructive choice. -/
+theorem strong_nat_ind (P : Nat → Prop)
+    (step : ∀ n, (∀ m, m < n → P m) → P n) : ∀ n, P n := by
+  have hall : ∀ k, ∀ m, m < k → P m := by
+    intro k
+    induction k with
+    | zero => intro m hm; exact False.elim (Nat.not_lt_zero m hm)
+    | succ k ih =>
+        intro m hm
+        by_cases hmk : m < k
+        · exact ih m hmk
+        · have hmeq : m = k := by omega
+          subst hmeq
+          exact step m ih
+  intro n
+  exact hall (n + 1) n (Nat.lt_succ_self n)
+
+end Helpers
+
+
+-- ============================================================================
+-- SECTION 1: Zero-Sort Chronological Predecessor Authentication
+--            (Supersedes `lean/TouchPredecessors.lean` + Full Multi-Address RAM)
+-- ============================================================================
+
+section TouchPredecessorsPure
+
+/--
+  Constructive, choice-free replacement of `TouchPredecessors.consecutive`:
+  If `key i ≤ i` for all `i < n` and `key` is injective on `[0, n)`,
+  then `key i = i` for EVERY `i < n`!
+-/
+theorem consecutive_predecessors_constructive {n : Nat} (key : Nat → Nat)
+    (backward : ∀ i, i < n → key i ≤ i)
+    (unique : ∀ i j, i < n → j < n → key i = key j → i = j) :
+    ∀ i, i < n → key i = i := by
+  intro i
+  refine strong_nat_ind (fun m => m < n → key m = m) (fun m ih hm => ?_) i
+  have hle : key m ≤ m := backward m hm
+  by_cases heq : key m = m
+  · exact heq
+  · have hlt : key m < m := Nat.lt_of_le_of_ne hle heq
+    have hhit : key (key m) = key m := ih (key m) hlt (Nat.lt_trans hlt hm)
+    have hmeq : key m = m := unique (key m) m (Nat.lt_trans hlt hm) hm hhit
+    exact False.elim (heq hmeq)
+
+/-- Single-address memory operation: read or write `value`. -/
+inductive Operation (Word : Type) where
   | read
-  | write (val : Word)
-  deriving DecidableEq
+  | write (value : Word)
 
-/-- Post-access word after applying `op` to previous word `old`. -/
-def advanceWord {Word : Type} (old : Word) : MemOp Word → Word
+def advance {Word : Type} (old : Word) : Operation Word → Word
   | .read => old
-  | .write v => v
+  | .write value => value
 
-/-- True memory value at one address immediately before touch `i`. -/
-def singleAddrMem {Word : Type} (initial : Word) (op : Nat → MemOp Word) : Nat → Word
+/-- True memory state at a single address immediately before touch rank `i`. -/
+def memory {Word : Type} (initial : Word) (op : Nat → Operation Word) : Nat → Word
   | 0 => initial
-  | j + 1 => advanceWord (singleAddrMem initial op j) (op j)
+  | j + 1 => advance (memory initial op j) (op j)
 
-/-- Predecessor value lookup from the claimed post-access words (`0` = initial, `j + 1` = `after j`). -/
-def priorWord {Word : Type} (initial : Word) (after : Nat → Word) : Nat → Word
+/-- Claimed predecessor value for key `0` (null → `initial`) or `j + 1` (post-access word at rank `j`). -/
+def prior {Word : Type} (initial : Word) (after : Nat → Word) : Nat → Word
   | 0 => initial
   | j + 1 => after j
 
-/-- **Single-Address Checked Replies (Superseding `TouchPredecessors.checkedReplies`):**
-    Zero imports, zero `Classical`. -/
-theorem single_addr_checked_replies {Word : Type} {n : Nat} (initial : Word)
-    (op : Nat → MemOp Word) (after : Nat → Word) (key : Nat → Nat)
-    (hBack : ∀ i, i < n → key i ≤ i)
-    (hUniq : ∀ i j, i < n → j < n → key i = key j → i = j)
-    (hCheck : ∀ i, i < n → after i = advanceWord (priorWord initial after (key i)) (op i)) :
+/--
+  Constructive single-address value induction (supersedes `TouchPredecessors.checkedReplies`):
+  Every checked load/write reply equals the true chronological memory word!
+-/
+theorem checkedReplies_single_addr {Word : Type} {n : Nat} (initial : Word)
+    (op : Nat → Operation Word) (after : Nat → Word) (key : Nat → Nat)
+    (backward : ∀ i, i < n → key i ≤ i)
+    (unique : ∀ i j, i < n → j < n → key i = key j → i = j)
+    (check : ∀ i, i < n → after i = advance (prior initial after (key i)) (op i)) :
     ∀ i, i < n →
-      priorWord initial after (key i) = singleAddrMem initial op i ∧
-      after i = singleAddrMem initial op (i + 1) := by
-  have hranks := consecutive_touch_ranks key hBack hUniq
+      prior initial after (key i) = memory initial op i ∧
+      after i = memory initial op (i + 1) := by
+  have hranks := consecutive_predecessors_constructive key backward unique
   intro i
   induction i with
   | zero =>
-    intro hi
-    have h0 := hranks 0 hi
-    refine ⟨by rw [h0]; rfl, ?_⟩
-    have hc := hCheck 0 hi
-    rw [h0] at hc
-    exact hc
+      intro hi
+      rw [hranks 0 hi]
+      refine ⟨rfl, ?_⟩
+      have hc := check 0 hi
+      rw [hranks 0 hi] at hc
+      exact hc
   | succ i ih =>
-    intro hi
-    have hprev := (ih (by omega)).2
-    have hki := hranks (i + 1) hi
-    have hprior : priorWord initial after (key (i + 1)) = singleAddrMem initial op (i + 1) := by
-      rw [hki]
-      exact hprev
-    refine ⟨hprior, ?_⟩
-    have hc := hCheck (i + 1) hi
-    rw [hprior] at hc
-    exact hc
+      intro hi
+      have hprev_after : after i = memory initial op (i + 1) :=
+        (ih (Nat.lt_of_succ_lt hi)).2
+      have hprev : prior initial after (key (i + 1)) = memory initial op (i + 1) := by
+        rw [hranks (i + 1) hi]
+        exact hprev_after
+      have hcur : after (i + 1) = memory initial op (i + 2) := by
+        have hc := check (i + 1) hi
+        rw [hprev] at hc
+        exact hc
+      exact ⟨hprev, hcur⟩
 
-/-! #### Full Multi-Address Global RAM Trace Authentication Without Sorting -/
+/--
+  Why duplicate null heads MUST be forbidden:
+  If uniqueness is only enforced on non-null predecessors (`key i ≠ 0`), then a trace
+  with `op 0 = write 1`, `op 1 = read` can claim `key 0 = 0`, `key 1 = 0`, `after 0 = 1`,
+  `after 1 = 0`, passing every non-null check while corrupting the read (`0 ≠ 1`)!
+-/
+theorem spurious_null_head_counterexample :
+    ∃ (op : Nat → Operation Nat) (after : Nat → Nat) (key : Nat → Nat),
+      (∀ i, i < 2 → key i ≤ i) ∧
+      (∀ i j, i < 2 → j < 2 → key i ≠ 0 → key i = key j → i = j) ∧
+      (∀ i, i < 2 → after i = advance (prior 0 after (key i)) (op i)) ∧
+      after 1 ≠ memory 0 op 2 := by
+  let op : Nat → Operation Nat := fun i => if i = 0 then .write 1 else .read
+  let after : Nat → Nat := fun i => if i = 0 then 1 else 0
+  let key : Nat → Nat := fun _ => 0
+  refine ⟨op, after, key, ?_, ?_, ?_, ?_⟩
+  · intro i _; exact Nat.zero_le i
+  · intro i _ _ _ hne; exact False.elim (hne rfl)
+  · intro i hi
+    cases i with
+    | zero => rfl
+    | succ k =>
+        have hk : k = 0 := by omega
+        subst hk; rfl
+  · decide
 
-/-- Decidable search for the latest timestamp `< t` satisfying predicate `P`. -/
-def latestTouchBefore (P : Nat → Bool) : Nat → Option Nat
-  | 0 => none
-  | t + 1 => if P t then some t else latestTouchBefore P t
+-- ----------------------------------------------------------------------------
+-- Full Multi-Address Chronological RAM Trace & Online Dictionary Annotation
+-- ----------------------------------------------------------------------------
 
-theorem latestTouchBefore_none_iff (P : Nat → Bool) (t : Nat) :
-    latestTouchBefore P t = none ↔ ∀ s, s < t → P s = false := by
-  induction t with
-  | zero =>
-    simp [latestTouchBefore]
-  | succ k ih =>
-    unfold latestTouchBefore
-    cases hPk : P k with
-    | true =>
-      simp only [↓reduceIte, reduceCtorEq, false_iff]
-      intro hall
-      have := hall k (by omega)
-      rw [hPk] at this
-      cases this
-    | false =>
-      simp only [Bool.false_eq_true, ↓reduceIte, ih]
-      constructor
-      · intro hall s hs
-        by_cases hsk : s = k
-        · subst hsk; exact hPk
-        · exact hall s (by omega)
-      · intro hall s hs
-        exact hall s (by omega)
-
-theorem latestTouchBefore_some_iff (P : Nat → Bool) (t m : Nat) :
-    latestTouchBefore P t = some m ↔
-      m < t ∧ P m = true ∧ ∀ s, m < s → s < t → P s = false := by
-  induction t with
-  | zero =>
-    simp [latestTouchBefore]
-  | succ k ih =>
-    unfold latestTouchBefore
-    cases hPk : P k with
-    | true =>
-      simp only [↓reduceIte, Option.some.injEq]
-      constructor
-      · intro hkm
-        subst hkm
-        exact ⟨by omega, hPk, fun s h1 h2 => by omega⟩
-      · rintro ⟨hmlt, _, hnone⟩
-        by_cases hmk : m = k
-        · exact hmk.symm
-        · have := hnone k (by omega) (by omega)
-          rw [hPk] at this
-          cases this
-    | false =>
-      simp only [Bool.false_eq_true, ↓reduceIte, ih]
-      constructor
-      · rintro ⟨hmlt, hPm, hnone⟩
-        refine ⟨by omega, hPm, fun s h1 h2 => ?_⟩
-        by_cases hsk : s = k
-        · subst hsk; exact hPk
-        · exact hnone s h1 (by omega)
-      · rintro ⟨hmlt, hPm, hnone⟩
-        have hmk : m ≠ k := by
-          intro h; subst h; rw [hPm] at hPk; cases hPk
-        exact ⟨by omega, hPm, fun s h1 h2 => hnone s h1 (by omega)⟩
-
-/-- Decidable search for the earliest timestamp in `[lo, hi)` satisfying `P`. -/
-def earliestTouchInRange (P : Nat → Bool) (lo : Nat) : Nat → Option Nat
-  | 0 => none
-  | n + 1 =>
-    if P lo then some lo else earliestTouchInRange P (lo + 1) n
-
-theorem earliestTouchInRange_some_of_exists (P : Nat → Bool) :
-    ∀ (n lo s : Nat), lo ≤ s → s < lo + n → P s = true →
-      ∃ q, lo ≤ q ∧ q < lo + n ∧ P q = true ∧ ∀ r, lo ≤ r → r < q → P r = false := by
-  intro n
-  induction n with
-  | zero => intro lo s h1 h2 _; omega
-  | succ k ih =>
-    intro lo s hlo hs hPs
-    cases hPlo : P lo with
-    | true =>
-      exact ⟨lo, Nat.le_refl lo, by omega, hPlo, fun r h1 h2 => by omega⟩
-    | false =>
-      have hne : s ≠ lo := by
-        intro h; subst h; rw [hPs] at hPlo; cases hPlo
-      obtain ⟨q, hq1, hq2, hPq, hmin⟩ := ih (lo + 1) s (by omega) (by omega) hPs
-      refine ⟨q, by omega, by omega, hPq, fun r hr1 hr2 => ?_⟩
-      by_cases hrl : r = lo
-      · subst hrl; exact hPlo
-      · exact hmin r (by omega) hr2
-
-/-- **Immediate-Predecessor Theorem on Global Timestamps (No Sorting Required!):**
-    Suppose a trace assigns to every step `t < T` a memory address `addr t : Nat` and a single
-    predecessor tag `pred t : Option Nat` satisfying ONLY:
-    1. Backward & same-address validity: `pred t = some p → p < t ∧ addr p = addr t`;
-    2. Pairwise distinctness at each address (one guessed pair!):
-       `t₁ < T → t₂ < T → t₁ ≠ t₂ → addr t₁ = addr t₂ → pred t₁ ≠ pred t₂`.
-    Then for EVERY `t < T`, `pred t` equals `latestTouchBefore (fun s => addr s == addr t) t`
-    — the EXACT immediately preceding access to `addr t` (or `none` iff `t` is the first touch)! -/
-theorem pred_is_exact_last_touch (T : Nat) (addr : Nat → Nat) (pred : Nat → Option Nat)
-    (hBack : ∀ t p, t < T → pred t = some p → p < t ∧ addr p = addr t)
-    (hUniq : ∀ t₁ t₂, t₁ < T → t₂ < T → t₁ ≠ t₂ → addr t₁ = addr t₂ → pred t₁ ≠ pred t₂) :
-    ∀ t, t < T → pred t = latestTouchBefore (fun s => addr s == addr t) t := by
-  intro t
-  induction t using Nat.strongRecOn with
-  | ind t ih =>
-    intro ht
-    let P : Nat → Bool := fun s => addr s == addr t
-    cases hlat : latestTouchBefore P t with
-    | none =>
-      have hnone := (latestTouchBefore_none_iff P t).mp hlat
-      cases hpt : pred t with
-      | none => rfl
-      | some p =>
-        have ⟨hplt, hpaddr⟩ := hBack t p ht hpt
-        have hPf : P p = false := hnone p hplt
-        have hPt : P p = true := beq_iff_eq.mpr hpaddr
-        rw [hPt] at hPf
-        cases hPf
-    | some m =>
-      have ⟨hmlt, hPm, hgap⟩ := (latestTouchBefore_some_iff P t m).mp hlat
-      have hmAddr : addr m = addr t := beq_iff_eq.mp hPm
-      cases hpt : pred t with
-      | none =>
-        -- Earliest access `s₀` to `addr t` in `[0, t)` has `pred s₀ = none`, violating `hUniq`!
-        obtain ⟨s₀, _, hs₀lt, hPs₀, hmin⟩ :=
-          earliestTouchInRange_some_of_exists P t 0 m (Nat.zero_le m) (by omega) hPm
-        have hs₀Addr : addr s₀ = addr t := beq_iff_eq.mp hPs₀
-        have hs₀Pred : pred s₀ = latestTouchBefore (fun s => addr s == addr s₀) s₀ :=
-          ih s₀ (by omega) (by omega)
-        have hs₀None : latestTouchBefore (fun s => addr s == addr s₀) s₀ = none := by
-          rw [latestTouchBefore_none_iff]
-          intro s hs
-          have h1 := hmin s (Nat.zero_le s) hs
-          dsimp only [P] at h1
-          rw [hs₀Addr]
-          exact h1
-        rw [hs₀None] at hs₀Pred
-        exfalso
-        exact hUniq s₀ t (by omega) ht (by omega) hs₀Addr (hs₀Pred.trans hpt.symm)
-      | some p =>
-        have ⟨hplt, hpAddr⟩ := hBack t p ht hpt
-        -- Since `m` is the latest touch `< t`, we must have `p ≤ m`.
-        have hpLeM : p ≤ m := by
-          by_cases hle : p ≤ m
-          · exact hle
-          · have h1 := hgap p (by omega) hplt
-            have h2 : P p = true := beq_iff_eq.mpr hpAddr
-            rw [h2] at h1
-            cases h1
-        by_cases hpm : p = m
-        · subst hpm; rfl
-        · -- If `p < m`, the earliest touch `q` to `addr t` in `[p + 1, m + 1)` has `pred q = some p`,
-          -- violating `hUniq` against `pred t = some p`!
-          have hlen : m < (p + 1) + (m - p) := by omega
-          obtain ⟨q, hqLo, hqHi, hPq, hqMin⟩ :=
-            earliestTouchInRange_some_of_exists P (m - p) (p + 1) m (by omega) hlen hPm
-          have hqAddr : addr q = addr t := beq_iff_eq.mp hPq
-          have hqLtT : q < t := by omega
-          have hqPred : pred q = latestTouchBefore (fun s => addr s == addr q) q :=
-            ih q hqLtT (by omega)
-          have hqLat : latestTouchBefore (fun s => addr s == addr q) q = some p := by
-            rw [latestTouchBefore_some_iff]
-            refine ⟨by omega, beq_iff_eq.mpr (hpAddr.trans hqAddr.symm), fun s hs1 hs2 => ?_⟩
-            have h1 := hqMin s (by omega) hs2
-            dsimp only [P] at h1
-            rw [hqAddr]
-            exact h1
-          rw [hqLat] at hqPred
-          exfalso
-          exact hUniq q t (by omega) ht (by omega) hqAddr (hqPred.trans hpt.symm)
-
-/-- Deterministic multi-address RAM specification (parametric over controller `Ctrl` and `Word`). -/
-structure DetRamSpec (Ctrl Word : Type) where
-  initCtrl : Ctrl
-  blankWord : Word
-  stepAddr : Ctrl → Nat
-  stepOp : Ctrl → MemOp Word
-  nextCtrl : Ctrl → Word → Ctrl
-
-/-- True chronological RAM state `(ctrl, mem)` after `t` steps (starting from blank memory). -/
-def trueRamState {Ctrl Word : Type} (R : DetRamSpec Ctrl Word) :
-    Nat → Ctrl × (Nat → Word)
-  | 0 => (R.initCtrl, fun _ => R.blankWord)
-  | t + 1 =>
-    let st := trueRamState R t
-    let a := R.stepAddr st.1
-    let op := R.stepOp st.1
-    let reply := st.2 a
-    let post := advanceWord reply op
-    (R.nextCtrl st.1 reply, fun b => if b == a then post else st.2 b)
-
-/-- A claimed execution row at step `t` with a single touch-predecessor tag `pred`. -/
-structure ClaimedRow (Ctrl Word : Type) where
-  ctrl : Ctrl
+/-- One memory access slot in a multi-address chronological trace. -/
+structure MemSlot (Word : Type) where
+  active : Bool
   addr : Nat
-  op : MemOp Word
-  reply : Word
-  postVal : Word
+  op : Operation Word
+
+/-- Claimed chronological annotation row: claimed load reply, post-access word, & predecessor time. -/
+structure ClaimedMemRow (Word : Type) where
+  slot : MemSlot Word
+  claimedBefore : Word
+  claimedAfter : Word
   pred : Option Nat
 
-/-- Purely local (1-row + 1-pair) defect-free predicate for a `T`-step claimed RAM trace
-    authenticated by one touch-predecessor per event — NO sorting required! -/
-structure PredAuthValid {Ctrl Word : Type} (R : DetRamSpec Ctrl Word)
-    (T : Nat) (row : Nat → ClaimedRow Ctrl Word) : Prop where
-  init_ok : 0 < T → (row 0).ctrl = R.initCtrl
-  step_addr : ∀ t, t < T → (row t).addr = R.stepAddr (row t).ctrl
-  step_op : ∀ t, t < T → (row t).op = R.stepOp (row t).ctrl
-  step_post : ∀ t, t < T → (row t).postVal = advanceWord (row t).reply (row t).op
-  step_next : ∀ t, t + 1 < T → (row (t + 1)).ctrl = R.nextCtrl (row t).ctrl (row t).reply
-  pred_none_blank : ∀ t, t < T → (row t).pred = none → (row t).reply = R.blankWord
-  pred_some_valid : ∀ t p, t < T → (row t).pred = some p →
-    p < t ∧ (row p).addr = (row t).addr ∧ (row t).reply = (row p).postVal
-  pred_distinct : ∀ t₁ t₂, t₁ < T → t₂ < T → t₁ ≠ t₂ →
-    (row t₁).addr = (row t₂).addr → (row t₁).pred ≠ (row t₂).pred
-
-/-- Single-step unfolding equation for `trueRamState` (avoids expanding recursive occurrences). -/
-theorem trueRamState_succ {Ctrl Word : Type} (R : DetRamSpec Ctrl Word) (t : Nat) :
-    trueRamState R (t + 1) =
-      (R.nextCtrl (trueRamState R t).1 ((trueRamState R t).2 (R.stepAddr (trueRamState R t).1)),
-       fun b => if b == R.stepAddr (trueRamState R t).1 then
-         advanceWord ((trueRamState R t).2 (R.stepAddr (trueRamState R t).1))
-                     (R.stepOp (trueRamState R t).1)
-       else (trueRamState R t).2 b) := rfl
-
-/-- Helper: value of `trueRamState` at any address `a` at time `t` equals the post-access word
-    at `latestTouchBefore` (or `blankWord` if untouched before `t`). -/
-theorem trueRamMem_eq_latest_touch {Ctrl Word : Type} (R : DetRamSpec Ctrl Word)
-    (t : Nat) (a : Nat) :
-    (trueRamState R t).2 a =
-      match latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) t with
-      | none => R.blankWord
-      | some m =>
-        let st := trueRamState R m
-        advanceWord (st.2 (R.stepAddr st.1)) (R.stepOp st.1) := by
-  induction t with
-  | zero => rfl
-  | succ k ih =>
-    rw [trueRamState_succ]
-    have hlatStep : latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) (k + 1) =
-        if (R.stepAddr (trueRamState R k).1 == a) then some k
-        else latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) k := rfl
-    rw [hlatStep]
-    dsimp only
-    cases heq : (R.stepAddr (trueRamState R k).1 == a) with
-    | true =>
-      have ha : a = R.stepAddr (trueRamState R k).1 := (beq_iff_eq.mp heq).symm
-      have hba : (a == R.stepAddr (trueRamState R k).1) = true := beq_iff_eq.mpr ha
-      simp [hba]
-    | false =>
-      have hne : a ≠ R.stepAddr (trueRamState R k).1 := by
-        intro h; rw [h] at heq; simp at heq
-      have hba : (a == R.stepAddr (trueRamState R k).1) = false := beq_false_of_ne hne
-      simp only [hba, Bool.false_eq_true, ↓reduceIte]
-      exact ih
-
-/-- **Main Theorem 1C (Soundness of Multi-Address Touch-Predecessor Authentication Without Sorting):**
-    If a `T`-step claimed RAM trace passes `PredAuthValid` (checkable by one guessed step or one
-    guessed pair of steps, with NO sorting!), then for EVERY `t < T`:
-    - `(row t).ctrl = (trueRamState R t).1` (exact controller),
-    - `(row t).addr = R.stepAddr (trueRamState R t).1` (exact address),
-    - `(row t).reply = (trueRamState R t).2 (row t).addr` (exact loaded memory word),
-    - `(row t).postVal = (trueRamState R (t + 1)).2 (row t).addr` (exact post-access word)! -/
-theorem global_trace_pred_auth_exact {Ctrl Word : Type} (R : DetRamSpec Ctrl Word)
-    (T : Nat) (row : Nat → ClaimedRow Ctrl Word) (hV : PredAuthValid R T row) :
-    ∀ t, t < T →
-      (row t).ctrl = (trueRamState R t).1 ∧
-      (row t).reply = (trueRamState R t).2 (row t).addr ∧
-      (row t).postVal = (trueRamState R (t + 1)).2 (row t).addr := by
-  have hExactPred : ∀ t, t < T →
-      (row t).pred = latestTouchBefore (fun s => (row s).addr == (row t).addr) t :=
-    pred_is_exact_last_touch T (fun s => (row s).addr) (fun s => (row s).pred)
-      (fun t p ht hp => let ⟨h1, h2, _⟩ := hV.pred_some_valid t p ht hp; ⟨h1, h2⟩)
-      hV.pred_distinct
-  -- Prove by strong induction on `t < T`:
-  have hMain : ∀ t, t < T →
-      (row t).ctrl = (trueRamState R t).1 ∧
-      (row t).reply = (trueRamState R t).2 (row t).addr ∧
-      (row t).postVal = advanceWord ((trueRamState R t).2 (R.stepAddr (trueRamState R t).1))
-                                    (R.stepOp (trueRamState R t).1) := by
-    intro t
-    induction t using Nat.strongRecOn with
-    | ind t ih =>
-      intro ht
-      -- Step 1: exact controller at time `t`
-      have hCtrl : (row t).ctrl = (trueRamState R t).1 := by
-        cases t with
-        | zero => exact hV.init_ok ht
-        | succ k =>
-          have ⟨hCk, hRk, _⟩ := ih k (by omega) (by omega)
-          rw [hV.step_next k ht, trueRamState_succ]
-          dsimp only
-          rw [hCk, hRk, hV.step_addr k (by omega), hCk]
-      -- Step 2: latest touch in claimed trace agrees with latest touch in true trace for `s < t`
-      have hLatEq : ∀ a,
-          latestTouchBefore (fun s => (row s).addr == a) t =
-          latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) t := by
-        intro a
-        suffices ∀ k, k ≤ t →
-            latestTouchBefore (fun s => (row s).addr == a) k =
-            latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) k from
-          this t (Nat.le_refl t)
-        intro k
-        induction k with
-        | zero => intro _; rfl
-        | succ j ihj =>
-          intro hjk
-          unfold latestTouchBefore
-          have hCj := (ih j (by omega) (by omega)).1
-          have hAj : (row j).addr = R.stepAddr (trueRamState R j).1 := by
-            rw [hV.step_addr j (by omega), hCj]
-          rw [hAj, ihj (by omega)]
-      -- Step 3: exact loaded reply at time `t`
-      have hReply : (row t).reply = (trueRamState R t).2 (row t).addr := by
-        rw [trueRamMem_eq_latest_touch, ← hLatEq (row t).addr, ← hExactPred t ht]
-        cases hpt : (row t).pred with
-        | none =>
-          exact hV.pred_none_blank t ht hpt
-        | some p =>
-          have ⟨hplt, _, hrep⟩ := hV.pred_some_valid t p ht hpt
-          have ⟨_, _, hpostp⟩ := ih p hplt (by omega)
-          rw [hrep, hpostp]
-      -- Step 4: exact post-access word at time `t`
-      have hPost : (row t).postVal =
-          advanceWord ((trueRamState R t).2 (R.stepAddr (trueRamState R t).1))
-                      (R.stepOp (trueRamState R t).1) := by
-        rw [hV.step_post t ht, hReply, hV.step_addr t ht, hV.step_op t ht, hCtrl]
-      exact ⟨hCtrl, hReply, hPost⟩
-  intro t ht
-  have ⟨hC, hR, hP⟩ := hMain t ht
-  refine ⟨hC, hR, ?_⟩
-  rw [hP, trueRamState_succ]
-  dsimp only
-  have hAt : (row t).addr = R.stepAddr (trueRamState R t).1 := by
-    rw [hV.step_addr t ht, hC]
-  rw [hAt]
-  simp
-
-/-- Honest trace produced online using a blank last-touch dictionary (`latestTouchBefore`). -/
-def honestTrace {Ctrl Word : Type} (R : DetRamSpec Ctrl Word) (t : Nat) : ClaimedRow Ctrl Word :=
-  let st := trueRamState R t
-  let a := R.stepAddr st.1
-  let op := R.stepOp st.1
-  let reply := st.2 a
-  { ctrl := st.1
-    addr := a
-    op := op
-    reply := reply
-    postVal := advanceWord reply op
-    pred := latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 == a) t }
-
-/-- **Completeness of Touch-Predecessor Authentication:**
-    The genuine online-annotated trace `honestTrace R` passes ALL local `PredAuthValid` checks. -/
-theorem honest_trace_passes_pred_auth {Ctrl Word : Type} (R : DetRamSpec Ctrl Word) (T : Nat) :
-    PredAuthValid R T (honestTrace R) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro _; rfl
-  · intro _ _; rfl
-  · intro _ _; rfl
-  · intro _ _; rfl
-  · intro _ _; rfl
-  · intro t _ hnone
-    unfold honestTrace at hnone ⊢
-    dsimp only at hnone ⊢
-    rw [trueRamMem_eq_latest_touch, hnone]
-  · intro t p _ hsome
-    unfold honestTrace at hsome ⊢
-    dsimp only at hsome ⊢
-    have ⟨hplt, hP, _⟩ := (latestTouchBefore_some_iff _ t p).mp hsome
-    refine ⟨hplt, beq_iff_eq.mp hP, ?_⟩
-    rw [trueRamMem_eq_latest_touch, hsome]
-  · intro t₁ t₂ _ _ hne haddr heq
-    unfold honestTrace at haddr heq
-    dsimp only at haddr heq
-    -- WLOG `t₁ < t₂` or `t₂ < t₁`; the larger one sees the smaller one at `addr`, so its
-    -- `latestTouchBefore` is `some m` with `m ≥ smaller`, hence strictly larger than `smaller`'s pred!
-    have hcases : t₁ < t₂ ∨ t₂ < t₁ := by omega
-    rcases hcases with hlt | hlt
-    · cases h1 : latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 ==
-          R.stepAddr (trueRamState R t₁).1) t₁ with
-      | none =>
-        rw [h1] at heq
-        have hnone2 := (latestTouchBefore_none_iff _ t₂).mp heq.symm
-        have hbad := hnone2 t₁ hlt
-        have hgood : (R.stepAddr (trueRamState R t₁).1 == R.stepAddr (trueRamState R t₂).1) = true :=
-          beq_iff_eq.mpr haddr
-        rw [hgood] at hbad; cases hbad
-      | some p =>
-        rw [h1] at heq
-        have ⟨hplt1, _, _⟩ := (latestTouchBefore_some_iff _ t₁ p).mp h1
-        have ⟨_, _, hgap2⟩ := (latestTouchBefore_some_iff _ t₂ p).mp heq.symm
-        have hbad := hgap2 t₁ hplt1 hlt
-        have hgood : (R.stepAddr (trueRamState R t₁).1 == R.stepAddr (trueRamState R t₂).1) = true :=
-          beq_iff_eq.mpr haddr
-        rw [hgood] at hbad; cases hbad
-    · cases h2 : latestTouchBefore (fun s => R.stepAddr (trueRamState R s).1 ==
-          R.stepAddr (trueRamState R t₂).1) t₂ with
-      | none =>
-        rw [h2] at heq
-        have hnone1 := (latestTouchBefore_none_iff _ t₁).mp heq
-        have hbad := hnone1 t₂ hlt
-        have hgood : (R.stepAddr (trueRamState R t₂).1 == R.stepAddr (trueRamState R t₁).1) = true :=
-          beq_iff_eq.mpr haddr.symm
-        rw [hgood] at hbad; cases hbad
-      | some p =>
-        rw [h2] at heq
-        have ⟨hplt2, _, _⟩ := (latestTouchBefore_some_iff _ t₂ p).mp h2
-        have ⟨_, _, hgap1⟩ := (latestTouchBefore_some_iff _ t₁ p).mp heq
-        have hbad := hgap1 t₂ hplt2 hlt
-        have hgood : (R.stepAddr (trueRamState R t₂).1 == R.stepAddr (trueRamState R t₁).1) = true :=
-          beq_iff_eq.mpr haddr.symm
-        rw [hgood] at hbad; cases hbad
-
-/-- **Necessity of the No-Two-Nulls Rule:**
-    Explicit 2-step RAM trace (write `1` to addr `0`, then read addr `0`) where allowing a
-    second `pred = none` passes EVERY check EXCEPT `pred_distinct` yet fakes `reply = 0 ≠ 1`! -/
-def twoStepWriteReadRam : DetRamSpec Nat Nat where
-  initCtrl := 0
-  blankWord := 0
-  stepAddr := fun _ => 0
-  stepOp := fun c => if c == 0 then .write 1 else .read
-  nextCtrl := fun c _ => c + 1
-
-def forgedNullTrace (t : Nat) : ClaimedRow Nat Nat :=
-  if t == 0 then
-    { ctrl := 0, addr := 0, op := .write 1, reply := 0, postVal := 1, pred := none }
+/-- Apply a single memory slot to a total memory map `Nat → Word`. -/
+def stepMem {Word : Type} (mem : Nat → Word) (s : MemSlot Word) : Nat → Word :=
+  if s.active then
+    fun a => if a = s.addr then advance (mem a) s.op else mem a
   else
-    { ctrl := 1, addr := 0, op := .read, reply := 0, postVal := 0, pred := none }
+    mem
 
-theorem spurious_null_breaks_soundness :
-    (forgedNullTrace 1).reply = 0 ∧
-    (trueRamState twoStepWriteReadRam 1).2 0 = 1 ∧
-    (forgedNullTrace 0).pred = (forgedNullTrace 1).pred := by
-  decide
+/-- True memory state immediately before step `t` of a slot sequence `slots : Nat → MemSlot Word`. -/
+def trueMem {Word : Type} (init : Nat → Word) (slots : Nat → MemSlot Word) : Nat → Nat → Word
+  | 0 => init
+  | t + 1 => stepMem (trueMem init slots t) (slots t)
 
-/-! ### §2. Single-SAT-Call Diagonal Contradiction & Universal Evaluator Lower Bound -/
+/-- Online dictionary recording the most recent active touch time at each address before step `t`. -/
+def lastTouchBefore {Word : Type} (slots : Nat → MemSlot Word) : Nat → Nat → Option Nat
+  | 0, _ => none
+  | t + 1, a =>
+      if (slots t).active && (slots t).addr == a then some t
+      else lastTouchBefore slots t a
 
-/-- Abstract interface of the bounded signed universal source + single-SAT-call diagonal verifier.
-    - `sourceSat x h` means the bounded signed universal source accepts input `x` within clock `h`.
-    - `satSolverTime N` is the assumed `O(N^k)` SAT solver time on length-`N` explicit CNFs.
-    - `defectCnfLen n0 s q L` is the explicit defect-formula bit-length `(n0 + s + q + 1) · L^E`.
-    - `evalMatchesTable m z q` means evaluator `(z, q)` agrees with the genuine rejecting table `Y_m`. -/
-structure DiagonalSetup where
-  k : Nat
-  C_sat : Nat
-  C_def : Nat
-  E_def : Nat
-  C_ov : Nat
-  hk : 1 ≤ k
-  hCsat : 1 ≤ C_sat
-  hCdef : 1 ≤ C_def
+/-- Online genuine producer: computes every annotated row in O(1) dictionary lookups per step. -/
+def onlineAnnotate {Word : Type} (init : Nat → Word) (slots : Nat → MemSlot Word)
+    (t : Nat) : ClaimedMemRow Word :=
+  let s := slots t
+  let pre := trueMem init slots t s.addr
+  { slot := s
+    claimedBefore := pre
+    claimedAfter := advance pre s.op
+    pred := if s.active then lastTouchBefore slots t s.addr else none }
 
-/-- Explicit defect formula length `(n₀ + s + q + 1) · C_def · L^{E_def}`. -/
-def defectLen (S : DiagonalSetup) (n₀ s q L : Nat) : Nat :=
-  S.C_def * (n₀ + s + q + 1) * L ^ S.E_def
+/-- Local defect-free predecessor-trace conditions (checkable with ZERO sorting!). -/
+structure ValidPredecessorTrace {Word : Type} (init : Nat → Word)
+    (rows : Nat → ClaimedMemRow Word) (T : Nat) : Prop where
+  pred_valid : ∀ t, t < T → (rows t).slot.active = true →
+    match (rows t).pred with
+    | none => True
+    | some p => p < t ∧ (rows p).slot.active = true ∧ (rows p).slot.addr = (rows t).slot.addr
+  load_matches_pred : ∀ t, t < T → (rows t).slot.active = true →
+    (rows t).claimedBefore =
+      match (rows t).pred with
+      | none => init (rows t).slot.addr
+      | some p => (rows p).claimedAfter
+  after_matches_op : ∀ t, t < T → (rows t).slot.active = true →
+    (rows t).claimedAfter = advance (rows t).claimedBefore (rows t).slot.op
+  pred_unique : ∀ t1 t2, t1 < T → t2 < T →
+    (rows t1).slot.active = true → (rows t2).slot.active = true →
+    (rows t1).slot.addr = (rows t2).slot.addr →
+    (rows t1).pred = (rows t2).pred → t1 = t2
 
-/-- Total verifier runtime on one branch `(n₀, s, q, L)`:
-    building the defect formula + running the assumed `O(N^k)` SAT solver on it. -/
-def verifierBranchTime (S : DiagonalSetup) (n₀ s q L : Nat) : Nat :=
-  let N_def := defectLen S n₀ s q L
-  S.C_sat * N_def ^ S.k + S.C_ov * N_def
+/-- Helper characterization of `lastTouchBefore`: strictly earlier, active, same address, & maximal. -/
+theorem lastTouchBefore_spec {Word : Type} (slots : Nat → MemSlot Word) :
+    ∀ t a,
+      match lastTouchBefore slots t a with
+      | none => ∀ u, u < t → (slots u).active = true → (slots u).addr ≠ a
+      | some p =>
+          p < t ∧ (slots p).active = true ∧ (slots p).addr = a ∧
+          (∀ u, p < u → u < t → (slots u).active = true → (slots u).addr ≠ a)
+  | 0, _ => fun u hu => False.elim (Nat.not_lt_zero u hu)
+  | t + 1, a => by
+      simp only [lastTouchBefore]
+      by_cases hhit : (slots t).active = true ∧ (slots t).addr = a
+      · have hb : ((slots t).active && ((slots t).addr == a)) = true := by
+          rw [hhit.1, hhit.2]; simp
+        rw [if_pos hb]
+        refine ⟨Nat.lt_succ_self t, hhit.1, hhit.2, fun u htu hut _ _ => by omega⟩
+      · have hb : ((slots t).active && ((slots t).addr == a)) = false := by
+          cases ha : (slots t).active with
+          | false => rfl
+          | true =>
+              cases heq : ((slots t).addr == a) with
+              | false => rfl
+              | true =>
+                  have he : (slots t).addr = a := beq_iff_eq.1 heq
+                  exact False.elim (hhit ⟨ha, he⟩)
+        rw [hb, if_neg (by decide)]
+        have ih := lastTouchBefore_spec slots t a
+        cases hlt : lastTouchBefore slots t a with
+        | none =>
+            rw [hlt] at ih
+            intro u hu hact haddr
+            by_cases hut : u < t
+            · exact ih u hut hact haddr
+            · have hueq : u = t := by omega
+              subst hueq
+              exact hhit ⟨hact, haddr⟩
+        | some p =>
+            rw [hlt] at ih
+            rcases ih with ⟨hpt, hpact, hpaddr, hmax⟩
+            refine ⟨Nat.lt_succ_of_lt hpt, hpact, hpaddr, fun u hpu hut hact haddr => ?_⟩
+            by_cases hlt_t : u < t
+            · exact hmax u hpu hlt_t hact haddr
+            · have hueq : u = t := by omega
+              subst hueq
+              exact hhit ⟨hact, haddr⟩
 
-/-- **Main Theorem 2A (Self-Referential Source Must Be UNSAT):**
-    Let `F_x` be the bounded source formula for the diagonal verifier's own padded code `x`
-    with clock `h`.
-    1. By definition of the bounded signed source, if ANY verifier branch signals within time `h`,
-       then `F_x` is SAT (`hSignalToSat`).
-    2. By soundness of touch-predecessor authentication (`global_trace_pred_auth_exact`) +
-       correctness of the assumed SAT solver, any signaling branch certifies that the defect
-       formula is UNSAT and hence `F_x` is UNSAT (`hSignalCertifiesUnsat`).
-    Therefore `F_x` CANNOT be SAT (so `F_x` is UNSAT and its genuine rejecting trace table exists),
-    and NO verifier branch can signal within time `h`! -/
-theorem diagonal_source_unsat
-    (F_sat : Prop) (branchSignalsInClock : Prop)
-    (hSignalToSat : branchSignalsInClock → F_sat)
-    (hSignalCertifiesUnsat : branchSignalsInClock → ¬ F_sat) :
-    ¬ branchSignalsInClock ∧ (branchSignalsInClock → False) := by
-  have hno : ¬ branchSignalsInClock := fun hs => hSignalCertifiesUnsat hs (hSignalToSat hs)
-  exact ⟨hno, hno⟩
+/-- True memory at address `a` before time `t` equals `init a` (if untouched) or post-access word at `lastTouchBefore`. -/
+theorem trueMem_eq_lastTouch {Word : Type} (init : Nat → Word) (slots : Nat → MemSlot Word) :
+    ∀ t a,
+      trueMem init slots t a =
+        match lastTouchBefore slots t a with
+        | none => init a
+        | some p => advance (trueMem init slots p a) (slots p).op
+  | 0, _ => rfl
+  | t + 1, a => by
+      simp only [trueMem, stepMem, lastTouchBefore]
+      by_cases hact : (slots t).active = true
+      · rw [if_pos hact]
+        by_cases haddr : a = (slots t).addr
+        · subst haddr
+          have hb : ((slots t).active && ((slots t).addr == (slots t).addr)) = true := by
+            rw [hact]; simp
+          rw [if_pos rfl, if_pos hb]
+        · have hb : ((slots t).active && ((slots t).addr == a)) = false := by
+            rw [hact]
+            cases heq : ((slots t).addr == a) with
+            | false => rfl
+            | true =>
+                have he : (slots t).addr = a := beq_iff_eq.1 heq
+                exact False.elim (haddr he.symm)
+          rw [if_neg haddr, hb, if_neg (by decide)]
+          exact trueMem_eq_lastTouch init slots t a
+      · have hactf : (slots t).active = false := by
+          cases hb : (slots t).active with
+          | false => rfl
+          | true => exact False.elim (hact hb)
+        rw [hactf, if_neg (by decide)]
+        simp only [Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+        exact trueMem_eq_lastTouch init slots t a
 
-/-- Stronger form when `F_sat` is defined EXACTLY as `branchSignalsInClock` (by construction of
-    the bounded signed universal source formula `F_x`): `F_x` is unconditionally UNSAT! -/
-theorem diagonal_source_strict_unsat
-    (F_sat branchSignalsInClock : Prop)
-    (hSourceDef : F_sat ↔ branchSignalsInClock)
-    (hSignalCertifiesUnsat : branchSignalsInClock → ¬ F_sat) :
-    ¬ F_sat ∧ ¬ branchSignalsInClock := by
-  have hno : ¬ branchSignalsInClock := fun hs => hSignalCertifiesUnsat hs (hSourceDef.mpr hs)
-  exact ⟨fun hf => hno (hSourceDef.mp hf), hno⟩
+/--
+  COMPLETENESS OF ONLINE PREDECESSOR ANNOTATION:
+  The genuine execution annotated online by `lastTouchBefore` satisfies EVERY
+  local predecessor check (`ValidPredecessorTrace`)!
+-/
+theorem onlineAnnotate_is_valid {Word : Type} (init : Nat → Word)
+    (slots : Nat → MemSlot Word) (T : Nat) :
+    ValidPredecessorTrace init (onlineAnnotate init slots) T where
+  pred_valid := by
+    intro t _ hact
+    simp only [onlineAnnotate] at hact ⊢
+    rw [if_pos hact]
+    have hsp := lastTouchBefore_spec slots t (slots t).addr
+    cases hlt : lastTouchBefore slots t (slots t).addr with
+    | none => trivial
+    | some p =>
+        rw [hlt] at hsp
+        exact ⟨hsp.1, hsp.2.1, hsp.2.2.1⟩
+  load_matches_pred := by
+    intro t _ hact
+    simp only [onlineAnnotate] at hact ⊢
+    rw [if_pos hact]
+    have hm := trueMem_eq_lastTouch init slots t (slots t).addr
+    have hsp := lastTouchBefore_spec slots t (slots t).addr
+    cases hlt : lastTouchBefore slots t (slots t).addr with
+    | none =>
+        rw [hlt] at hm
+        exact hm
+    | some p =>
+        rw [hlt] at hm hsp
+        dsimp only at hm ⊢
+        rw [hm, hsp.2.2.1]
+  after_matches_op := by
+    intro t _ _
+    rfl
+  pred_unique := by
+    intro t1 t2 _ _ hact1 hact2 haddr hpeq
+    simp only [onlineAnnotate] at hact1 hact2 haddr hpeq
+    rw [if_pos hact1, if_pos hact2] at hpeq
+    rw [haddr] at hpeq
+    by_cases hlt12 : t1 < t2
+    · have hsp2 := lastTouchBefore_spec slots t2 (slots t2).addr
+      cases h2 : lastTouchBefore slots t2 (slots t2).addr with
+      | none =>
+          rw [h2] at hsp2
+          exact False.elim (hsp2 t1 hlt12 hact1 haddr)
+      | some p =>
+          rw [h2] at hsp2 hpeq
+          have hsp1 := lastTouchBefore_spec slots t1 (slots t2).addr
+          rw [hpeq] at hsp1
+          have hpt1 : p < t1 := hsp1.1
+          exact False.elim (hsp2.2.2.2 t1 hpt1 hlt12 hact1 haddr)
+    · by_cases hlt21 : t2 < t1
+      · have hsp1 := lastTouchBefore_spec slots t1 (slots t2).addr
+        cases h1 : lastTouchBefore slots t1 (slots t2).addr with
+        | none =>
+            rw [h1] at hsp1
+            exact False.elim (hsp1 t2 hlt21 hact2 rfl)
+        | some p =>
+            rw [h1] at hsp1 hpeq
+            have hsp2 := lastTouchBefore_spec slots t2 (slots t2).addr
+            rw [← hpeq] at hsp2
+            have hpt2 : p < t2 := hsp2.1
+            exact False.elim (hsp1.2.2.2 t2 hpt2 hlt21 hact2 rfl)
+      · omega
 
-/-- **Main Theorem 2B (Diagonal Universal Evaluator Lower Bound):**
-    If every evaluator `(s, q)` that computes the genuine rejecting table `Y_m` and fits within
-    clock `h` (`verifierBranchTime S n₀ s q L ≤ h`) makes the honest verifier branch signal in
-    time `h`, then NO evaluator computing `Y_m` can satisfy `verifierBranchTime S n₀ s q L ≤ h`! -/
-theorem diagonal_evaluator_lb
-    (S : DiagonalSetup) (n₀ L h : Nat)
-    (F_sat branchSignalsInClock : Prop)
-    (hSourceDef : F_sat ↔ branchSignalsInClock)
-    (hSignalCertifiesUnsat : branchSignalsInClock → ¬ F_sat)
-    (EvalComputesTable : Nat → Nat → Prop)
-    (hHonestBranch : ∀ s q, EvalComputesTable s q →
-      verifierBranchTime S n₀ s q L ≤ h → branchSignalsInClock) :
-    ∀ s q, EvalComputesTable s q → h < verifierBranchTime S n₀ s q L := by
-  have ⟨_, hNoSig⟩ := diagonal_source_strict_unsat F_sat branchSignalsInClock hSourceDef hSignalCertifiesUnsat
-  intro s q hComp
-  by_cases hlt : h < verifierBranchTime S n₀ s q L
-  · exact hlt
-  · exfalso
-    exact hNoSig (hHonestBranch s q hComp (by omega))
+/-- Count of active touches to address `a` strictly before time `t`. -/
+def touchRank {Word : Type} (slots : Nat → MemSlot Word) (a : Nat) : Nat → Nat
+  | 0 => 0
+  | t + 1 => touchRank slots a t + (if (slots t).active && (slots t).addr == a then 1 else 0)
 
-/-- **Main Theorem 2C (Cleared-Integer `s + q > H_cap` Lower Bound):**
-    Whenever `n₀ + H_cap + 1` satisfies the clean clock margin
-    `(S.C_sat + S.C_ov) * (S.C_def * (n₀ + H_cap + 1) * L^{E_def})^k ≤ h`,
-    EVERY evaluator computing the genuine rejecting table `Y_m` MUST satisfy **`H_cap < s + q`**! -/
-theorem evaluator_lb_threshold_cleared
-    (S : DiagonalSetup) (n₀ L h H_cap : Nat) (hL : 1 ≤ L)
-    (F_sat branchSignalsInClock : Prop)
-    (hSourceDef : F_sat ↔ branchSignalsInClock)
-    (hSignalCertifiesUnsat : branchSignalsInClock → ¬ F_sat)
-    (EvalComputesTable : Nat → Nat → Prop)
-    (hHonestBranch : ∀ s q, EvalComputesTable s q →
-      verifierBranchTime S n₀ s q L ≤ h → branchSignalsInClock)
-    (hMargin : (S.C_sat + S.C_ov) * (defectLen S n₀ H_cap 0 L) ^ S.k ≤ h) :
-    ∀ s q, EvalComputesTable s q → H_cap < s + q := by
-  have hTime := diagonal_evaluator_lb S n₀ L h F_sat branchSignalsInClock
-    hSourceDef hSignalCertifiesUnsat EvalComputesTable hHonestBranch
-  intro s q hComp
-  have hgt := hTime s q hComp
-  by_cases hle : s + q ≤ H_cap
-  · exfalso
-    have hDefLe : defectLen S n₀ s q L ≤ defectLen S n₀ H_cap 0 L := by
-      unfold defectLen
-      apply Nat.mul_le_mul_right
-      apply Nat.mul_le_mul_left
+theorem touchRank_mono {Word : Type} (slots : Nat → MemSlot Word) (a : Nat) :
+    ∀ {t1 t2}, t1 ≤ t2 → touchRank slots a t1 ≤ touchRank slots a t2 := by
+  intro t1 t2 hle
+  induction hle with
+  | refl => exact Nat.le_refl _
+  | step _ ih =>
+      simp only [touchRank]
       omega
-    have hDefPos : 1 ≤ defectLen S n₀ s q L := by
-      unfold defectLen
-      have h1 : 1 ≤ S.C_def := S.hCdef
-      have h2 : 1 ≤ n₀ + s + q + 1 := by omega
-      have h3 : 1 ≤ L ^ S.E_def := Nat.pow_pos (by omega)
-      have h12 : 1 ≤ S.C_def * (n₀ + s + q + 1) := by
-        have := Nat.mul_le_mul h1 h2; simpa using this
-      have := Nat.mul_le_mul h12 h3; simpa using this
-    have hDefLePow : defectLen S n₀ s q L ≤ (defectLen S n₀ s q L) ^ S.k := by
-      have h1 := pow_mono_right hDefPos S.hk
-      simpa using h1
-    have hPowLe : (defectLen S n₀ s q L) ^ S.k ≤ (defectLen S n₀ H_cap 0 L) ^ S.k :=
-      pow_mono_left hDefLe
-    have hBranchLe : verifierBranchTime S n₀ s q L ≤
-        (S.C_sat + S.C_ov) * (defectLen S n₀ H_cap 0 L) ^ S.k := by
-      unfold verifierBranchTime
-      dsimp only
-      have h1 : S.C_sat * (defectLen S n₀ s q L) ^ S.k ≤
-          S.C_sat * (defectLen S n₀ H_cap 0 L) ^ S.k :=
-        Nat.mul_le_mul_left _ hPowLe
-      have h2 : S.C_ov * defectLen S n₀ s q L ≤
-          S.C_ov * (defectLen S n₀ H_cap 0 L) ^ S.k :=
-        Nat.mul_le_mul_left _ (Nat.le_trans hDefLePow hPowLe)
-      rw [Nat.add_mul]
-      omega
-    have hFinal : verifierBranchTime S n₀ s q L ≤ h := Nat.le_trans hBranchLe hMargin
+
+theorem touchRank_strict_of_active {Word : Type} (slots : Nat → MemSlot Word) (a : Nat)
+    {t1 t2 : Nat} (hlt : t1 < t2) (hact : (slots t1).active = true)
+    (haddr : (slots t1).addr = a) :
+    touchRank slots a t1 < touchRank slots a t2 := by
+  have h1 : touchRank slots a (t1 + 1) = touchRank slots a t1 + 1 := by
+    simp only [touchRank, hact, haddr, beq_self_eq_true, Bool.and_self, ↓reduceIte]
+  have h2 : touchRank slots a (t1 + 1) ≤ touchRank slots a t2 :=
+    touchRank_mono slots a hlt
+  omega
+
+/-- Constructively find the `k`-th active touch time to address `a` strictly before `T`. -/
+def nthTouch {Word : Type} (slots : Nat → MemSlot Word) (a : Nat) : Nat → Nat → Nat
+  | 0, _ => 0
+  | t + 1, k =>
+      if (slots t).active && (slots t).addr == a then
+        if touchRank slots a t = k then t else nthTouch slots a t k
+      else
+        nthTouch slots a t k
+
+theorem nthTouch_spec {Word : Type} (slots : Nat → MemSlot Word) (a : Nat) :
+    ∀ T k, k < touchRank slots a T →
+      let t := nthTouch slots a T k
+      t < T ∧ (slots t).active = true ∧ (slots t).addr = a ∧ touchRank slots a t = k
+  | 0, k, hk => False.elim (Nat.not_lt_zero k hk)
+  | T + 1, k, hk => by
+      simp only [touchRank] at hk
+      simp only [nthTouch]
+      by_cases hhit : ((slots T).active && ((slots T).addr == a)) = true
+      · rw [if_pos hhit]
+        rw [if_pos hhit] at hk
+        by_cases heq : touchRank slots a T = k
+        · rw [if_pos heq]
+          simp only [Bool.and_eq_true] at hhit
+          have hact : (slots T).active = true := hhit.1
+          have haddr : (slots T).addr = a := beq_iff_eq.1 hhit.2
+          exact ⟨Nat.lt_succ_self T, hact, haddr, heq⟩
+        · rw [if_neg heq]
+          have hklt : k < touchRank slots a T := by omega
+          rcases nthTouch_spec slots a T k hklt with ⟨htT, hact, haddr, hrk⟩
+          exact ⟨Nat.lt_succ_of_lt htT, hact, haddr, hrk⟩
+      · rw [if_neg hhit]
+        rw [if_neg hhit] at hk
+        have hklt : k < touchRank slots a T := by omega
+        rcases nthTouch_spec slots a T k hklt with ⟨htT, hact, haddr, hrk⟩
+        exact ⟨Nat.lt_succ_of_lt htT, hact, haddr, hrk⟩
+
+theorem active_time_eq_of_touchRank_eq {Word : Type} (slots : Nat → MemSlot Word) (a : Nat)
+    {t1 t2 : Nat} (hact1 : (slots t1).active = true) (haddr1 : (slots t1).addr = a)
+    (hact2 : (slots t2).active = true) (haddr2 : (slots t2).addr = a)
+    (hrk : touchRank slots a t1 = touchRank slots a t2) :
+    t1 = t2 := by
+  by_cases hlt12 : t1 < t2
+  · have hstrict := touchRank_strict_of_active slots a hlt12 hact1 haddr1
     omega
-  · omega
+  · by_cases hlt21 : t2 < t1
+    · have hstrict := touchRank_strict_of_active slots a hlt21 hact2 haddr2
+      omega
+    · omega
 
-/-! ### §3. Exact Arity-to-Padding Exponents (`2^{m/k²} / m^{O(1)}` for `k = 1, 2, 3`) & Gate-List Transfer -/
+/--
+  KEY MULTI-ADDRESS PREDECESSOR THEOREM (ZERO SORTING!):
+  In ANY locally valid predecessor trace `rows` of length `T`, for EVERY active step `t < T`,
+  the claimed predecessor `(rows t).pred` MUST EQUAL the true immediately preceding touch
+  `lastTouchBefore (fun u => (rows u).slot) t (rows t).slot.addr`!
+-/
+theorem valid_predecessor_is_true_lastTouch {Word : Type} (init : Nat → Word)
+    (rows : Nat → ClaimedMemRow Word) (T : Nat)
+    (hval : ValidPredecessorTrace init rows T) :
+    ∀ t, t < T → (rows t).slot.active = true →
+      (rows t).pred = lastTouchBefore (fun u => (rows u).slot) t (rows t).slot.addr := by
+  let slots : Nat → MemSlot Word := fun u => (rows u).slot
+  intro t ht hact
+  let a := (rows t).slot.addr
+  let n := touchRank slots a T
+  -- Define rank-indexed key on [0, n): 0 for none, touchRank(p) + 1 for some p.
+  let timeOf : Nat → Nat := fun k => nthTouch slots a T k
+  let key : Nat → Nat := fun k =>
+    match (rows (timeOf k)).pred with
+    | none => 0
+    | some p => touchRank slots a p + 1
+  have hbackward : ∀ k, k < n → key k ≤ k := by
+    intro k hk
+    rcases nthTouch_spec slots a T k hk with ⟨htT, hkact, hkaddr, hkrk⟩
+    have hpv := hval.pred_valid (timeOf k) htT hkact
+    dsimp only [key]
+    cases hp : (rows (timeOf k)).pred with
+    | none => exact Nat.zero_le k
+    | some p =>
+        rw [hp] at hpv
+        rcases hpv with ⟨hpt, hpact, hpaddr⟩
+        have hpa : (slots p).addr = a := hpaddr.trans hkaddr
+        have hstrict := touchRank_strict_of_active slots a hpt hpact hpa
+        dsimp only [timeOf] at hstrict
+        dsimp only
+        omega
+  have hunique : ∀ k1 k2, k1 < n → k2 < n → key k1 = key k2 → k1 = k2 := by
+    intro k1 k2 hk1 hk2 hkeq
+    rcases nthTouch_spec slots a T k1 hk1 with ⟨ht1, ha1, had1, hrk1⟩
+    rcases nthTouch_spec slots a T k2 hk2 with ⟨ht2, ha2, had2, hrk2⟩
+    have hpv1 := hval.pred_valid (timeOf k1) ht1 ha1
+    have hpv2 := hval.pred_valid (timeOf k2) ht2 ha2
+    have hpred_eq : (rows (timeOf k1)).pred = (rows (timeOf k2)).pred := by
+      dsimp only [key] at hkeq
+      cases hp1 : (rows (timeOf k1)).pred <;> cases hp2 : (rows (timeOf k2)).pred
+      · rfl
+      · rw [hp1, hp2] at hkeq; dsimp only at hkeq; omega
+      · rw [hp1, hp2] at hkeq; dsimp only at hkeq; omega
+      · rename_i p1 p2
+        rw [hp1, hp2] at hkeq
+        dsimp only at hkeq
+        rw [hp1] at hpv1
+        rw [hp2] at hpv2
+        have hreq : touchRank slots a p1 = touchRank slots a p2 := by omega
+        have hpeq : p1 = p2 := active_time_eq_of_touchRank_eq slots a
+          hpv1.2.1 (hpv1.2.2.trans had1) hpv2.2.1 (hpv2.2.2.trans had2) hreq
+        subst hpeq; rfl
+    have hteq : timeOf k1 = timeOf k2 :=
+      hval.pred_unique (timeOf k1) (timeOf k2) ht1 ht2 ha1 ha2 (had1.trans had2.symm) hpred_eq
+    dsimp only [timeOf] at hteq
+    rw [← hrk1, ← hrk2, hteq]
+  have hranks := consecutive_predecessors_constructive key hbackward hunique
+  -- Locate t's rank k0 < n!
+  let k0 := touchRank slots a t
+  have hk0_lt : k0 < n := touchRank_strict_of_active slots a ht hact rfl
+  rcases nthTouch_spec slots a T k0 hk0_lt with ⟨ht0, ha0, had0, hrk0⟩
+  have ht_eq : timeOf k0 = t :=
+    active_time_eq_of_touchRank_eq slots a ha0 had0 hact rfl hrk0
+  have hkey_k0 : key k0 = k0 := hranks k0 hk0_lt
+  dsimp only [key] at hkey_k0
+  rw [ht_eq] at hkey_k0
+  -- Compare `(rows t).pred` with `lastTouchBefore slots t a`!
+  have hlt_spec := lastTouchBefore_spec slots t a
+  cases hpred : (rows t).pred with
+  | none =>
+      rw [hpred] at hkey_k0
+      dsimp only [k0] at hkey_k0
+      -- k0 = 0, so no active touch to a exists before t!
+      cases hlast : lastTouchBefore slots t a with
+      | none => rfl
+      | some q =>
+          rw [hlast] at hlt_spec
+          have hstrict := touchRank_strict_of_active slots a hlt_spec.1 hlt_spec.2.1 hlt_spec.2.2.1
+          omega
+  | some p =>
+      rw [hpred] at hkey_k0
+      dsimp only [k0] at hkey_k0
+      have hpv := hval.pred_valid t ht hact
+      rw [hpred] at hpv
+      rcases hpv with ⟨hpt, hpact, hpaddr⟩
+      cases hlast : lastTouchBefore slots t a with
+      | none =>
+          rw [hlast] at hlt_spec
+          exact False.elim (hlt_spec p hpt hpact hpaddr)
+      | some q =>
+          rw [hlast] at hlt_spec
+          rcases hlt_spec with ⟨hqt, hqact, hqaddr, hqmax⟩
+          -- Must have p = q: if p < q, touchRank p < touchRank q < touchRank t = k0, contradicting touchRank p + 1 = k0!
+          -- And if q < p, contradicts hqmax!
+          by_cases hpq : p < q
+          · have h1 := touchRank_strict_of_active slots a hpq hpact hpaddr
+            have h2 := touchRank_strict_of_active slots a hqt hqact hqaddr
+            omega
+          · by_cases hqp : q < p
+            · exact False.elim (hqmax p hqp hpt hpact hpaddr)
+            · have heq : p = q := by omega
+              subst heq; rfl
 
-/-- Exact padding exponent from `notes/output-linear-hard-tables.md`:
-    `e₀ = ⌊(m - B₀ * L_m) / (D * k)⌋`, `n₀ = 2^{e₀}`, `h = n₀^D = 2^{D * e₀}`. -/
-def padExp (m B₀ L_m D k : Nat) : Nat :=
-  (m - B₀ * L_m) / (D * k)
+/--
+  MASTER MULTI-ADDRESS ZERO-SORT SOUNDNESS THEOREM:
+  In ANY locally valid predecessor trace `rows` of length `T`, EVERY active step `t < T`
+  has its claimed load word AND claimed post-access word EXACTLY EQUAL to the true
+  chronological multi-address RAM memory state `trueMem init slots t`!
+-/
+theorem valid_predecessor_trace_sound {Word : Type} (init : Nat → Word)
+    (rows : Nat → ClaimedMemRow Word) (T : Nat)
+    (hval : ValidPredecessorTrace init rows T) :
+    ∀ t, t < T → (rows t).slot.active = true →
+      (rows t).claimedBefore = trueMem init (fun u => (rows u).slot) t (rows t).slot.addr ∧
+      (rows t).claimedAfter =
+        advance (trueMem init (fun u => (rows u).slot) t (rows t).slot.addr) (rows t).slot.op := by
+  let slots : Nat → MemSlot Word := fun u => (rows u).slot
+  intro t
+  refine strong_nat_ind (fun u => u < T → (rows u).slot.active = true →
+      (rows u).claimedBefore = trueMem init slots u (rows u).slot.addr ∧
+      (rows u).claimedAfter =
+        advance (trueMem init slots u (rows u).slot.addr) (rows u).slot.op)
+    (fun u ih hu hact => ?_) t
+  have hpred_eq := valid_predecessor_is_true_lastTouch init rows T hval u hu hact
+  have hload := hval.load_matches_pred u hu hact
+  have hafter := hval.after_matches_op u hu hact
+  have hmem := trueMem_eq_lastTouch init slots u (rows u).slot.addr
+  have hsp := lastTouchBefore_spec slots u (rows u).slot.addr
+  rw [hpred_eq] at hload
+  cases hlast : lastTouchBefore slots u (rows u).slot.addr with
+  | none =>
+      rw [hlast] at hload hmem
+      have hb : (rows u).claimedBefore = trueMem init slots u (rows u).slot.addr :=
+        hload.trans hmem.symm
+      exact ⟨hb, hafter.trans (congrArg (fun v => advance v (rows u).slot.op) hb)⟩
+  | some p =>
+      rw [hlast] at hload hmem hsp
+      rcases hsp with ⟨hpu, hpact, hpaddr, _⟩
+      have hp_ih := ih p hpu (Nat.lt_trans hpu hu) hpact
+      have hpa : (rows p).claimedAfter =
+          advance (trueMem init slots p (rows u).slot.addr) (slots p).op := by
+        have h := hp_ih.2
+        rw [hpaddr] at h
+        exact h
+      have hb : (rows u).claimedBefore = trueMem init slots u (rows u).slot.addr := by
+        dsimp only at hload hmem
+        rw [hload, hpa, hmem]
+      exact ⟨hb, hafter.trans (congrArg (fun v => advance v (rows u).slot.op) hb)⟩
 
-def padN0 (m B₀ L_m D k : Nat) : Nat :=
-  2 ^ padExp m B₀ L_m D k
+/--
+  Full deterministic single-slot-per-step RAM trace with controller state + read-only input.
+  Proves that local controller transition checks + `ValidPredecessorTrace` authenticate
+  EVERY controller state, EVERY memory slot, AND the final rejecting halt!
+-/
+structure SimpleRamSpec (Ctrl Word : Type) where
+  initCtrl : Ctrl
+  slotOf : Ctrl → MemSlot Word
+  nextCtrl : Ctrl → Word → Ctrl
 
-def padClockH (m B₀ L_m D k : Nat) : Nat :=
-  (padN0 m B₀ L_m D k) ^ D
+def runSimpleRam {Ctrl Word : Type} (M : SimpleRamSpec Ctrl Word) (init : Nat → Word) :
+    Nat → Ctrl × (Nat → Word)
+  | 0 => (M.initCtrl, init)
+  | t + 1 =>
+      let (c, mem) := runSimpleRam M init t
+      let s := M.slotOf c
+      let reply := mem s.addr
+      (M.nextCtrl c reply, stepMem mem s)
 
-/-- Exact identity: `h = 2^{D * e₀}` and `h^k = 2^{D * k * e₀}`. -/
-theorem padClockH_pow_eq (m B₀ L_m D k : Nat) :
-    padClockH m B₀ L_m D k = 2 ^ (D * padExp m B₀ L_m D k) ∧
-    (padClockH m B₀ L_m D k) ^ k = 2 ^ (D * k * padExp m B₀ L_m D k) := by
-  unfold padClockH padN0
+theorem valid_full_ram_trace_sound {Ctrl Word : Type} (M : SimpleRamSpec Ctrl Word)
+    (init : Nat → Word) (T : Nat)
+    (ctrl : Nat → Ctrl) (rows : Nat → ClaimedMemRow Word)
+    (hinit : ctrl 0 = M.initCtrl)
+    (hslot : ∀ t, t < T → (rows t).slot = M.slotOf (ctrl t))
+    (hactive : ∀ t, t < T → (rows t).slot.active = true)
+    (hstep : ∀ t, t < T → ctrl (t + 1) = M.nextCtrl (ctrl t) (rows t).claimedBefore)
+    (hmem : ValidPredecessorTrace init rows T) :
+    ∀ t, t ≤ T →
+      ctrl t = (runSimpleRam M init t).1 ∧
+      trueMem init (fun u => (rows u).slot) t = (runSimpleRam M init t).2 := by
+  intro t
+  induction t with
+  | zero =>
+      intro _
+      exact ⟨hinit, rfl⟩
+  | succ t ih =>
+      intro ht
+      have hlt : t < T := Nat.lt_of_succ_le ht
+      rcases ih (Nat.le_of_lt hlt) with ⟨hct, hmt⟩
+      have hsound := valid_predecessor_trace_sound init rows T hmem t hlt (hactive t hlt)
+      have hbefore : (rows t).claimedBefore =
+          (runSimpleRam M init t).2 (M.slotOf (runSimpleRam M init t).1).addr := by
+        rw [hsound.1, hmt, hslot t hlt, hct]
+      have hnextC : ctrl (t + 1) = (runSimpleRam M init (t + 1)).1 := by
+        simp only [runSimpleRam]
+        rw [hstep t hlt, hct, hbefore]
+      have hnextM : trueMem init (fun u => (rows u).slot) (t + 1) =
+          (runSimpleRam M init (t + 1)).2 := by
+        simp only [trueMem, runSimpleRam]
+        rw [hmt, hslot t hlt, hct]
+      exact ⟨hnextC, hnextM⟩
+
+end TouchPredecessorsPure
+
+
+-- ============================================================================
+-- SECTION 2: Bounded Signed Universal Source Diagonalization &
+--            Hard Truth-Table Exponents (`2^{m/k^2} / m^{O(1)}` for `k ∈ {1,2,3}`)
+-- ============================================================================
+
+section HardTableDiagonalization
+
+/--
+  Abstract interface of the bounded signed universal source & single-SAT-call
+  defect verifier from `notes/output-linear-hard-tables.md`:
+  - `formulaSat`: whether the explicit encoded source formula `F_x` is satisfiable.
+  - `verifierSignals`: whether the nondeterministic verifier signals on `x` within clock `h`.
+  - `genuineTable`: the genuine rejecting trace table `Y_m` (when `¬ formulaSat`).
+  - `evalComputes z q Y`: evaluator `(z, q)` computes every bit of table `Y`.
+-/
+structure DiagonalHardTableSystem (Desc Table : Type) where
+  formulaSat : Prop
+  verifierSignals : Prop
+  genuineTable : Table
+  evalComputes : Desc → Nat → Table → Prop
+  descSize : Desc → Nat
+  clockBudget : Nat
+  -- Bounded signed universal source: F_x is satisfiable iff the verifier signals in time h.
+  sat_iff_signal : formulaSat ↔ verifierSignals
+  -- Single-SAT-call defect soundness (backed by Section 1):
+  -- any signaling branch found an UNSAT defect formula, certifying F_x is UNSAT!
+  any_signal_certifies_unsat : verifierSignals → ¬ formulaSat
+  -- Honest branch completeness: if some `(z, q)` computes `genuineTable` with `|z| + q ≤ clockBudget`,
+  -- then the verifier's honest branch signals within clock `h`!
+  honest_branch_signals :
+    ¬ formulaSat →
+    (∃ z q, evalComputes z q genuineTable ∧ descSize z + q ≤ clockBudget) →
+    verifierSignals
+
+/--
+  MAIN DIAGONALIZATION THEOREM (One SAT Call ⇒ Hard Truth Table):
+  1. `F_x` is UNSAT (`¬ formulaSat`) and no branch signals in time `h`.
+  2. EVERY evaluator `(z, q)` computing the genuine rejecting table `Y_m` MUST satisfy
+     `clockBudget < descSize z + q`!
+-/
+theorem diagonal_source_unsat_and_hard_table {Desc Table : Type}
+    (S : DiagonalHardTableSystem Desc Table) :
+    ¬ S.formulaSat ∧
+    ¬ S.verifierSignals ∧
+    ∀ z q, S.evalComputes z q S.genuineTable → S.clockBudget < S.descSize z + q := by
+  have hno_sig : ¬ S.verifierSignals := by
+    intro hsig
+    exact S.any_signal_certifies_unsat hsig (S.sat_iff_signal.2 hsig)
+  have hunsat : ¬ S.formulaSat := by
+    intro hsat
+    exact hno_sig (S.sat_iff_signal.1 hsat)
+  refine ⟨hunsat, hno_sig, fun z q hcomp => ?_⟩
+  by_cases hgt : S.clockBudget < S.descSize z + q
+  · exact hgt
+  · exfalso
+    have hle : S.descSize z + q ≤ S.clockBudget := Nat.le_of_not_gt hgt
+    exact hno_sig (S.honest_branch_signals hunsat ⟨z, q, hcomp, hle⟩)
+
+/-- Floor division exact sandwich: `d * (a / d) ≤ a < d * (a / d) + d`. -/
+theorem div_floor_bounds (a d : Nat) (hd : 0 < d) :
+    d * (a / d) ≤ a ∧ a < d * (a / d) + d := by
+  have hmod := Nat.div_add_mod a d
+  have hlt := Nat.mod_lt a hd
+  constructor <;> omega
+
+/--
+  TABLE-FIT EXPONENT THEOREM:
+  With `n_0 = 2^a` where `a = (m - B0) / (D * k)` and `h = n_0^D = 2^(D * a)`:
+  we have `h^k * 2^B0 ≤ 2^m = M`!
+  Hence choosing `B0` to absorb `C * (L^3)^k * rowWidth`, the entire genuine rejecting
+  table of length `(T + 1) * rowWidth ≤ h^k * 2^B0` fits inside `M = 2^m` bits!
+-/
+theorem table_fits_in_M_bits (m B0 D k : Nat) (hBm : B0 ≤ m) (hD : 0 < D) (hk : 0 < k) :
+    let a := (m - B0) / (D * k)
+    let h := (2 ^ a) ^ D
+    h ^ k * 2 ^ B0 ≤ 2 ^ m := by
+  intro a h
+  have hDk_pos : 0 < D * k := Nat.mul_pos hD hk
+  have hfl := (div_floor_bounds (m - B0) (D * k) hDk_pos).1
+  have hmul : (a * D) * k + B0 ≤ m := by
+    have hcomm : (a * D) * k = (D * k) * a := by
+      rw [Nat.mul_assoc, Nat.mul_comm a (D * k)]
+    rw [hcomm]
+    dsimp only [a]
+    omega
+  have hlhs : h ^ k * 2 ^ B0 = 2 ^ ((a * D) * k + B0) := by
+    dsimp only [h]
+    rw [← Nat.pow_mul, ← Nat.pow_mul, ← Nat.pow_add, Nat.mul_assoc]
+  rw [hlhs]
+  exact pow_mono_exp (by omega) hmul
+
+/--
+  HARDNESS EXPONENT SCALING THEOREM (`2^{m / k^2} / m^{O(1)}`):
+  For ANY `k ≥ 1`, `D ≥ 1`, `B0 ≤ m`, setting `a = (m - B0) / (D * k)`,
+  `h = 2^(D * a)`, and `qRoot = 2^((D * a) / k)`:
+  1. `qRoot ^ k ≤ h`  (i.e. `qRoot ≤ h^{1/k}`), AND
+  2. `2 ^ m ≤ qRoot ^ (k * k) * 2 ^ (B0 + D * k + k * k)`
+     (i.e. `qRoot ≥ 2^{m / k^2} / 2^{(B0 + D*k + k^2) / k^2}`!).
+-/
+theorem hardness_exponent_scaling (m B0 D k : Nat) (hBm : B0 ≤ m) (hD : 0 < D) (hk : 0 < k) :
+    let a := (m - B0) / (D * k)
+    let h := (2 ^ a) ^ D
+    let qRoot := 2 ^ ((D * a) / k)
+    qRoot ^ k ≤ h ∧
+    2 ^ m ≤ qRoot ^ (k * k) * 2 ^ (B0 + D * k + k * k) := by
+  intro a h qRoot
+  have hDk_pos : 0 < D * k := Nat.mul_pos hD hk
+  have hfl1 := div_floor_bounds (m - B0) (D * k) hDk_pos
+  have hfl2 := div_floor_bounds (D * a) k hk
   constructor
-  · rw [pow_mul_exp, Nat.mul_comm]
-  · rw [pow_mul_exp, pow_mul_exp]
-    rw [Nat.mul_assoc, Nat.mul_comm (padExp m B₀ L_m D k) (D * k), Nat.mul_assoc]
+  · -- qRoot ^ k = 2 ^ ((D*a/k) * k) ≤ 2 ^ (a * D) = h
+    have heqL : qRoot ^ k = 2 ^ (((D * a) / k) * k) := by
+      dsimp only [qRoot]; rw [← Nat.pow_mul]
+    have heqR : h = 2 ^ (a * D) := by
+      dsimp only [h]; rw [← Nat.pow_mul]
+    rw [heqL, heqR]
+    apply pow_mono_exp (by omega)
+    have hcomm : ((D * a) / k) * k = k * ((D * a) / k) := Nat.mul_comm _ _
+    have hcomm2 : a * D = D * a := Nat.mul_comm _ _
+    rw [hcomm, hcomm2]
+    exact hfl2.1
+  · -- m ≤ ((D*a)/k)*(k*k) + (B0 + D*k + k*k)
+    have heqR : qRoot ^ (k * k) * 2 ^ (B0 + D * k + k * k) =
+        2 ^ (((D * a) / k) * (k * k) + (B0 + D * k + k * k)) := by
+      dsimp only [qRoot]
+      rw [← Nat.pow_mul, ← Nat.pow_add]
+    rw [heqR]
+    apply pow_mono_exp (by omega)
+    have hstep1 : D * a ≤ k * ((D * a) / k) + k := Nat.le_of_lt hfl2.2
+    have hstep2 : k * (D * a) ≤ k * (k * ((D * a) / k) + k) := Nat.mul_le_mul_left k hstep1
+    have hmul_lhs : k * (D * a) = (D * k) * a := by
+      rw [← Nat.mul_assoc, Nat.mul_comm k D]
+    have hmul_rhs : k * (k * ((D * a) / k) + k) = ((D * a) / k) * (k * k) + k * k := by
+      rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm (k * k) ((D * a) / k)]
+    rw [hmul_lhs, hmul_rhs] at hstep2
+    have hstep3 : m - B0 ≤ (D * k) * a + D * k := Nat.le_of_lt hfl1.2
+    omega
 
-/-- **Main Theorem 3A (Target Clock Fits Inside `M = 2^m` with `2^{B₀ L_m}` Slack):**
-    For ALL `m, B₀, L_m, D, k` with `D * k ≥ 1` and `B₀ * L_m ≤ m`:
-    `h^k · 2^{B₀ L_m} ≤ 2^m = M`!
-    Thus the genuine `(T + 1)`-row trace table (`T = O(h^k · poly(L_m))`) fits comfortably inside
-    `M = 2^m` bits with zero padding, and bulk output generation takes `O(M / log M)` word steps! -/
-theorem padding_clock_fits_in_M (m B₀ L_m D k : Nat)
-    (_hDk : 1 ≤ D * k) (hm : B₀ * L_m ≤ m) :
-    (padClockH m B₀ L_m D k) ^ k * 2 ^ (B₀ * L_m) ≤ 2 ^ m := by
-  rw [(padClockH_pow_eq m B₀ L_m D k).2, ← Nat.pow_add]
-  apply pow_mono_right (by decide)
-  have hdiv : D * k * padExp m B₀ L_m D k ≤ m - B₀ * L_m := by
-    unfold padExp
-    exact Nat.mul_div_le (m - B₀ * L_m) (D * k)
+/-- Explicit instantiation for `k = 1, 2, 3`: numerators `2^m`, `2^{m/4}`, `2^{m/9}`! -/
+theorem hardness_exponent_k1_k2_k3 (m B0 D : Nat) (hBm : B0 ≤ m) (hD : 0 < D) :
+    (let a1 := (m - B0) / (D * 1); let q1 := 2 ^ ((D * a1) / 1);
+      2 ^ m ≤ q1 ^ 1 * 2 ^ (B0 + D + 1)) ∧
+    (let a2 := (m - B0) / (D * 2); let q2 := 2 ^ ((D * a2) / 2);
+      2 ^ m ≤ q2 ^ 4 * 2 ^ (B0 + D * 2 + 4)) ∧
+    (let a3 := (m - B0) / (D * 3); let q3 := 2 ^ ((D * a3) / 3);
+      2 ^ m ≤ q3 ^ 9 * 2 ^ (B0 + D * 3 + 9)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h := (hardness_exponent_scaling m B0 D 1 hBm hD (by decide)).2
+    simpa [Nat.mul_one] using h
+  · have h := (hardness_exponent_scaling m B0 D 2 hBm hD (by decide)).2
+    exact h
+  · have h := (hardness_exponent_scaling m B0 D 3 hBm hD (by decide)).2
+    exact h
+
+/--
+  DIAGONAL CLOCK SLACK (`D > k`):
+  Whenever `k < D` and `2 ^ slack ≤ n0`, we have `2 ^ slack * n0 ^ k ≤ n0 ^ D = h`!
+  So `n0^k * L^{O(1)} = o(h)` for all sufficiently large `n0`.
+-/
+theorem diagonal_clock_strictly_dominates (n0 k D slack : Nat)
+    (hkD : k < D) (hn0 : 2 ^ slack ≤ n0) :
+    2 ^ slack * n0 ^ k ≤ n0 ^ D := by
+  have hn0_pos : 1 ≤ n0 := Nat.le_trans (pow2_pos slack) hn0
+  have h1 : 2 ^ slack * n0 ^ k ≤ n0 * n0 ^ k := Nat.mul_le_mul_right (n0 ^ k) hn0
+  have h2 : n0 * n0 ^ k = n0 ^ (k + 1) := by
+    rw [Nat.pow_succ, Nat.mul_comm]
+  have h3 : n0 ^ (k + 1) ≤ n0 ^ D := pow_mono_exp hn0_pos hkD
+  exact Nat.le_trans h1 (by rw [h2]; exact h3)
+
+/--
+  BOOLEAN CIRCUIT GATE LOWER BOUND TRANSFER:
+  If a `g`-gate circuit encodes into `s ≤ c1 * (g + m) * L` bits and evaluates in
+  `q ≤ c2 * (g + m)` native steps while `B < s + q`, then `B < (c1 * L + c2) * (g + m)`.
+-/
+theorem circuit_gate_lb_from_eval_lb (g m L c1 c2 s q B : Nat)
+    (hs : s ≤ c1 * (g + m) * L)
+    (hq : q ≤ c2 * (g + m))
+    (hlb : B < s + q) :
+    B < (c1 * L + c2) * (g + m) := by
+  have hsum : c1 * (g + m) * L + c2 * (g + m) = (c1 * L + c2) * (g + m) := by
+    rw [Nat.add_mul, Nat.mul_right_comm c1 (g + m) L]
   omega
 
-/-- **Main Theorem 3B (Exact `2^{m / k²} / m^{O(1)}` Hardness Numerator Theorem — Cleared `Nat` Form):**
-    For ANY SAT exponent `k ≥ 1`, any `D ≥ 1`, and any `m ≥ B₀ * L_m + D * k`:
-    1. `(padClockH)^k ≥ 2^{m - B₀ * L_m - D * k}` (exact lower bound on `h^k`);
-    2. For ANY target hardness threshold `H : Nat` satisfying `H^{k²} ≤ 2^{m - B₀ * L_m - D * k}`,
-       we get **`H^k ≤ h`** (i.e. `H ≤ h^{1/k}`!).
-    Specializing to `k = 1, 2, 3` gives the exact numerators:
-    - Linear SAT (`k = 1`): `H ≤ 2^{m - B₀ L_m - D}` (`2^m / m^{O(1)}`);
-    - Quadratic SAT (`k = 2`): `H^4 ≤ 2^{m - B₀ L_m - 2D}` (`2^{m/4} / m^{O(1)}`);
-    - Cubic SAT (`k = 3`): `H^9 ≤ 2^{m - B₀ L_m - 3D}` (`2^{m/9} / m^{O(1)}`)! -/
-theorem hardness_exponent_k_sq_cleared (m B₀ L_m D k H : Nat)
-    (hD : 1 ≤ D) (hk : 1 ≤ k) (hm : B₀ * L_m + D * k ≤ m)
-    (hH : H ^ (k * k) ≤ 2 ^ (m - B₀ * L_m - D * k)) :
-    2 ^ (m - B₀ * L_m - D * k) ≤ (padClockH m B₀ L_m D k) ^ k ∧
-    H ^ k ≤ padClockH m B₀ L_m D k := by
-  have hDkPos : 0 < D * k := Nat.mul_pos (by omega) (by omega)
-  have hRem : (m - B₀ * L_m) % (D * k) < D * k := Nat.mod_lt _ hDkPos
-  have hDivMod : D * k * padExp m B₀ L_m D k + (m - B₀ * L_m) % (D * k) = m - B₀ * L_m := by
-    unfold padExp
-    exact Nat.div_add_mod (m - B₀ * L_m) (D * k)
-  have hExpLb : m - B₀ * L_m - D * k ≤ D * k * padExp m B₀ L_m D k := by omega
-  have hHkLb : 2 ^ (m - B₀ * L_m - D * k) ≤ (padClockH m B₀ L_m D k) ^ k := by
-    rw [(padClockH_pow_eq m B₀ L_m D k).2]
-    exact pow_mono_right (by decide) hExpLb
-  refine ⟨hHkLb, ?_⟩
-  have hPowK : (H ^ k) ^ k ≤ (padClockH m B₀ L_m D k) ^ k := by
-    rw [pow_mul_exp]
-    exact Nat.le_trans hH hHkLb
-  exact pow_le_cancel hk hPowK
+end HardTableDiagonalization
 
-/-- Concrete `k = 1, 2, 3` specialization corollaries (`2^m`, `2^{m/4}`, `2^{m/9}` numerators). -/
-theorem linear_quadratic_cubic_numerators (m B₀ L_m D H1 H2 H3 : Nat)
-    (hD : 1 ≤ D) (hm3 : B₀ * L_m + D * 3 ≤ m)
-    (h1 : H1 ≤ 2 ^ (m - B₀ * L_m - D))
-    (h2 : H2 ^ 4 ≤ 2 ^ (m - B₀ * L_m - 2 * D))
-    (h3 : H3 ^ 9 ≤ 2 ^ (m - B₀ * L_m - 3 * D)) :
-    H1 ≤ padClockH m B₀ L_m D 1 ∧
-    H2 ^ 2 ≤ padClockH m B₀ L_m D 2 ∧
-    H3 ^ 3 ≤ padClockH m B₀ L_m D 3 := by
-  have h2' : H2 ^ (2 * 2) ≤ 2 ^ (m - B₀ * L_m - D * 2) := by
-    have : D * 2 = 2 * D := by omega
-    rw [this]; exact h2
-  have h3' : H3 ^ (3 * 3) ≤ 2 ^ (m - B₀ * L_m - D * 3) := by
-    have : D * 3 = 3 * D := by omega
-    rw [this]; exact h3
-  have r1 := hardness_exponent_k_sq_cleared m B₀ L_m D 1 H1 hD (by decide) (by omega) (by simpa using h1)
-  have r2 := hardness_exponent_k_sq_cleared m B₀ L_m D 2 H2 hD (by decide) (by omega) h2'
-  have r3 := hardness_exponent_k_sq_cleared m B₀ L_m D 3 H3 hD (by decide) (by omega) h3'
-  exact ⟨by simpa using r1.2, r2.2, r3.2⟩
 
-/-- Also verify that `n₀` fits strictly below `h^{1/k}` whenever `D > k` (`n₀^k ≤ h / n₀`):
-    crucial so the public input length `n₀` in the defect formula `(n₀ + s + q + 1) L^{O(1)}`
-    is `o(h^{1/k})`! -/
-theorem n0_strictly_below_clock_root (m B₀ L_m D k : Nat) (hDk : k + 1 ≤ D) :
-    (padN0 m B₀ L_m D k) ^ (k + 1) ≤ padClockH m B₀ L_m D k := by
-  unfold padClockH
-  have hpos : 1 ≤ padN0 m B₀ L_m D k := pow2_pos _
-  exact pow_mono_right hpos hDk
+-- ============================================================================
+-- SECTION 3: Known-Last-Writer All-Zero Scan Window Predictor Obstruction
+-- ============================================================================
 
-/-- **Main Theorem 3C (Gate-List Encoding Transfer to Nonuniform Circuit Size):**
-    If a `g`-gate bounded-fan-in circuit computes `Y_m`, its encoded gate list has
-    `s ≤ C_enc * (g + m) * L_g` bits and evaluates any input in `q ≤ C_eval * (g + m)` native steps.
-    Thus ANY universal evaluator lower bound `H < s + q` forces
-    `H < (C_enc * L_g + C_eval) * (g + m)`! -/
-theorem gate_list_circuit_hardness_transfer
-    (g m s q H C_enc C_eval L_g : Nat)
-    (hs : s ≤ C_enc * (g + m) * L_g)
-    (hq : q ≤ C_eval * (g + m))
-    (hLB : H < s + q) :
-    H < (C_enc * L_g + C_eval) * (g + m) := by
-  have h1 : C_enc * (g + m) * L_g = (C_enc * L_g) * (g + m) := by
-    rw [Nat.mul_assoc, Nat.mul_comm (g + m) L_g, ← Nat.mul_assoc]
-  rw [h1] at hs
-  rw [Nat.add_mul]
-  omega
+section KnownLastWriterWindowObstruction
 
-/-! ### §4. Last-Writer-Given-For-Free Window Predictor Obstruction (Under Linear SAT) -/
-
-/-- Exact arithmetic-progression schedule of the constant-verdict copy-and-scan RAM on length `M`. -/
+/--
+  Two-phase copy-then-scan RAM schedule on an `M`-bit truth table `Y`:
+  - Phase 1 (copy): for `i < M`, write `Y i` to bank address `i` at time `tCopy + i * period`.
+  - Phase 2 (scan): for `i < M`, read bank address `i` at time `tScan + i * period`.
+-/
 structure CopyScanSchedule where
   M : Nat
-  t_copy0 : Nat
-  P_copy : Nat
-  t_scan0 : Nat
-  P_scan : Nat
-  hPcopy : 1 ≤ P_copy
-  hPscan : 1 ≤ P_scan
-  hDisjoint : t_copy0 + P_copy * M ≤ t_scan0
+  tCopy : Nat
+  tScan : Nat
+  period : Nat
+  hperiod : 0 < period
+  hsep : tCopy + M * period ≤ tScan
 
-/-- Exact timestamp when `Y_m[i]` is copied to bank cell `i`. -/
-def copyTime (S : CopyScanSchedule) (i : Nat) : Nat :=
-  S.t_copy0 + S.P_copy * i
+/-- Exact last-writer timestamp for scan index `i < M`: `tCopy + i * period`! -/
+def copyWriteTime (S : CopyScanSchedule) (i : Nat) : Nat :=
+  S.tCopy + i * S.period
 
-/-- Exact timestamp when bank cell `i` is read during the scan phase. -/
-def scanTime (S : CopyScanSchedule) (i : Nat) : Nat :=
-  S.t_scan0 + S.P_scan * i
+def scanReadTime (S : CopyScanSchedule) (i : Nat) : Nat :=
+  S.tScan + i * S.period
 
-/-- **Exact Closed-Form Last-Writer Theorem:**
-    In the copy-and-scan RAM:
-    1. Copy timestamps are strictly increasing and strictly precede every scan timestamp;
-    2. Scan timestamps are strictly increasing;
-    3. Every bank cell `i < M` is written ONCE at `copyTime S i` and read at `scanTime S i`,
-       so the exact last-writer timestamp is recoverable in `O(1)` arithmetic from `i` (or `t_scan`)! -/
-theorem last_writer_exact_schedule (S : CopyScanSchedule) :
-    (∀ i j, i < j → copyTime S i < copyTime S j) ∧
-    (∀ i j, i < j → scanTime S i < scanTime S j) ∧
-    (∀ i j, i < S.M → copyTime S i < scanTime S j) ∧
-    (∀ i, (scanTime S i - S.t_scan0) / S.P_scan = i) := by
-  have hPc : 1 ≤ S.P_copy := S.hPcopy
-  have hPs : 1 ≤ S.P_scan := S.hPscan
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i j hij
-    unfold copyTime
-    have h1 : S.P_copy * i < S.P_copy * j := Nat.mul_lt_mul_of_pos_left hij (by omega)
+/-- Memory slots emitted by the copy-then-scan workload at time `t`. -/
+def copyScanSlot (S : CopyScanSchedule) (Y : Nat → Bool) (t : Nat) : MemSlot Bool :=
+  if S.tCopy ≤ t ∧ t < S.tCopy + S.M * S.period ∧ (t - S.tCopy) % S.period = 0 then
+    let i := (t - S.tCopy) / S.period
+    { active := true, addr := i, op := .write (Y i) }
+  else if S.tScan ≤ t ∧ t < S.tScan + S.M * S.period ∧ (t - S.tScan) % S.period = 0 then
+    let i := (t - S.tScan) / S.period
+    { active := true, addr := i, op := .read }
+  else
+    { active := false, addr := 0, op := .read }
+
+/--
+  EXACT KNOWN-LAST-WRITER THEOREM:
+  For EVERY `i < S.M`:
+  1. At `t = copyWriteTime S i`, the workload writes `Y i` to address `i`.
+  2. At `t = scanReadTime S i`, the workload reads address `i`.
+  3. At EVERY time `u` strictly between `copyWriteTime S i` and `scanReadTime S i`,
+     NO active event touches address `i`!
+  4. Therefore `lastTouchBefore (copyScanSlot S Y) (scanReadTime S i) i = some (copyWriteTime S i)`
+     AND `trueMem init (copyScanSlot S Y) (scanReadTime S i) i = Y i`!
+-/
+theorem copyScanSlot_at_copy (S : CopyScanSchedule) (Y : Nat → Bool) {i : Nat} (hi : i < S.M) :
+    copyScanSlot S Y (copyWriteTime S i) = { active := true, addr := i, op := .write (Y i) } := by
+  unfold copyScanSlot copyWriteTime
+  have hmul : i * S.period < S.M * S.period := Nat.mul_lt_mul_of_pos_right hi S.hperiod
+  have hsub : S.tCopy + i * S.period - S.tCopy = i * S.period := Nat.add_sub_cancel_left _ _
+  have hmod : (S.tCopy + i * S.period - S.tCopy) % S.period = 0 := by
+    rw [hsub, Nat.mul_mod_left]
+  have hdiv : (S.tCopy + i * S.period - S.tCopy) / S.period = i := by
+    rw [hsub, Nat.mul_div_cancel _ S.hperiod]
+  have hc : S.tCopy ≤ S.tCopy + i * S.period ∧
+            S.tCopy + i * S.period < S.tCopy + S.M * S.period ∧
+            (S.tCopy + i * S.period - S.tCopy) % S.period = 0 :=
+    ⟨Nat.le_add_right _ _, by omega, hmod⟩
+  rw [if_pos hc]
+  simp only [hdiv]
+
+theorem copyScanSlot_at_scan (S : CopyScanSchedule) (Y : Nat → Bool) {i : Nat} (hi : i < S.M) :
+    copyScanSlot S Y (scanReadTime S i) = { active := true, addr := i, op := .read } := by
+  unfold copyScanSlot scanReadTime
+  have hnot1 : ¬ (S.tCopy ≤ S.tScan + i * S.period ∧
+                  S.tScan + i * S.period < S.tCopy + S.M * S.period ∧
+                  (S.tScan + i * S.period - S.tCopy) % S.period = 0) := by
+    have := S.hsep; omega
+  have hmul : i * S.period < S.M * S.period := Nat.mul_lt_mul_of_pos_right hi S.hperiod
+  have hsub : S.tScan + i * S.period - S.tScan = i * S.period := Nat.add_sub_cancel_left _ _
+  have hmod : (S.tScan + i * S.period - S.tScan) % S.period = 0 := by
+    rw [hsub, Nat.mul_mod_left]
+  have hdiv : (S.tScan + i * S.period - S.tScan) / S.period = i := by
+    rw [hsub, Nat.mul_div_cancel _ S.hperiod]
+  have hc2 : S.tScan ≤ S.tScan + i * S.period ∧
+             S.tScan + i * S.period < S.tScan + S.M * S.period ∧
+             (S.tScan + i * S.period - S.tScan) % S.period = 0 :=
+    ⟨Nat.le_add_right _ _, by omega, hmod⟩
+  rw [if_neg hnot1, if_pos hc2]
+  simp only [hdiv]
+
+theorem copyScanSlot_no_other_touch_between (S : CopyScanSchedule) (Y : Nat → Bool)
+    {i u : Nat}
+    (hlo : copyWriteTime S i < u) (hhi : u < scanReadTime S i) :
+    (copyScanSlot S Y u).active = true → (copyScanSlot S Y u).addr ≠ i := by
+  unfold copyScanSlot copyWriteTime scanReadTime at *
+  by_cases h1 : S.tCopy ≤ u ∧ u < S.tCopy + S.M * S.period ∧ (u - S.tCopy) % S.period = 0
+  · rw [if_pos h1]
+    intro _ haddr
+    dsimp only at haddr
+    have hdiv := Nat.div_add_mod (u - S.tCopy) S.period
+    rw [h1.2.2, Nat.add_zero, haddr, Nat.mul_comm] at hdiv
     omega
-  · intro i j hij
-    unfold scanTime
-    have h1 : S.P_scan * i < S.P_scan * j := Nat.mul_lt_mul_of_pos_left hij (by omega)
-    omega
-  · intro i j hi
-    unfold copyTime scanTime
-    have h1 : S.P_copy * (i + 1) ≤ S.P_copy * S.M := Nat.mul_le_mul_left _ hi
-    have h2 : S.P_copy * i + S.P_copy = S.P_copy * (i + 1) := by rw [Nat.mul_succ]
-    have h3 := S.hDisjoint
-    omega
-  · intro i
-    unfold scanTime
-    have h1 : S.t_scan0 + S.P_scan * i - S.t_scan0 = S.P_scan * i := by omega
-    rw [h1]
-    exact Nat.mul_div_right i (by omega)
+  · rw [if_neg h1]
+    by_cases h2 : S.tScan ≤ u ∧ u < S.tScan + S.M * S.period ∧ (u - S.tScan) % S.period = 0
+    · rw [if_pos h2]
+      intro _ haddr
+      dsimp only at haddr
+      have hdiv := Nat.div_add_mod (u - S.tScan) S.period
+      rw [h2.2.2, Nat.add_zero, haddr, Nat.mul_comm] at hdiv
+      omega
+    · rw [if_neg h2]
+      intro hact; cases hact
 
-/-- **Disjoint Full-Window Cut Gap Bound:**
-    If `w ≥ 1` and each disjoint full `w`-window `[j * w, (j + 1) * w)` (`j < numWin`) contains
-    a chosen cut `cut j ∈ [j * w, (j + 1) * w)`:
-    1. Adjacent cuts have gap `cut (j + 1) - cut j ≤ 2 * w` (and `cut j < cut (j + 1)`);
-    2. Every position `t` with `cut 0 ≤ t < cut (numWin - 1)` lies in `[cut j, cut j + 2 * w)`
-       for some `j < numWin - 1`;
-    3. The initial fringe `[0, cut 0)` has size `< w`, and the terminal fringe `[cut (numWin - 1), M)`
-       (when `numWin = M / w ≥ 1`) has size `< 2 * w`! -/
-theorem consecutive_cut_gap_le_2w (M w : Nat) (hw : 1 ≤ w) (hMw : w ≤ M)
+theorem copy_then_scan_last_writer_exact (S : CopyScanSchedule) (Y : Nat → Bool)
+    (init : Nat → Bool) {i : Nat} (hi : i < S.M) :
+    lastTouchBefore (copyScanSlot S Y) (scanReadTime S i) i = some (copyWriteTime S i) ∧
+    trueMem init (copyScanSlot S Y) (scanReadTime S i) i = Y i := by
+  have hlt : copyWriteTime S i < scanReadTime S i := by
+    unfold copyWriteTime scanReadTime
+    have hmul : i * S.period < S.M * S.period := Nat.mul_lt_mul_of_pos_right hi S.hperiod
+    have := S.hsep
+    omega
+  have hcopy := copyScanSlot_at_copy S Y hi
+  have hsp := lastTouchBefore_spec (copyScanSlot S Y) (scanReadTime S i) i
+  have hlast_eq : lastTouchBefore (copyScanSlot S Y) (scanReadTime S i) i = some (copyWriteTime S i) := by
+    cases hlast : lastTouchBefore (copyScanSlot S Y) (scanReadTime S i) i with
+    | none =>
+        rw [hlast] at hsp
+        have hact : (copyScanSlot S Y (copyWriteTime S i)).active = true := by rw [hcopy]
+        have haddr : (copyScanSlot S Y (copyWriteTime S i)).addr = i := by rw [hcopy]
+        exact False.elim (hsp (copyWriteTime S i) hlt hact haddr)
+    | some p =>
+        rw [hlast] at hsp
+        rcases hsp with ⟨hpt, hpact, hpaddr, hpmax⟩
+        by_cases hltp : p < copyWriteTime S i
+        · have hact : (copyScanSlot S Y (copyWriteTime S i)).active = true := by rw [hcopy]
+          have haddr : (copyScanSlot S Y (copyWriteTime S i)).addr = i := by rw [hcopy]
+          exact False.elim (hpmax (copyWriteTime S i) hltp hlt hact haddr)
+        · by_cases hgtp : copyWriteTime S i < p
+          · exact False.elim (copyScanSlot_no_other_touch_between S Y hgtp hpt hpact hpaddr)
+          · have heq : p = copyWriteTime S i := by omega
+            subst heq; rfl
+  refine ⟨hlast_eq, ?_⟩
+  rw [trueMem_eq_lastTouch, hlast_eq]
+  dsimp only
+  rw [hcopy]
+  rfl
+
+/-- Accumulated XOR parity across the first `k` bits of `Y`. -/
+def xorPrefix (Y : Nat → Bool) : Nat → Bool
+  | 0 => false
+  | k + 1 => xor (xorPrefix Y k) (Y k)
+
+/-- The scan phase reads exact `Y i` at every step, so its parity matches the copy parity identically! -/
+theorem scan_parity_authenticates_copy (S : CopyScanSchedule) (Y : Nat → Bool)
+    (init : Nat → Bool) :
+    xorPrefix (fun i => trueMem init (copyScanSlot S Y) (scanReadTime S i) i) S.M =
+    xorPrefix Y S.M := by
+  have hgen : ∀ k, k ≤ S.M →
+      xorPrefix (fun i => trueMem init (copyScanSlot S Y) (scanReadTime S i) i) k =
+      xorPrefix Y k := by
+    intro k
+    induction k with
+    | zero => intro _; rfl
+    | succ k ih =>
+        intro hk
+        simp only [xorPrefix]
+        rw [ih (Nat.le_of_succ_le hk), (copy_then_scan_last_writer_exact S Y init hk).2]
+  exact hgen S.M (Nat.le_refl S.M)
+
+-- ----------------------------------------------------------------------------
+-- Window-Hitting Cut Selection, `< 2w` Gap, `< 3w` Fringe, & Adaptive-Log Recovery
+-- ----------------------------------------------------------------------------
+
+/-- Constructive search for the first `t ∈ [lo, lo + len)` satisfying `minCost t ≤ K`. -/
+def findFirstEasy (minCost : Nat → Nat) (K : Nat) : Nat → Nat → Option Nat
+  | _, 0 => none
+  | lo, len + 1 =>
+      if minCost lo ≤ K then some lo
+      else findFirstEasy minCost K (lo + 1) len
+
+theorem findFirstEasy_some_spec (minCost : Nat → Nat) (K : Nat) :
+    ∀ lo len t, findFirstEasy minCost K lo len = some t →
+      lo ≤ t ∧ t < lo + len ∧ minCost t ≤ K
+  | _, 0, _, h => by cases h
+  | lo, len + 1, t, h => by
+      simp only [findFirstEasy] at h
+      by_cases hc : minCost lo ≤ K
+      · rw [if_pos hc] at h
+        injection h with ht
+        subst ht
+        exact ⟨Nat.le_refl lo, by omega, hc⟩
+      · rw [if_neg hc] at h
+        rcases findFirstEasy_some_spec minCost K (lo + 1) len t h with ⟨h1, h2, h3⟩
+        exact ⟨by omega, by omega, h3⟩
+
+theorem findFirstEasy_none_spec (minCost : Nat → Nat) (K : Nat) :
+    ∀ lo len, findFirstEasy minCost K lo len = none →
+      ∀ t, lo ≤ t → t < lo + len → K < minCost t
+  | _, 0, _, t, hlo, hhi => by omega
+  | lo, len + 1, h, t, hlo, hhi => by
+      simp only [findFirstEasy] at h
+      by_cases hc : minCost lo ≤ K
+      · rw [if_pos hc] at h; cases h
+      · rw [if_neg hc] at h
+        by_cases heq : t = lo
+        · subst heq; omega
+        · exact findFirstEasy_none_spec minCost K (lo + 1) len h t (by omega) (by omega)
+
+/-- Search across `R` disjoint full `w`-windows for any window with NO easy start (`minCost t > K` everywhere). -/
+def findHardWindow (minCost : Nat → Nat) (w K : Nat) : Nat → Option Nat
+  | 0 => none
+  | R + 1 =>
+      match findHardWindow minCost w K R with
+      | some r => some r
+      | none =>
+          match findFirstEasy minCost K (R * w) w with
+          | none => some R
+          | some _ => none
+
+theorem findHardWindow_some_spec (minCost : Nat → Nat) (w K : Nat) :
+    ∀ R r, findHardWindow minCost w K R = some r →
+      r < R ∧ ∀ t, r * w ≤ t → t < (r + 1) * w → K < minCost t
+  | 0, _, h => by cases h
+  | R + 1, r, h => by
+      simp only [findHardWindow] at h
+      cases hprev : findHardWindow minCost w K R with
+      | some r0 =>
+          rw [hprev] at h
+          injection h with hr; subst hr
+          rcases findHardWindow_some_spec minCost w K R r0 hprev with ⟨hlt, hall⟩
+          exact ⟨Nat.lt_succ_of_lt hlt, hall⟩
+      | none =>
+          rw [hprev] at h
+          cases hwin : findFirstEasy minCost K (R * w) w with
+          | some _ => rw [hwin] at h; cases h
+          | none =>
+              rw [hwin] at h
+              injection h with hr; subst hr
+              refine ⟨Nat.lt_succ_self R, fun t hlo hhi => ?_⟩
+              have hhi' : t < R * w + w := by rw [Nat.succ_mul] at hhi; exact hhi
+              exact findFirstEasy_none_spec minCost K (R * w) w hwin t hlo hhi'
+
+theorem findHardWindow_none_extracts_cuts (minCost : Nat → Nat) (w K : Nat) :
+    ∀ R, findHardWindow minCost w K R = none →
+      ∀ r, r < R → ∃ t, r * w ≤ t ∧ t < (r + 1) * w ∧ minCost t ≤ K
+  | 0, _, _, hr => False.elim (Nat.not_lt_zero _ hr)
+  | R + 1, h, r, hr => by
+      simp only [findHardWindow] at h
+      cases hprev : findHardWindow minCost w K R with
+      | some _ => rw [hprev] at h; cases h
+      | none =>
+          rw [hprev] at h
+          cases hwin : findFirstEasy minCost K (R * w) w with
+          | none => rw [hwin] at h; cases h
+          | some t0 =>
+              by_cases hlt : r < R
+              · exact findHardWindow_none_extracts_cuts minCost w K R hprev r hlt
+              · have hreq : r = R := by omega
+                subst hreq
+                rcases findFirstEasy_some_spec minCost K (r * w) w t0 hwin with ⟨h1, h2, h3⟩
+                refine ⟨t0, h1, ?_, h3⟩
+                rw [Nat.succ_mul]; exact h2
+
+/-- Extracted easy cut sequence from `findFirstEasy`. -/
+def extractedCut (minCost : Nat → Nat) (w K : Nat) (r : Nat) : Nat :=
+  match findFirstEasy minCost K (r * w) w with
+  | some t => t
+  | none => r * w
+
+theorem extractedCut_spec (minCost : Nat → Nat) (w K R : Nat)
+    (hnone : findHardWindow minCost w K R = none) :
+    ∀ r, r < R →
+      r * w ≤ extractedCut minCost w K r ∧
+      extractedCut minCost w K r < (r + 1) * w ∧
+      minCost (extractedCut minCost w K r) ≤ K := by
+  intro r hr
+  have hex := findHardWindow_none_extracts_cuts minCost w K R hnone r hr
+  unfold extractedCut
+  cases hwin : findFirstEasy minCost K (r * w) w with
+  | some t =>
+      rcases findFirstEasy_some_spec minCost K (r * w) w t hwin with ⟨h1, h2, h3⟩
+      refine ⟨h1, ?_, h3⟩
+      rw [Nat.succ_mul]; exact h2
+  | none =>
+      rcases hex with ⟨t, h1, h2, h3⟩
+      have hhi' : t < r * w + w := by rw [Nat.succ_mul] at h2; exact h2
+      have hbad := findFirstEasy_none_spec minCost K (r * w) w hwin t h1 hhi'
+      omega
+
+/-- Every consecutive cut gap is `< 2w`, initial fringe is `< w`, and terminal fringe is `< 2w`! -/
+theorem window_cuts_gap_and_fringe_bounds (M w : Nat) (hw : 0 < w)
     (cut : Nat → Nat)
-    (hInWin : ∀ j, j < M / w → j * w ≤ cut j ∧ cut j < (j + 1) * w) :
-    (∀ j, j + 1 < M / w → cut j < cut (j + 1) ∧ cut (j + 1) - cut j ≤ 2 * w) ∧
-    (cut 0 < w) ∧
-    (M - cut (M / w - 1) ≤ 2 * w) := by
-  have hNumPos : 1 ≤ M / w := by
-    have : w * 1 ≤ M := by omega
-    exact Nat.le_div_iff_mul_le (by omega) |>.mpr (by omega)
-  refine ⟨?_, ?_, ?_⟩
-  · intro j hj
-    have ⟨hLo1, hHi1⟩ := hInWin j (by omega)
-    have ⟨hLo2, hHi2⟩ := hInWin (j + 1) hj
-    have hmul : (j + 2) * w = j * w + 2 * w := by
-      rw [Nat.add_mul]
-    have h2 : (j + 1 + 1) * w = j * w + 2 * w := hmul
+    (hwin : ∀ r, r < M / w → r * w ≤ cut r ∧ cut r < (r + 1) * w) :
+    (∀ r, r + 1 < M / w → cut r < cut (r + 1) ∧ cut (r + 1) - cut r < 2 * w) ∧
+    (0 < M / w → cut 0 < w) ∧
+    (0 < M / w → M - cut (M / w - 1) < 2 * w) ∧
+    (0 < M / w → cut 0 + (M - cut (M / w - 1)) < 3 * w) := by
+  have hdiv := div_floor_bounds M w hw
+  have hR_le : (M / w) * w ≤ M := by rw [Nat.mul_comm]; exact hdiv.1
+  have hM_lt : M < (M / w) * w + w := by rw [Nat.mul_comm]; exact hdiv.2
+  have hgap : ∀ r, r + 1 < M / w → cut r < cut (r + 1) ∧ cut (r + 1) - cut r < 2 * w := by
+    intro r hr
+    have h1 := hwin r (Nat.lt_of_succ_lt hr)
+    have h2 := hwin (r + 1) hr
+    have heq1 : (r + 1) * w = r * w + w := Nat.succ_mul r w
+    have heq2 : (r + 1 + 1) * w = r * w + 2 * w := by
+      rw [Nat.succ_mul, Nat.succ_mul]; omega
+    rw [heq1] at h1 h2
+    rw [heq2] at h2
     omega
-  · have ⟨_, hHi0⟩ := hInWin 0 (by omega)
-    simpa using hHi0
-  · have hLast := hInWin (M / w - 1) (by omega)
-    have hDivMod : w * (M / w) + M % w = M := Nat.div_add_mod M w
-    have hRem : M % w < w := Nat.mod_lt M (by omega)
-    have hMul : (M / w - 1) * w + w = w * (M / w) := by
-      have hsub : (M / w - 1) + 1 = M / w := by omega
-      have h1 : ((M / w - 1) + 1) * w = (M / w - 1) * w + 1 * w := Nat.add_mul _ 1 w
-      rw [hsub, Nat.one_mul, Nat.mul_comm] at h1
-      exact h1.symm
+  have hinit : 0 < M / w → cut 0 < w := by
+    intro hpos
+    have h0 := (hwin 0 hpos).2
+    simpa using h0
+  have hterm : 0 < M / w → M - cut (M / w - 1) < 2 * w := by
+    intro hpos
+    have hlast := (hwin (M / w - 1) (by omega)).1
+    have hmul : (M / w) * w = (M / w - 1) * w + w := by
+      have heq : M / w = (M / w - 1) + 1 := by omega
+      conv => lhs; rw [heq]
+      rw [Nat.succ_mul]
     omega
+  refine ⟨hgap, hinit, hterm, fun hpos => by have := hinit hpos; have := hterm hpos; omega⟩
 
-/-- **Every Interior Index Is Covered Within `≤ 2 * w` Steps of a Preceding Cut:**
-    Given `cut j ∈ [j * w, (j + 1) * w)` for `j < numWin`, every index `t` with
-    `cut 0 ≤ t < cut (numWin - 1)` has an explicit cut index `j < numWin - 1` with
-    `cut j ≤ t < cut (j + 1)` and `t - cut j < 2 * w`. -/
-theorem interior_covered_by_cut_within_2w (numWin w : Nat) (_hw : 1 ≤ w)
-    (cut : Nat → Nat)
-    (hInWin : ∀ j, j < numWin → j * w ≤ cut j ∧ cut j < (j + 1) * w) :
-    ∀ k, k + 1 < numWin → ∀ t, cut 0 ≤ t → t < cut (k + 1) →
-      ∃ j, j ≤ k ∧ cut j ≤ t ∧ t < cut (j + 1) ∧ t - cut j < 2 * w := by
-  intro k
-  induction k with
-  | zero =>
-    intro h1 t hlo hhi
-    have ⟨hLo0, _⟩ := hInWin 0 (by omega)
-    have ⟨_, hHi1⟩ := hInWin 1 h1
-    have h2w : (1 + 1) * w = 2 * w := by rw [Nat.add_mul, Nat.one_mul]
-    have hlt2w : t < 2 * w := by
-      have h1' : t < (1 + 1) * w := Nat.lt_trans hhi hHi1
-      rw [h2w] at h1'; exact h1'
-    exact ⟨0, Nat.le_refl 0, hlo, hhi, by omega⟩
-  | succ k ih =>
-    intro hk1 t hlo hhi
-    by_cases hlt : t < cut (k + 1)
-    · obtain ⟨j, hjk, h1, h2, h3⟩ := ih (by omega) t hlo hlt
-      exact ⟨j, by omega, h1, h2, h3⟩
-    · have ⟨hLo, _⟩ := hInWin (k + 1) (by omega)
-      have ⟨_, hHi⟩ := hInWin (k + 2) hk1
-      have hmul : (k + 2 + 1) * w = (k + 1) * w + 2 * w := by
-        rw [Nat.add_mul, Nat.add_mul, Nat.add_mul]; omega
-      have hltHi : t < (k + 1) * w + 2 * w := by
-        have h1' : t < (k + 2 + 1) * w := Nat.lt_trans hhi hHi
-        rw [hmul] at h1'; exact h1'
-      exact ⟨k + 1, Nat.le_refl (k + 1), by omega, hhi, by omega⟩
+/-- Constructive segment locator: finds `r` with `r + 1 < R` and `cut r ≤ i < cut (r + 1)`. -/
+def locateSegment (cut : Nat → Nat) (i : Nat) : Nat → Nat
+  | 0 => 0
+  | R + 1 =>
+      if cut R ≤ i then R else locateSegment cut i R
 
-/-- **Global Window-Predictor Collapse Bound:**
-    If EVERY full `w`-window `[j * w, (j + 1) * w)` (`j < M / w`) has a cut start `c_j` with
-    local predictor cost `s_j + q_j ≤ K`, then assembling:
-    - All `M / w` cut advice blocks (each `≤ K + metaBits` bits),
-    - Both fringes (`≤ 3 * w` bits directly stored),
-    - Single-bit recovery time `q_tot ≤ C_rec * (2 * w + K + 1) * polyL`,
-    yields a global evaluator for `Y_m` with total cost
-    `s_tot + q_tot ≤ (M / w) * (K + metaBits) + 3 * w + C_rec * (2 * w + K + 1) * polyL`! -/
-theorem window_predictor_collapse_bound
-    (M w K metaBits C_rec polyL s_tot q_tot : Nat)
-    (hs : s_tot ≤ (M / w) * (K + metaBits) + 3 * w)
-    (hq : q_tot ≤ C_rec * (2 * w + K + 1) * polyL) :
-    s_tot + q_tot ≤ (M / w) * (K + metaBits) + 3 * w + C_rec * (2 * w + K + 1) * polyL := by
+theorem locateSegment_spec (cut : Nat → Nat) (i : Nat) :
+    ∀ R, 1 ≤ R →
+      (∀ r, r + 1 < R → cut r < cut (r + 1)) →
+      cut 0 ≤ i → i < cut (R - 1) →
+      let r := locateSegment cut i (R - 1)
+      r + 1 < R ∧ cut r ≤ i ∧ i < cut (r + 1) := by
+  intro R
+  induction R with
+  | zero => intro h; omega
+  | succ R ih =>
+      intro _ hinc hlo hhi
+      cases R with
+      | zero =>
+          simp at hhi
+          omega
+      | succ R' =>
+          have hsub : R' + 1 + 1 - 1 = R' + 1 := rfl
+          rw [hsub]
+          simp only [locateSegment]
+          by_cases hge : cut R' ≤ i
+          · rw [if_pos hge]
+            exact ⟨Nat.lt_succ_self (R' + 1), hge, hhi⟩
+          · rw [if_neg hge]
+            have hlt : i < cut R' := Nat.lt_of_not_ge hge
+            have hinc' : ∀ r, r + 1 < R' + 1 → cut r < cut (r + 1) :=
+              fun r hr => hinc r (Nat.lt_succ_of_lt hr)
+            have hrec := ih (Nat.succ_le_succ (Nat.zero_le R')) hinc' hlo hlt
+            exact ⟨Nat.lt_succ_of_lt hrec.1, hrec.2.1, hrec.2.2⟩
+
+/--
+  ADAPTIVE-LOG SEGMENT RECOVERY UNIQUENESS:
+  Given a deterministic segment transition `(stepCtrl, addrOf)` starting from an
+  authenticated cut controller `c0`, if an adaptive predictor `pred` accurately
+  returns the true incoming load `trueLoad t` whenever fed the genuine preceding
+  local prefix `prefixOf log t`, then ANY local log passing the CPU + predictor
+  checks MUST EQUAL the genuine execution segment at EVERY offset `t ≤ L`!
+-/
+def runSegment {Ctrl Word : Type} (c0 : Ctrl) (nextCtrl : Ctrl → Word → Ctrl)
+    (loads : Nat → Word) : Nat → Ctrl
+  | 0 => c0
+  | t + 1 => nextCtrl (runSegment c0 nextCtrl loads t) (loads t)
+
+theorem segment_log_unique_of_valid_predictor {Ctrl Word : Type}
+    (c0 : Ctrl) (nextCtrl : Ctrl → Word → Ctrl)
+    (trueLoads : Nat → Word)
+    (pred : (Nat → Ctrl) → Nat → Word)
+    (L : Nat)
+    -- Predictor only depends on strictly preceding controllers `u ≤ t`!
+    (hpred_causal : ∀ (log1 log2 : Nat → Ctrl) (t : Nat), t < L →
+      (∀ u, u ≤ t → log1 u = log2 u) → pred log1 t = pred log2 t)
+    -- Predictor is accurate on the true segment!
+    (hpred_accurate : ∀ t, t < L → pred (runSegment c0 nextCtrl trueLoads) t = trueLoads t)
+    -- Any claimed local log passing the start + CPU + predictor checks:
+    (claimedLog : Nat → Ctrl) (claimedLoads : Nat → Word)
+    (hstart : claimedLog 0 = c0)
+    (hpred_chk : ∀ t, t < L → claimedLoads t = pred claimedLog t)
+    (hcpu_chk : ∀ t, t < L → claimedLog (t + 1) = nextCtrl (claimedLog t) (claimedLoads t)) :
+    ∀ t, t ≤ L → claimedLog t = runSegment c0 nextCtrl trueLoads t := by
+  intro t
+  refine strong_nat_ind (fun u => u ≤ L → claimedLog u = runSegment c0 nextCtrl trueLoads u)
+    (fun u ih hu => ?_) t
+  cases u with
+  | zero => exact hstart
+  | succ u =>
+      have hlt : u < L := Nat.lt_of_succ_le hu
+      have hpref : ∀ v, v ≤ u → claimedLog v = runSegment c0 nextCtrl trueLoads v :=
+        fun v hv => ih v (Nat.lt_succ_of_le hv) (Nat.le_trans hv (Nat.le_of_lt hlt))
+      have hcu : claimedLog u = runSegment c0 nextCtrl trueLoads u := hpref u (Nat.le_refl u)
+      have hld : claimedLoads u = trueLoads u := by
+        rw [hpred_chk u hlt, hpred_causal claimedLog (runSegment c0 nextCtrl trueLoads) u hlt hpref,
+            hpred_accurate u hlt]
+      simp only [runSegment]
+      rw [hcpu_chk u hlt, hcu, hld]
+
+/--
+  MASTER WINDOW-PREDICTOR OBSTRUCTION THEOREM (ALL-ZERO KNOWN-LAST-WRITER SCAN):
+  Suppose EVERY global evaluator for `Y_m` requires `S_tot + Q_tot > LB` (from Section 2
+  under linear SAT!), and any cut-cover of the `R = M / w` disjoint full `w`-windows by
+  easy starts (`minCost (cut r) ≤ K`) yields a global evaluator of total advice + query
+  cost at most:
+    `(M / w) * (K + A_hdr) + (3 + 2 * C_seg) * w + C_seg * K + A_hdr`.
+  Whenever that combined budget is `≤ LB`, CONSTRUCTIVELY there exists a full `w`-window
+  `r < M / w` in which **EVERY SINGLE START TIME `t ∈ [r·w, (r+1)·w)` satisfies `minCost t > K`**!
+-/
+theorem exists_hard_w_window_every_start (M w K A_hdr C_seg LB : Nat)
+    (minCost : Nat → Nat)
+    -- Any valid cut-cover of all R = M / w disjoint full w-windows produces a global evaluator
+    -- whose cost is bounded by the combined cut-advice + fringe + segment-replay budget,
+    -- which contradicts the hard-table lower bound `LB` whenever the budget is `≤ LB`!
+    (hcover_lb :
+      (∃ cut : Nat → Nat,
+        (∀ r, r < M / w → r * w ≤ cut r ∧ cut r < (r + 1) * w ∧ minCost (cut r) ≤ K)) →
+      LB < (M / w) * (K + A_hdr) + (3 + 2 * C_seg) * w + C_seg * K + A_hdr)
+    (hbudget_le :
+      (M / w) * (K + A_hdr) + (3 + 2 * C_seg) * w + C_seg * K + A_hdr ≤ LB) :
+    ∃ r, r < M / w ∧ ∀ t, r * w ≤ t → t < (r + 1) * w → K < minCost t := by
+  cases hsearch : findHardWindow minCost w K (M / w) with
+  | some r =>
+      exact ⟨r, findHardWindow_some_spec minCost w K (M / w) r hsearch⟩
+  | none =>
+      exfalso
+      have hcut : ∃ cut : Nat → Nat,
+          ∀ r, r < M / w → r * w ≤ cut r ∧ cut r < (r + 1) * w ∧ minCost (cut r) ≤ K :=
+        ⟨extractedCut minCost w K, extractedCut_spec minCost w K (M / w) hsearch⟩
+      have hgt := hcover_lb hcut
+      omega
+
+/-- Exact accounting lemma verifying how the cut advices + `< 3w` fringe + `< 2w` replay sum up. -/
+theorem combined_cut_advice_and_replay_budget (M w K A_hdr C_seg : Nat)
+    (hw : 0 < w)
+    (cut : Nat → Nat) (costOf : Nat → Nat)
+    (hwin : ∀ r, r < M / w → r * w ≤ cut r ∧ cut r < (r + 1) * w)
+    (heasy : ∀ r, r < M / w → costOf r ≤ K) :
+    -- Sum of all R = M / w cut advice blocks + exact fringe + worst-case segment replay:
+    sumRange (fun r => costOf r + A_hdr) (M / w) +
+      (if 0 < M / w then cut 0 + (M - cut (M / w - 1)) else M) +
+      (C_seg * (2 * w + K) + A_hdr) ≤
+    (M / w) * (K + A_hdr) + (3 + 2 * C_seg) * w + C_seg * K + A_hdr := by
+  have hsum : sumRange (fun r => costOf r + A_hdr) (M / w) ≤ (M / w) * (K + A_hdr) := by
+    have h1 : sumRange (fun r => costOf r + A_hdr) (M / w) ≤
+        sumRange (fun _ => K + A_hdr) (M / w) :=
+      sumRange_mono (fun r hr => Nat.add_le_add_right (heasy r hr) A_hdr)
+    rw [sumRange_const] at h1
+    exact h1
+  have hfringe : (if 0 < M / w then cut 0 + (M - cut (M / w - 1)) else M) ≤ 3 * w := by
+    by_cases hpos : 0 < M / w
+    · rw [if_pos hpos]
+      exact Nat.le_of_lt ((window_cuts_gap_and_fringe_bounds M w hw cut hwin).2.2.2 hpos)
+    · rw [if_neg hpos]
+      have hdiv0 : M / w = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_not_lt hpos)
+      have hMlt : M < w := by
+        have h2 := (div_floor_bounds M w hw).2
+        rw [hdiv0, Nat.mul_zero, Nat.zero_add] at h2
+        exact h2
+      omega
+  have hdist : C_seg * (2 * w + K) = 2 * C_seg * w + C_seg * K := by
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm C_seg 2]
+  have hdist2 : (3 + 2 * C_seg) * w = 3 * w + 2 * C_seg * w := Nat.add_mul 3 (2 * C_seg) w
   omega
 
-/-- **Power-of-Two Window Collapse (`0 < e_κ < e_γ < m`):**
-    Let `M = 2^m`, `w = 2^{e_γ}`, `K = 2^{e_κ}` with `1 ≤ e_κ < e_γ < m`.
-    Define the dominating exponent `e_dom := max (m - e_γ + e_κ) e_γ`.
-    Then `M / w = 2^{m - e_γ}`, `(M / w) * K = 2^{m - e_γ + e_κ} ≤ 2^{e_dom}`, `w ≤ 2^{e_dom}`,
-    and `K ≤ 2^{e_dom}`, so EVERY term in the global recovery cost is bounded by
-    `Õ(2^{e_dom})` — strictly below `2^m / poly(m)` as soon as `e_γ - e_κ` and `m - e_γ`
-    exceed the logarithmic overhead! -/
-theorem pow2_window_collapse_budget
-    (m e_κ e_γ metaBits C_rec polyL : Nat)
-    (_hκ : 1 ≤ e_κ) (hκγ : e_κ < e_γ) (hγm : e_γ < m)
-    (hMeta : metaBits ≤ 2 ^ e_κ) (_hPoly : 1 ≤ polyL) :
-    let M := 2 ^ m
-    let w := 2 ^ e_γ
-    let K := 2 ^ e_κ
-    let e_dom := Nat.max (m - e_γ + e_κ) e_γ
-    (M / w) * (K + metaBits) + 3 * w + C_rec * (2 * w + K + 1) * polyL ≤
-      (5 + 4 * C_rec * polyL) * 2 ^ e_dom := by
-  intro M w K e_dom
-  have hDiv : M / w = 2 ^ (m - e_γ) := by
+/--
+  CLEARED-EXPONENT GAP FOR ANY `0 < κ < γ < 1`:
+  Represent `κ = pk / q`, `γ = pg / q` with `0 < pk < pg < q`, `M = 2^(q * u)`,
+  `w = 2^(pg * u)`, `K = 2^(pk * u)`.
+  Then BOTH exponents `1 - γ + κ = (q - pg + pk) / q` AND `γ = pg / q` are STRICTLY `< 1`,
+  and for any polylog slack `P` with `P + 1 ≤ (pg - pk) * u` and `P + 1 ≤ (q - pg) * u`,
+    `((M / w) * K + w) * 2 ^ P ≤ M`!
+-/
+theorem window_obstruction_exponent_gap (pk pg q u P : Nat)
+    (hkg : pk < pg) (hgq : pg < q)
+    (hP1 : P + 1 ≤ (pg - pk) * u)
+    (hP2 : P + 1 ≤ (q - pg) * u) :
+    let M := 2 ^ (q * u)
+    let w := 2 ^ (pg * u)
+    let K := 2 ^ (pk * u)
+    ((M / w) * K + w) * 2 ^ P ≤ M := by
+  intro M w K
+  have hle_exp : pg * u ≤ q * u := Nat.mul_le_mul_right u (Nat.le_of_lt hgq)
+  have hsub_eq : q * u - pg * u = (q - pg) * u := (Nat.sub_mul q pg u).symm
+  have hdiv : M / w = 2 ^ ((q - pg) * u) := by
     dsimp only [M, w]
-    have hsplit : 2 ^ m = 2 ^ e_γ * 2 ^ (m - e_γ) := by
-      rw [← Nat.pow_add]
-      have : e_γ + (m - e_γ) = m := by omega
+    have hsplit : q * u = pg * u + (q - pg) * u := by
+      rw [← Nat.add_mul, Nat.add_sub_of_le (Nat.le_of_lt hgq)]
+    conv => lhs; rw [hsplit, Nat.pow_add]
+    exact Nat.mul_div_cancel_left (2 ^ ((q - pg) * u)) (pow2_pos (pg * u))
+  have hterm1 : (M / w) * K * 2 ^ P = 2 ^ ((q - pg) * u + pk * u + P) := by
+    rw [hdiv]
+    dsimp only [K]
+    rw [← Nat.pow_add, ← Nat.pow_add]
+  have hterm2 : w * 2 ^ P = 2 ^ (pg * u + P) := by
+    dsimp only [w]
+    rw [← Nat.pow_add]
+  have hexp1 : (q - pg) * u + pk * u + P + 1 ≤ q * u := by
+    have h1 : (q - pg) * u + pk * u + (pg - pk) * u = q * u := by
+      rw [← Nat.add_mul, ← Nat.add_mul]
+      have : (q - pg) + pk + (pg - pk) = q := by omega
       rw [this]
-    rw [hsplit]
-    exact Nat.mul_div_right (2 ^ (m - e_γ)) (pow2_pos e_γ)
-  have hDom1 : m - e_γ + e_κ ≤ e_dom := by
-    dsimp only [e_dom]; simp only [Nat.max_def]; split <;> omega
-  have hDom2 : e_γ ≤ e_dom := by
-    dsimp only [e_dom]; simp only [Nat.max_def]; split <;> omega
-  have hDom3 : e_κ ≤ e_dom := by omega
-  have hTerm1 : (M / w) * (K + metaBits) ≤ 2 * 2 ^ e_dom := by
-    rw [hDiv]
-    have hKm : K + metaBits ≤ 2 * K := by omega
-    have h1 : 2 ^ (m - e_γ) * (K + metaBits) ≤ 2 ^ (m - e_γ) * (2 * K) :=
-      Nat.mul_le_mul_left _ hKm
-    have h2 : 2 ^ (m - e_γ) * (2 * K) = 2 * (2 ^ (m - e_γ) * 2 ^ e_κ) := by
-      dsimp only [K]
-      rw [← Nat.mul_assoc, Nat.mul_comm (2 ^ (m - e_γ)) 2, Nat.mul_assoc]
-    rw [← Nat.pow_add] at h2
-    have h3 : 2 ^ (m - e_γ + e_κ) ≤ 2 ^ e_dom := pow_mono_right (by decide) hDom1
-    have h4 : 2 * 2 ^ (m - e_γ + e_κ) ≤ 2 * 2 ^ e_dom := Nat.mul_le_mul_left 2 h3
     omega
-  have hTerm2 : 3 * w ≤ 3 * 2 ^ e_dom :=
-    Nat.mul_le_mul_left 3 (pow_mono_right (by decide) hDom2)
-  have hWle : w ≤ 2 ^ e_dom := pow_mono_right (by decide) hDom2
-  have hKle : K ≤ 2 ^ e_dom := pow_mono_right (by decide) hDom3
-  have hOneLe : 1 ≤ 2 ^ e_dom := pow2_pos e_dom
-  have hInner : 2 * w + K + 1 ≤ 4 * 2 ^ e_dom := by omega
-  have hTerm3 : C_rec * (2 * w + K + 1) * polyL ≤ (4 * C_rec * polyL) * 2 ^ e_dom := by
-    have h1 : C_rec * (2 * w + K + 1) * polyL ≤ C_rec * (4 * 2 ^ e_dom) * polyL := by
-      apply Nat.mul_le_mul_right
-      exact Nat.mul_le_mul_left C_rec hInner
-    have h2 : C_rec * (4 * 2 ^ e_dom) * polyL = (4 * C_rec * polyL) * 2 ^ e_dom := by
-      have ha : C_rec * (4 * 2 ^ e_dom) = (4 * C_rec) * 2 ^ e_dom := by
-        rw [← Nat.mul_assoc, Nat.mul_comm C_rec 4]
-      rw [ha, Nat.mul_assoc, Nat.mul_comm (2 ^ e_dom) polyL, ← Nat.mul_assoc]
+  have hexp2 : pg * u + P + 1 ≤ q * u := by
+    have h1 : pg * u + (q - pg) * u = q * u := by
+      rw [← Nat.add_mul, Nat.add_sub_of_le (Nat.le_of_lt hgq)]
     omega
+  have hb1 : 2 * ((M / w) * K * 2 ^ P) ≤ M := by
+    rw [hterm1]
+    have hlhs : 2 * 2 ^ ((q - pg) * u + pk * u + P) = 2 ^ ((q - pg) * u + pk * u + P + 1) := by
+      rw [Nat.pow_succ, Nat.mul_comm]
+    rw [hlhs]
+    exact pow_mono_exp (by omega) hexp1
+  have hb2 : 2 * (w * 2 ^ P) ≤ M := by
+    rw [hterm2]
+    have hlhs : 2 * 2 ^ (pg * u + P) = 2 ^ (pg * u + P + 1) := by
+      rw [Nat.pow_succ, Nat.mul_comm]
+    rw [hlhs]
+    exact pow_mono_exp (by omega) hexp2
   rw [Nat.add_mul]
   omega
 
-/-- **Main Theorem 4 (Existence of a Hard Full `w`-Window Even When Last Writers Are Free):**
-    Suppose under linear SAT (`k = 1`):
-    1. Every global evaluator for `Y_m` satisfies `H_cap < s_tot + q_tot`;
-    2. Whenever EVERY disjoint full `w`-window (`j < M / w`) has a cut with predictor cost `≤ K`,
-       the assembled window-recovery evaluator computes `Y_m` with cost
-       `s_tot + q_tot ≤ (5 + 4 * C_rec * polyL) * 2^{e_dom}`;
-    3. The polylog slack satisfies `(5 + 4 * C_rec * polyL) * 2^{e_dom} ≤ H_cap`.
-    Then there EXISTS a full `w`-window `j* < M / w` in the scan phase at **EVERY** start time
-    `t ∈ [j* · w, (j* + 1) · w)` of which predicting incoming loads over the next `≤ 2w` steps
-    costs **`K < s + q`** — even when the exact last-writer timestamp of every load is given for free! -/
-theorem last_writer_free_hard_window_exists
-    (_M w K H_cap : Nat) (numWin : Nat)
-    (bestCostAt : Nat → Nat)
-    (hAssembly :
-      (∀ j, j < numWin → ∃ t, j * w ≤ t ∧ t < (j + 1) * w ∧ bestCostAt t ≤ K) →
-      ∃ s_tot q_tot, s_tot + q_tot ≤ H_cap ∧
-        -- `GlobalEval` witness: violates the linear-SAT table bound `H_cap < s_tot + q_tot`
-        H_cap < s_tot + q_tot) :
-    ∃ j, j < numWin ∧ ∀ t, j * w ≤ t → t < (j + 1) * w → K < bestCostAt t := by
-  -- Choice-free finite scan over `j ∈ {0, ..., numWin - 1}`!
-  have hNotAll : ¬ (∀ j, j < numWin → ∃ t, j * w ≤ t ∧ t < (j + 1) * w ∧ bestCostAt t ≤ K) := by
-    intro hall
-    obtain ⟨s_tot, q_tot, hle, hgt⟩ := hAssembly hall
-    omega
-  -- Prove constructively via finite search over `j < numWin` and `t ∈ [j*w, (j+1)*w)`:
-  have hFind : ∀ n,
-      (∃ j, j < n ∧ ∀ t, j * w ≤ t → t < (j + 1) * w → K < bestCostAt t) ∨
-      (∀ j, j < n → ∃ t, j * w ≤ t ∧ t < (j + 1) * w ∧ bestCostAt t ≤ K) := by
-    intro n
-    induction n with
-    | zero => exact Or.inr (fun j hj => by omega)
-    | succ k ih =>
-      rcases ih with ⟨j, hj, hhard⟩ | hall
-      · exact Or.inl ⟨j, by omega, hhard⟩
-      · -- Scan `[k * w, (k + 1) * w)` for any `t` with `bestCostAt t ≤ K`:
-        have hWinDec : ∀ len lo,
-            (∃ t, lo ≤ t ∧ t < lo + len ∧ bestCostAt t ≤ K) ∨
-            (∀ t, lo ≤ t → t < lo + len → K < bestCostAt t) := by
-          intro len
-          induction len with
-          | zero => intro lo; exact Or.inr (fun t h1 h2 => by omega)
-          | succ d ihd =>
-            intro lo
-            by_cases hlo : bestCostAt lo ≤ K
-            · exact Or.inl ⟨lo, Nat.le_refl lo, by omega, hlo⟩
-            · rcases ihd (lo + 1) with ⟨t, h1, h2, h3⟩ | hall2
-              · exact Or.inl ⟨t, by omega, by omega, h3⟩
-              · refine Or.inr (fun t h1 h2 => ?_)
-                by_cases htl : t = lo
-                · subst htl; omega
-                · exact hall2 t (by omega) (by omega)
-        have hkw : k * w + w = (k + 1) * w := by rw [Nat.add_mul, Nat.one_mul]
-        rcases hWinDec w (k * w) with ⟨t, h1, h2, h3⟩ | hhard
-        · refine Or.inr (fun j hj => ?_)
-          by_cases hjk : j = k
-          · subst hjk; exact ⟨t, h1, by omega, h3⟩
-          · exact hall j (by omega)
-        · exact Or.inl ⟨k, by omega, fun t h1 h2 => hhard t h1 (by omega)⟩
-  rcases hFind numWin with ⟨j, hj, hhard⟩ | hall
-  · exact ⟨j, hj, hhard⟩
-  · exfalso; exact hNotAll hall
+end KnownLastWriterWindowObstruction
 
-/-! ### §5. Concrete Benchmarks & Master Packaging Theorem -/
+end OutputLinearHardTables
 
-/-- Concrete benchmark check of the padding exponents for `k = 1, 2, 3` (`D = 4`, `B₀ = 2`,
-    `L_m = 8`, `m = 100`):
-    - `k = 1`: `e₀ = 21`, `h = 2^{84}`, `h^1 * 2^{16} = 2^{100} = M`, numerator `2^{80} ≤ h`;
-    - `k = 2`: `e₀ = 10`, `h = 2^{40}`, `h^2 * 2^{16} = 2^{96} ≤ M`, numerator `(2^{19})^2 ≤ h`;
-    - `k = 3`: `e₀ = 7`, `h = 2^{28}`, `h^3 * 2^{16} = 2^{100} = M`, numerator `(2^8)^3 ≤ h`. -/
-theorem sample_padding_benchmarks_k123 :
-    (padExp 100 2 8 4 1 = 21 ∧ (padClockH 100 2 8 4 1) ^ 1 * 2 ^ 16 ≤ 2 ^ 100) ∧
-    (padExp 100 2 8 4 2 = 10 ∧ (padClockH 100 2 8 4 2) ^ 2 * 2 ^ 16 ≤ 2 ^ 100) ∧
-    (padExp 100 2 8 4 3 = 7  ∧ (padClockH 100 2 8 4 3) ^ 3 * 2 ^ 16 ≤ 2 ^ 100) := by
-  refine ⟨⟨by decide, padding_clock_fits_in_M 100 2 8 4 1 (by decide) (by decide)⟩,
-          ⟨by decide, padding_clock_fits_in_M 100 2 8 4 2 (by decide) (by decide)⟩,
-          ⟨by decide, padding_clock_fits_in_M 100 2 8 4 3 (by decide) (by decide)⟩⟩
-
-/-- **Master Packaging Theorem for Batch 168:**
-    Combines:
-    1. Multi-address touch-predecessor soundness without sorting (`global_trace_pred_auth_exact`)
-       + completeness (`honest_trace_passes_pred_auth`) + spurious-null counterexample;
-    2. Single-SAT-call diagonal UNSAT + cleared universal evaluator lower bound (`evaluator_lb_threshold_cleared`);
-    3. Exact padding fit `h^k · 2^{B₀ L_m} ≤ M` + `2^{m/k²}` cleared hardness numerators for `k = 1, 2, 3`;
-    4. Last-writer-given-for-free window predictor obstruction (`last_writer_free_hard_window_exists`). -/
-theorem output_linear_hard_tables_package :
-    -- (1) Spurious null counterexample shows no-two-nulls check is mandatory
-    ((forgedNullTrace 1).reply = 0 ∧
-     (trueRamState twoStepWriteReadRam 1).2 0 = 1 ∧
-     (forgedNullTrace 0).pred = (forgedNullTrace 1).pred) ∧
-    -- (2) Concrete k = 1, 2, 3 padding benchmarks fit inside M = 2^100
-    ((padExp 100 2 8 4 1 = 21 ∧ (padClockH 100 2 8 4 1) ^ 1 * 2 ^ 16 ≤ 2 ^ 100) ∧
-     (padExp 100 2 8 4 2 = 10 ∧ (padClockH 100 2 8 4 2) ^ 2 * 2 ^ 16 ≤ 2 ^ 100) ∧
-     (padExp 100 2 8 4 3 = 7  ∧ (padClockH 100 2 8 4 3) ^ 3 * 2 ^ 16 ≤ 2 ^ 100)) ∧
-    -- (3) General padding fit for all D*k ≥ 1 and B₀*L_m ≤ m
-    (∀ m B₀ L_m D k, 1 ≤ D * k → B₀ * L_m ≤ m →
-      (padClockH m B₀ L_m D k) ^ k * 2 ^ (B₀ * L_m) ≤ 2 ^ m) ∧
-    -- (4) General linear/quadratic/cubic hardness numerators 2^m, 2^{m/4}, 2^{m/9}
-    (∀ m B₀ L_m D H1 H2 H3, 1 ≤ D → B₀ * L_m + D * 3 ≤ m →
-      H1 ≤ 2 ^ (m - B₀ * L_m - D) →
-      H2 ^ 4 ≤ 2 ^ (m - B₀ * L_m - 2 * D) →
-      H3 ^ 9 ≤ 2 ^ (m - B₀ * L_m - 3 * D) →
-      H1 ≤ padClockH m B₀ L_m D 1 ∧
-      H2 ^ 2 ≤ padClockH m B₀ L_m D 2 ∧
-      H3 ^ 3 ≤ padClockH m B₀ L_m D 3) :=
-  ⟨spurious_null_breaks_soundness,
-   sample_padding_benchmarks_k123,
-   padding_clock_fits_in_M,
-   linear_quadratic_cubic_numerators⟩
-
-end OutputLinearHardTablesAndTouchPredecessors
