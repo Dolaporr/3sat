@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #67 (ZERO-STRAWMAN `H12` / `Chain 118`: Allender–Koucký `JACM 2010` Self-Reducibility Amplification on `SIZE(O(n log⁴ n))` — Link `X` Falsified by Exact `log n` / `e · ln n` Depth Floor & `2.81 b` Non-Associativity! → GRAND MILESTONE CYCLE #68 `120` Chains + `40/40` Pure Lean 4 Theorems Queued!)
+
+Completed **Cycle #67** (`H12` / `Chain 118`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain118_h12_allender_koucky_falsification.py`](audits/domino_chain118_h12_allender_koucky_falsification.py) — PASS; [H12 Attack #118](notes/domino-attack-118-h12-allender-koucky-falsification.md)):
+1. **Full Hypothesis `H12` (Zero-Strawman!):** `X` (`r`-round Allender–Koucký 2010 block amplification shrinks `SIZE(O(n log⁴ n))` below `o(n)` or into `O(1)`-depth `TC^0`) → `Y` (`Li–Yang 3.1 n` + `IPS97`, 100% TRUE!) → `Z` (contradiction).
+2. **#1 Weakest Link Falsified (`X` KILLED!):**
+   - **Exact Depth Invariance / `e · ln n` Floor:** `NC^1` base depth `D(b) = log₂ b` stays **100% invariant** (`r · (log₂ n / r) = log₂ n`), and RAM base depth `D(b) = b` hits **`min_r(r · n^{1/r}) = 2.7183 · ln n ≥ e · ln n`** (`r* = 11..89` across `2^{16}..2^{128}` — NEVER `O(1)` `TC^0`!).
+   - **Size Floor & `3-SAT` Non-Associativity:** Even on associative `S_5` (`S(b) = 4 b log⁴ b`), `S_r(n)/n ≥ 8.00 ≥ 4.0` (never `o(n)`, and `S_5` already has an unconditional `O(n)` `B_2` circuit); meanwhile random `3-CNF` `b`-clause blocks (`n = 512, m = 4n`) share **`2.18 b – 2.81 b = Θ(b)`** boundary variables!
+3. **Next Grand Milestone Cycle (Cycle #68 — `120` Chains + `40/40` Frontier Pure Lean 4 Theorems!):** **`H13` (`Chain 119`)** — `Decision-to-Search` `3-SAT` Witness Entropy & `Valiant–Vazirani` Bridge + **`Core-H2` (`Chain 120`)** — Pure Lean 4.19.0 core kernel verification of `h4_godelian_unrolling_fixed_point_impossibility` & `h10_krw_mux_tree_exact_gate_count` (**`40/40` frontier theorems!**)!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #66 (ZERO-STRAWMAN `H11` / `Chain 117`: Adaptive RAM-to-Multitape-TM Compression → `PPST (1983)` & Williams `STOC 2025` — Link `X` Falsified by Exact `Θ(T² / k)` 1D Head-Travel Floor! → Zero-Strawman `H12` Allender–Koucký Self-Reducibility Amplification Queued for Cycle #67!)
 
 Completed **Cycle #66** (`H11` / `Chain 117`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain117_h11_ram_to_tm_ppst_falsification.py`](audits/domino_chain117_h11_ram_to_tm_ppst_falsification.py) — PASS; [H11 Attack #117](notes/domino-attack-117-h11-ram-to-tm-ppst-falsification.md)):
