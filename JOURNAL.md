@@ -1,5 +1,14 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #59 (ZERO-STRAWMAN `H4` / `Chain 109`: Extended Frege `EF` Automatability, Cook–Reckhow Reflection, & Propositional Gödel Diagonalization — Falsified at BOTH Joints! → Zero-Strawman `H5` Cell-Probe / Dynamic Data-Structure `ω(n)` Bridge Queued for Cycle #60!)
+
+Completed **Cycle #59** (`H4` / `Chain 109`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain109_h4_ef_automatability_and_godel_falsification.py`](audits/domino_chain109_h4_ef_automatability_and_godel_falsification.py) — PASS; [H4 Attack #109](notes/domino-attack-109-h4-ef-automatability-and-godel-falsification.md)):
+1. **Full Hypothesis `H4` (Zero-Strawman!):** `X` (`3-SAT ∈ O(n)` + Cook–Reckhow reflection ⇒ `EF` / bespoke `P_M` is `O(n log^4 n)`-p-bounded & automatable) → `Y` (propositional Gödel `φ_diag` / Pudlák `Con_P(m)` / Pich–Santhanam / Atserias–Müller forces refutation size `> n log^5 n`) → `Z` (contradiction).
+2. **Falsified at BOTH Joints:**
+   - **Link `X` (for `EF`):** FALSE without `PV_1 ⊢ Sound(M_{3SAT})` — `3-SAT ∈ O(n)` only guarantees bespoke `P_M` is `O(n)`-p-bounded!
+   - **Patched Link `Y` (even for `P_M`!):** KILLED by the exact **Gödelian Unrolling Fixed-Point Barrier** (`|φ_diag(T_target)| = Ω(T_target log³ T_target) > T_target` ⇒ `M(φ_diag)` overshoots `T_target` by **`2^{11.0}×` to `2^{22.0}×`** across `2^{10}..2^{128}`, ZERO paradox; Kleene-Quine verified for `T_target = 64..1024`; compressing `T_target` steps to `o(T_target)` is literally Wall A!), PLUS Pudlák's `Con_P(m)` lower bound is strictly sublinear (`LB / |Con_P| = 2^{-20}..2^{-35}`!) and Atserias–Müller/KP98 require `P ≠ NP`/`RSA`!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #60 — `H5` / `Chain 110`!):** Unconditional `Ω(n log n)` / `Ω(n · α(n))` Cell-Probe & Dynamic Data-Structure Lower Bounds Forced Onto `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #58 (ZERO-STRAWMAN `H3` / `Chain 108`: Scaled Santhanam 2007 `MA/1` & Trevisan–Vadhan `PSPACE`-Complete Checkable Polynomials — Link `Y` Falsified by Merlin Proof-Length Inversion! → Zero-Strawman `H4` Extended Frege `EF` Automatability & Reflection Queued for Cycle #59!)
 
 Completed **Cycle #58** (`H3` / `Chain 108`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain108_h3_santhanam_ma1_falsification.py`](audits/domino_chain108_h3_santhanam_ma1_falsification.py) — PASS; [H3 Attack #108](notes/domino-attack-108-h3-santhanam-ma1-falsification.md)):
