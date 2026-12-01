@@ -35,6 +35,11 @@
   6. `mc21_gip_exact_linear_circuit_size` (Cycle #27/#28, MC-21):
      Explicit constructive fan-in-2 Boolean circuit computing `k`-party Generalized Inner Product
      `GIP_{n,k}` (maximal BNS `NOF_k = Omega(n / 4^k)`) in EXACTLY `n * k - 1` gates.
+
+  7. `mc30_parity_exact_linear_circuit_size` & `mc30_bent_exact_linear_circuit_size` (Cycle #32/#34, MC-30):
+     Explicit constructive fan-in-2 Boolean circuits computing `Parity_n` (global max sensitivity `s = n`
+     & influence `I = n`) in EXACTLY `n - 1` gates and `Bent_{2k}` (exact global Cauchy-Schwarz max
+     `L_1` spectral norm `2^k`) in EXACTLY `2 * k - 1` gates!
 -/
 
 namespace DominoMinCutObstructions
@@ -917,5 +922,72 @@ theorem mc21_gip_exact_linear_circuit_size (nPred kPred : Nat) :
               rw [← Nat.add_assoc, Nat.add_sub_cancel]
         _ = (n' + 1) * (kPred + 1) + 1 * (kPred + 1) - 1 := by rw [Nat.one_mul]
         _ = (n' + 1 + 1) * (kPred + 1) - 1 := by rw [← Nat.add_mul]
+
+-- ============================================================================
+-- Section 6: MC-30 — Exact Linear Fan-In-2 Circuits for Parity_n & Bent_{2k}
+-- ============================================================================
+
+def paritySpec (X : Nat → Bool) : Nat → Bool
+  | 0 => X 0
+  | n' + 1 => xor (paritySpec X n') (X (n' + 1))
+
+def parityCirc : Nat → FanIn2Circ Nat
+  | 0 => .input 0
+  | n' + 1 => .gateXor (parityCirc n') (.input (n' + 1))
+
+/--
+  **MC-30 Kernel-Verified Theorem (`mc30_parity_exact_linear_circuit_size`):**
+  For EVERY `n = nPred + 1 ≥ 1`, `parityCirc nPred` computes `Parity_n` (which achieves global
+  maximum sensitivity `s = n`, influence `I = n`, degree `n`, & noise sensitivity `→ 1/2`)
+  using EXACTLY `nPred = n - 1` fan-in-2 gates!
+-/
+theorem mc30_parity_exact_linear_circuit_size (nPred : Nat) :
+    (∀ X : Nat → Bool, evalFanIn2 X (parityCirc nPred) = paritySpec X nPred) ∧
+    fanIn2Gates (parityCirc nPred) = nPred := by
+  constructor
+  · intro X
+    induction nPred with
+    | zero => rfl
+    | succ n' ih => simp [parityCirc, paritySpec, evalFanIn2, ih]
+  · induction nPred with
+    | zero => rfl
+    | succ n' ih =>
+        simp only [parityCirc, fanIn2Gates, ih]
+        rw [Nat.add_zero, Nat.add_comm]
+
+def bentSpec (X : Nat → Bool) : Nat → Bool
+  | 0 => X 0 && X 1
+  | k' + 1 => xor (bentSpec X k') (X (2 * (k' + 1)) && X (2 * (k' + 1) + 1))
+
+def bentCirc : Nat → FanIn2Circ Nat
+  | 0 => .gateAnd (.input 0) (.input 1)
+  | k' + 1 => .gateXor (bentCirc k') (.gateAnd (.input (2 * (k' + 1))) (.input (2 * (k' + 1) + 1)))
+
+/--
+  **MC-30 Kernel-Verified Theorem (`mc30_bent_exact_linear_circuit_size`):**
+  For EVERY `k = kPred + 1 ≥ 1` (`n = 2 * k` inputs), `bentCirc kPred` computes the bent function
+  `Bent_{2k}(X) = (X_0 ∧ X_1) ⊕ ... ⊕ (X_{2k-2} ∧ X_{2k-1})` (which achieves the exact global
+  Cauchy-Schwarz maximum `L_1` spectral norm `2^k` across ALL `2^{2^{2k}}` Boolean functions!)
+  using EXACTLY `2 * k - 1 = 2 * kPred + 1` fan-in-2 gates!
+-/
+theorem mc30_bent_exact_linear_circuit_size (kPred : Nat) :
+    (∀ X : Nat → Bool, evalFanIn2 X (bentCirc kPred) = bentSpec X kPred) ∧
+    fanIn2Gates (bentCirc kPred) = 2 * kPred + 1 := by
+  constructor
+  · intro X
+    induction kPred with
+    | zero => rfl
+    | succ k' ih => simp [bentCirc, bentSpec, evalFanIn2, ih]
+  · induction kPred with
+    | zero => rfl
+    | succ k' ih =>
+        simp only [bentCirc, fanIn2Gates, ih]
+        calc 1 + (2 * k' + 1) + (1 + 0 + 0)
+            = 1 + (2 * k' + 1) + 1 := by rw [Nat.add_zero, Nat.add_zero]
+          _ = (2 * k' + 1) + 2 := by
+                rw [Nat.add_comm 1 (2 * k' + 1), Nat.add_assoc]
+          _ = 2 * k' + 2 + 1 := by
+                rw [Nat.add_assoc, Nat.add_comm 1 2, ← Nat.add_assoc]
+          _ = 2 * (k' + 1) + 1 := by rw [Nat.mul_succ]
 
 end DominoMinCutObstructions
