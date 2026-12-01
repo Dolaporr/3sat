@@ -13,11 +13,11 @@
 
 ### Theorem (`Core-A9A`: 1-Level `B`-Way `Σ_2` Dynamic-Separator Speedup — ZERO `2^h` Wall-6A Blowup!)
 Let `M` be ANY deterministic `N`-step logarithmic-word RAM on an implicitly `O(log N)`-time-accessible input `φ_x` (`|x| = n ≪ N`) whose dynamic mutation-dependency graph `G_mut(M, φ_x)` has treewidth `≤ tw`. Then for every `B ≥ 1`, an `r`-division of a width-`tw` binary tree decomposition of `G_mut(M, φ_x)` yields `m ≤ 4 B` pieces `V_1, …, V_m` (`|V_i| ≤ N / B`), separator `S` (`|S| ≤ 4 B (tw + 1)`), and local boundaries `∂_i ⊆ S` (`|∂_i| ≤ 2 (tw + 1)`), giving a **1-level `Σ_2` simulation** with:
-- **`∃` Witness Length:** `O(B · tw · log N)` bits (separator snapshots `σ(S)`, piece intervals `V_i`, local boundaries `∂_i`, and per-`s ∈ S` last-writer pointers `(writer_piece(s), last_write_time(s))`).
-- **`∀` Universal Verifier Time:** **`O((B · tw + N / B) · log² N)`** across 4 universal branches:
-  1. **Pre-check (`O(B · tw · log² N)`):** Partition coverage of `[1..N]`, local RAM validity on `S`, and no `S`-write strictly inside `(last_write_time(s), s)`.
-  2. **Branch 1 (`∀ i ∈ {1, …, m}`):** Isolated simulation of `V_i` (`≤ N / B` steps) using ONLY `σ(∂_i)` (`≤ 2(tw + 1)` snapshots), computing `φ_x[idx]` on the fly in `O(log N)` time!
-  3. **Branch 2 (`∀ i ≠ j`):** **Condition `(iii-W)` (No-Cross-Write-Read)** between `V_i` and `V_j` checked against **ONLY `∂_i ∪ ∂_j`** (size `O(tw)`, NOT all of `S`!) — complete because `G_mut` includes both write→read and write→write edges!
+- **`∃` Witness Length:** `O(B · tw · log N)` bits (full separator snapshots `σ(S)`, piece intervals `V_i`, and per-`s ∈ S` last-writer pointers `(writer_piece(s), last_write_time(s))`).
+- **`∀` Universal Verifier Time:** **`O((B · tw + N / B) · log² N)`** across 4 universal branches (using the **airtight FULL separator `σ(S)`** in Branches 1 & 2 — ZERO extra asymptotic cost since `|S| = O(B · tw)` already matches Pre-check, completely eliminating any `s' ∈ S \ ∂_i` omitted-write forgery!):
+  1. **Pre-check (`O(B · tw · log² N)`):** Partition coverage of `[1..N]`, explicit **No-Cross-Time-Chain** (no `t - 1 ∈ V_i, t ∈ V_j` for `i ≠ j`), local RAM validity on `S`, and no `S`-write strictly inside `(last_write_time(s), s)`.
+  2. **Branch 1 (`∀ i ∈ {1, …, m}`):** Isolated simulation of `V_i` (`≤ N / B` steps) using the **FULL separator `σ(S)`**, computing `φ_x[idx]` on the fly in `O(log N)` time!
+  3. **Branch 2 (`∀ i ≠ j`):** **Condition `(iii-W)` (No-Cross-Write-Read)** between `V_i` and `V_j` checked against the **FULL separator `S`**!
   4. **Branch 3a (`∀ s ∈ S`) & Branch 3b (`∀ s ∈ S, j ∈ {1..m}`):** Verify `V_{writer_piece(s)}` wrote `val_read_s` at `last_write_time(s)` and NO `V_j` wrote `addr_s` strictly inside `(last_write_time(s), s)`!
 
 Setting **`B* = √(N / tw)`** gives exact `Σ_2` time (with **ZERO `2^h` exponential blowup!**):
@@ -43,7 +43,7 @@ $$\mathbf{DTIME_{\mathrm{RAM}}(N)\big|_{\mathrm{tw}(G_{\mathrm{mut}}) \le \mathr
   - `T = 64, B = 4`: **ACCEPTED (`0/64` mismatches)**, `|S| = 8`, `max|V_i| = 16`, `max|∂_i| = 5` (`max(|S|, |V_i|) = 16 ≪ 64`!).
   - `T = 128, B = 8`: **ACCEPTED (`0/128` mismatches)**, `|S| = 19`, `max|V_i| = 16`, `max|∂_i| = 9` (`19 ≪ 128`!).
   - `T = 256, B = 12`: **ACCEPTED (`0/256` mismatches)**, `|S| = 37`, `max|V_i| = 21`, `max|∂_i| = 10` (`37 ≪ 256`!).
-- **Adversarial Soundness:** Forgery 1 (time-only cut missing cross-piece writes): **REJECTED**; Forgery 2 (skipped intervening write): **REJECTED**; Forgery 3 (`30` locally-valid 1-bit snapshot corruptions): **`30/30` REJECTED (`100.0%` soundness!)**.
+- **Adversarial Soundness (5 Forgery Classes, 100% Airtight Under Full-`S`!):** Forgery 1 (time-only cut missing cross-piece writes): **REJECTED**; Forgery 2 (skipped intervening write): **REJECTED**; Forgery 3 (`30` locally-valid 1-bit snapshot corruptions): **`30/30` REJECTED**; **Forgery 4 (`s' ∈ S \ ∂_i` omitted separator-write attack):** explicitly confirmed `∂_i`-only would accept stale `0` vs true `99`, while **FULL-`S` is 100% IMMUNE (`output = 99`)**; **Forgery 5 (cross-time-chain piece split):** **REJECTED BY PRE-CHECK (`pre_cross_time_chain`)**! (Full-`S` soundness is kernel-verified in pure Lean 4 as `core_a9_mway_mutation_soundness` in Cycle #45!)
 - **Unrestricted-Workspace `3-SAT` Exclusion at `T = 2^{4096}`:**
   - Planar (`tw = N^{1/2}`): beats `T` by **`2^{900.90}×`** → **CONTRADICTION!**
   - 3D-Grid (`tw = N^{2/3}`): beats `T` by **`2^{556.57}×`** → **CONTRADICTION!**

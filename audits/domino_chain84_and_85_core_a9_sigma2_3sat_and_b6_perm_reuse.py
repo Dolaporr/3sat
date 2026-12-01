@@ -210,26 +210,40 @@ def simulate_piece_isolated(ram, reg0, V_i, partial_sigma):
     return True, tr
 
 
-def sigma2_verify_witness(ram, reg0, S, sigma_S, pieces, partials, writer_piece, last_write_time):
+def sigma2_verify_witness(ram, reg0, S, sigma_S, pieces, partials, writer_piece, last_write_time,
+                          use_full_S=True):
     """
     EXACT 1-Level B-Way Sigma_2 Universal Verifier (all 4 branches)!
+    With `use_full_S=True` (the airtight zero-cost fix!):
+      - Pre-check explicitly enforces No-Cross-Time-Chain (no t-1 in V_i and t in V_j for i != j).
+      - Branch 1 (forall i) simulates V_i using the FULL separator sigma_S (zero extra asymptotic cost!).
+      - Branch 2 (forall i != j) checks Condition (iii-W) against the FULL separator S!
     Returns (accepted, failure_reason, reconstructed_trace).
     """
     T = ram.T
     m = len(pieces)
 
-    # --- PRE-CHECK: Partition coverage & S local validity ---
+    # --- PRE-CHECK: Partition coverage, No-Cross-Time-Chain, & S local validity ---
     seen = set(S)
-    for V_i in pieces:
+    piece_of = {}
+    for idx, V_i in enumerate(pieces):
         if not seen.isdisjoint(V_i):
             return False, "overlap", {}
         seen |= V_i
+        for t in V_i:
+            piece_of[t] = idx
     if seen != set(range(1, T + 1)):
         return False, "coverage", {}
 
-    for i in range(m):
-        if not partials[i].issubset(S):
-            return False, "partial_not_in_S", {}
+    # Explicit No-Cross-Time-Chain check: no (t - 1 in V_i, t in V_j) with i != j!
+    for t in range(2, T + 1):
+        if (t - 1) in piece_of and t in piece_of and piece_of[t - 1] != piece_of[t]:
+            return False, "pre_cross_time_chain", {}
+
+    if not use_full_S:
+        for i in range(m):
+            if not partials[i].issubset(S):
+                return False, "partial_not_in_S", {}
 
     # Check S local instruction validity & time-chain inside S
     S_writes_by_addr = defaultdict(list)
@@ -260,31 +274,40 @@ def sigma2_verify_witness(ram, reg0, S, sigma_S, pieces, partials, writer_piece,
             if lwt < sw < s:
                 return False, "pre_intervening_S_write", {}
 
-    # --- BRANCH 1 (forall i in 1..m): Isolated piece simulation using ONLY partial_i ---
+    # --- BRANCH 1 (forall i in 1..m): Isolated piece simulation using FULL sigma_S! ---
     piece_traces = []
     for i in range(m):
-        p_sig = {s: sigma_S[s] for s in partials[i]}
-        # Also require time endpoints adjacent to V_i to be in partial_i
+        boundary_set = S if use_full_S else partials[i]
+        p_sig = {s: sigma_S[s] for s in boundary_set}
         for t in pieces[i]:
-            if t > 1 and (t - 1) not in pieces[i] and (t - 1) not in partials[i]:
+            if t > 1 and (t - 1) not in pieces[i] and (t - 1) not in boundary_set:
                 return False, "branch1_missing_time_boundary", {}
-            if t < T and (t + 1) not in pieces[i] and (t + 1) not in partials[i]:
+            if t < T and (t + 1) not in pieces[i] and (t + 1) not in boundary_set:
                 return False, "branch1_missing_time_boundary", {}
         ok, tr_i = simulate_piece_isolated(ram, reg0, pieces[i], p_sig)
         if not ok:
             return False, "branch1_piece_fail", {}
         piece_traces.append(tr_i)
 
-    # --- BRANCH 2 (forall i != j): Condition (iii-W) against ONLY partial_i U partial_j! ---
+    # --- BRANCH 2 (forall i != j): Condition (iii-W) against FULL S! ---
+    full_S_cuts = defaultdict(list)
+    for s in S:
+        full_S_cuts[sigma_S[s][2]].append(s)
+    for a in full_S_cuts:
+        full_S_cuts[a].sort()
+
     for i in range(m):
         for j in range(m):
             if i == j:
                 continue
-            cuts_ij = defaultdict(list)
-            for s in (partials[i] | partials[j]):
-                cuts_ij[sigma_S[s][2]].append(s)
-            for a in cuts_ij:
-                cuts_ij[a].sort()
+            if use_full_S:
+                cuts_ij = full_S_cuts
+            else:
+                cuts_ij = defaultdict(list)
+                for s in (partials[i] | partials[j]):
+                    cuts_ij[sigma_S[s][2]].append(s)
+                for a in cuts_ij:
+                    cuts_ij[a].sort()
 
             i_writes = defaultdict(list)
             for t, snap in piece_traces[i].items():
@@ -404,6 +427,54 @@ def run_core_a9_tests():
         ok3, _, _ = sigma2_verify_witness(ram, 19, S, sf, pieces, partials, wp, lwt)
         assert not ok3, f"Forgery 3 trial {trial} NOT rejected!"
     print(f"  [Forgery 3: 30 locally-valid 1-bit snapshot corruptions on S]: 30/30 REJECTED (100.0% soundness!)")
+
+    # Forgery 4 (EXPLICIT REFEREE TEST: s' in S \ partial_i attack!):
+    # Construct a tiny 3-step RAM where:
+    #   t=1 (in S): writes addr 0 <- 99 (so M[0] = 99)
+    #   t=2 (in S): time separator (does not touch addr 0)
+    #   t=3 (in V_0): reads addr 0 (true value = 99, stale M_init[0] = 0!)
+    # If a cheating prover omits s'=1 from partial_0 = {2}, then:
+    #   - partial_i-only verifier (`use_full_S=False`) ACCEPTS a FAKE trace where t=3 reads stale 0!
+    #   - full-S verifier (`use_full_S=True`) IMMEDIATELY sees s'=1 in S and reconstructs EXACT 99!
+    class MiniForgeRAM:
+        T = 3
+        M_init = {0: 0, 1: 0}
+        def step_op(self, t, reg):
+            if t == 1: return True, 0     # write addr 0
+            if t == 2: return False, 1    # read addr 1 (time sep)
+            return False, 0               # read addr 0!
+        def step_transition(self, t, reg, is_w, vr):
+            if t == 1: return 99, 1
+            if t == 2: return vr, 2
+            return vr, vr                 # outputs reg_next = val_read(addr 0)!
+        def run_true_trace(self, reg0=0):
+            mem = dict(self.M_init); reg = reg0; tr = {}
+            for t in (1, 2, 3):
+                iw, a = self.step_op(t, reg); vr = mem[a]
+                va, rn = self.step_transition(t, reg, iw, vr)
+                if iw: mem[a] = va
+                tr[t] = (reg, iw, a, vr, va, rn); reg = rn
+            return tr
+
+    mram = MiniForgeRAM()
+    mtr = mram.run_true_trace(0)
+    assert mtr[3][5] == 99  # True output at t=3 is 99!
+    S_m = {1, 2}
+    sig_m = {1: mtr[1], 2: mtr[2]}
+    pieces_m = [{3}]
+    partials_omitted = [{2}]  # Cheating prover OMITS s'=1 from partial_0!
+    wp_m = {1: 0, 2: 0}; lwt_m = {1: 0, 2: 0}
+
+    ok_bug, _, rec_bug = sigma2_verify_witness(mram, 0, S_m, sig_m, pieces_m, partials_omitted, wp_m, lwt_m, use_full_S=False)
+    assert ok_bug and rec_bug[3][5] == 0, "Expected partial-only verifier to exhibit the s' in S\\partial_i gap!"
+    ok_fix, _, rec_fix = sigma2_verify_witness(mram, 0, S_m, sig_m, pieces_m, partials_omitted, wp_m, lwt_m, use_full_S=True)
+    assert ok_fix and rec_fix[3][5] == 99 and rec_fix == mtr, "Full-S verifier MUST reconstruct exact true trace!"
+    print(f"  [Forgery 4 (Referee Catch: s' in S \\ partial_i)]: partial-only fooled (output=0 vs 99); FULL-S 100% IMMUNE (exact output=99)!")
+
+    # Forgery 5: Cross-time-chain partition (t=1 in V_0, t=2 in V_1 with S empty) caught by Pre-check!
+    ok_tc, r_tc, _ = sigma2_verify_witness(mram, 0, set(), {}, [{1}, {2, 3}], [set(), set()], {}, {}, use_full_S=True)
+    assert not ok_tc and r_tc == "pre_cross_time_chain"
+    print(f"  [Forgery 5: Cross-time-chain piece split]: REJECTED BY PRE-CHECK ({r_tc})!")
 
     # Asymptotic Unconditional Unrestricted-Workspace 3-SAT Threshold Check!
     # Exact algebra: N = T * (log T)^3, tau = sqrt(tw(N) * N) * (log N)^2,
