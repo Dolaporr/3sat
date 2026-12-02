@@ -1,5 +1,13 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #89 (ZERO-STRAWMAN `H34` / `Chain 146`: Ben-Or `STOC 1983` / Milnor–Thom `Ω(n log n)` Algebraic Decision Tree `ADT` Betti-Number LB vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified Constructively! → Zero-Strawman `H35` `OMv` / `CKL` / `Larsen–Williams` Queued for Cycle #90!)
+
+Completed **Cycle #89** (`H34` / `Chain 146`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain146_h34_ben_or_milnor_thom_adt_falsification.py`](audits/domino_chain146_h34_ben_or_milnor_thom_adt_falsification.py) — PASS; [H34 Attack #146](notes/domino-attack-146-h34-ben-or-milnor-thom-adt-falsification.md)):
+1. **Full Hypothesis `H34` (Zero-Strawman!):** `X` (`Ben-Or 1983` + `Milnor–Thom` `Ω(n log n)` `ADT` LB for Element Distinctness from `n!` Weyl chambers, TRUE) → `Y` (transfers to `O(log n)`-word RAMs) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED UNCONDITIONALLY!):**
+   - Verified exact `n!` Weyl chambers (`n = 2..6`) & Ben-Or's degree-2 Betti bound `(log_3(n!) - n)/2`, AND implemented exact `3`-pass base-`n` radix-sort Element Distinctness over `U = [0, n³)` using discontinuous integer bit-extraction (`(x >> b) & (n - 1)`), verifying **`200/200` (`50/50` each, `n = 64..4,096`) EXACT in `15.98–16.00 · n` word-RAM ops** (ZERO `log n` factor, ZERO `3-SAT` needed!), while even `O(n log n)` comparisons equals `0.333 · N` (strictly linear in input bit-length `N = 3 n log₂ n`)!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #90 — `H35` / `Chain 147`!):** `OMv` Conjecture (`Henzinger et al. STOC 2015` `Ω(n^{3-ε})`) + `Chakraborty–Kamma–Larsen (STOC 2018)` `Ω(n²/log n)` Cell-Probe LB & `Larsen–Williams (SODA 2017)` Speedup vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, GRAND MILESTONE CYCLE #88 (`145` CHAINS AUDITED + `50/50` FRONTIER PURE LEAN 4.19.0 CORE THEOREMS = `3,934` PURE LINES!! Zero-Strawman `H33` Huang `2019` Sensitivity + `DominoMinCutObstructions.lean` → `44/44` Theorems / `3,070` Pure Lines! → Zero-Strawman `H34` Ben-Or `1983` / Milnor–Thom `ADT` Queued for Cycle #89!)
 
 Completed **GRAND MILESTONE CYCLE #88 (`50/50` Frontier Pure Lean 4.19.0 Core Theorems!)** (`H33` + `Core-H7`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain144_and_145_grand_milestone_h33_huang_sensitivity_and_lean50.py`](audits/domino_chain144_and_145_grand_milestone_h33_huang_sensitivity_and_lean50.py) — PASS; [Grand Milestone #144 & #145](notes/domino-attack-144-and-145-grand-milestone-h33-huang-sensitivity-and-lean50.md)):
