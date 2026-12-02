@@ -4953,4 +4953,154 @@ theorem inv42a_store_only_bijection_completeness
       · have hyIn' : y ∈ claimed' := inv42aRemoveOnce_mem_of_ne hd y claimed hy hyhd
         exact List.Mem.tail hd (hIH y hyIn')
 
+/-!
+## 65. INV-44A Pairwise `∀ (b₁ < b₂)` Temporal Cross-Slab Data-Handoff Soundness (Cycle #144 — `71/72` in file = `77/78`!)
+-/
+
+/-- Exact memory value of cell `a` at slab boundary `k`, given initial RAM `init` and per-slab final writes `wFinal`. -/
+def inv44aTrueMem (init : Nat → Nat) (wFinal : Nat → Nat → Option Nat) : Nat → Nat → Nat
+  | 0, a => init a
+  | k + 1, a =>
+      match wFinal k a with
+      | some v => v
+      | none => inv44aTrueMem init wFinal k a
+
+/-- First-read oracle memory value of cell `a` at slab `k` from claimed handoff map `hIn`. -/
+def inv44aOracleMem (init : Nat → Nat) (hIn : Nat → Option (Nat × Nat)) (a : Nat) : Nat :=
+  match hIn a with
+  | some (_, val) => val
+  | none => init a
+
+/-- Helper: if no slab `< k` writes cell `a`, true memory at boundary `k` equals `init a`. -/
+theorem inv44aTrueMem_eq_init_of_none
+    (init : Nat → Nat) (wFinal : Nat → Nat → Option Nat) (k a : Nat)
+    (hNone : ∀ b, b < k → wFinal b a = none) :
+    inv44aTrueMem init wFinal k a = init a := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+      unfold inv44aTrueMem
+      rw [hNone k (Nat.lt_succ_self k)]
+      exact ih (fun b hb => hNone b (Nat.lt_succ_of_lt hb))
+
+/-- Helper: if slab `src < k` writes `val` to cell `a` and no slab `src < b < k` writes `a`, true memory at `k` equals `val`. -/
+theorem inv44aTrueMem_eq_of_last_write
+    (init : Nat → Nat) (wFinal : Nat → Nat → Option Nat) (k src a val : Nat)
+    (hLt : src < k)
+    (hWrite : wFinal src a = some val)
+    (hAfter : ∀ b, src < b → b < k → wFinal b a = none) :
+    inv44aTrueMem init wFinal k a = val := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+      unfold inv44aTrueMem
+      by_cases hEq : src = k
+      · subst hEq
+        rw [hWrite]
+      · have hSrcLt : src < k := by omega
+        rw [hAfter k hSrcLt (Nat.lt_succ_self k)]
+        exact ih hSrcLt (fun b h1 h2 => hAfter b h1 (Nat.lt_succ_of_lt h2))
+
+/--
+  **INV-44A Kernel-Verified Theorem (`inv44a_temporal_cross_slab_soundness` — `71/72` in file = `77/78`!):**
+  Under `INV-44A`'s pairwise `∀ (b₁ < k)` checks (bounds, omission/stale-source catch, and
+  phantom-source/value catch), the claimed first-read handoff oracle at slab `k` equals the EXACT
+  true memory value `inv44aTrueMem init wFinal k a` — with ZERO global dirty snapshot and ZERO `STORE` log!
+-/
+theorem inv44a_temporal_cross_slab_soundness
+    (init : Nat → Nat)
+    (wFinal : Nat → Nat → Option Nat)
+    (hIn : Nat → Option (Nat × Nat))
+    (k a : Nat)
+    (hBounds : ∀ src val, hIn a = some (src, val) → src < k)
+    (hCatch1 : ∀ b1 v1, b1 < k → wFinal b1 a = some v1 →
+      ∃ src val, hIn a = some (src, val) ∧ b1 ≤ src)
+    (hCatch2 : ∀ b1 val, b1 < k → hIn a = some (b1, val) → wFinal b1 a = some val) :
+    inv44aOracleMem init hIn a = inv44aTrueMem init wFinal k a := by
+  unfold inv44aOracleMem
+  cases hCase : hIn a with
+  | none =>
+      have hAllNone : ∀ b, b < k → wFinal b a = none := by
+        intro b hb
+        cases hWb : wFinal b a with
+        | none => rfl
+        | some v =>
+            rcases hCatch1 b v hb hWb with ⟨src, val, hSome, _⟩
+            rw [hCase] at hSome
+            cases hSome
+      exact (inv44aTrueMem_eq_init_of_none init wFinal k a hAllNone).symm
+  | some p =>
+      rcases p with ⟨src, val⟩
+      have hSrcLt : src < k := hBounds src val hCase
+      have hWrite : wFinal src a = some val := hCatch2 src val hSrcLt hCase
+      have hAfter : ∀ b, src < b → b < k → wFinal b a = none := by
+        intro b hgt hlt
+        cases hWb : wFinal b a with
+        | none => rfl
+        | some v =>
+            rcases hCatch1 b v hlt hWb with ⟨src', val', hSome, hLe⟩
+            rw [hCase] at hSome
+            cases hSome
+            omega
+      exact (inv44aTrueMem_eq_of_last_write init wFinal k src a val hSrcLt hWrite hAfter).symm
+
+/-!
+## 66. INV-46A Clean Zero-Garbage Bijective Reversible Word-RAM Involution (Cycle #144 — `72/72` in file = `78/78`!)
+-/
+
+/-- Bitwise XOR on infinite/arbitrary-width bit-words `Nat → Bool`. -/
+def inv46aXor (x y : Nat → Bool) : Nat → Bool :=
+  fun i => Bool.xor (x i) (y i)
+
+/-- Zero bit-word `0^w`. -/
+def inv46aZero : Nat → Bool :=
+  fun _ => false
+
+theorem inv46aXor_cancel (x y : Nat → Bool) :
+    inv46aXor (inv46aXor x y) y = x := by
+  funext i
+  unfold inv46aXor
+  cases x i <;> cases y i <;> rfl
+
+theorem inv46aXor_zero_left (y : Nat → Bool) :
+    inv46aXor inv46aZero y = y := by
+  funext i
+  unfold inv46aXor inv46aZero
+  cases y i <;> rfl
+
+/-- `INV-46A` forward bijective macro-step: `(a) SWAP(target, hist)` followed by `(b) target ^= F(old_target, env)`. -/
+def inv46aFwd {Env : Type} (F : (Nat → Bool) → Env → (Nat → Bool))
+    (s : (Nat → Bool) × (Nat → Bool) × Env) : (Nat → Bool) × (Nat → Bool) × Env :=
+  (inv46aXor s.2.1 (F s.1 s.2.2), s.1, s.2.2)
+
+/-- `INV-46A` backward bijective macro-step: `(b) target ^= F(hist, env)` followed by `(a) SWAP(target, hist)`. -/
+def inv46aBwd {Env : Type} (F : (Nat → Bool) → Env → (Nat → Bool))
+    (s : (Nat → Bool) × (Nat → Bool) × Env) : (Nat → Bool) × (Nat → Bool) × Env :=
+  (s.2.1, inv46aXor s.1 (F s.2.1 s.2.2), s.2.2)
+
+/--
+  **INV-46A Kernel-Verified Theorem (`inv46a_clean_reversible_involution_exact` — `72/72` in file = `78/78`!):**
+  For ANY arbitrary ALU/LOAD/STORE transition `F` (including arbitrary `rd == rs1`/`rs2` aliasing!):
+  (1) `inv46aBwd F` is the exact two-sided inverse of `inv46aFwd F` on EVERY state `(target, hist, env)` (`E_erase = 0`),
+  (2) Starting from clean history `inv46aZero`, `inv46aFwd F` computes `F target env` bit-exactly while
+      `inv46aBwd F` restores BOTH `target` and `inv46aZero` (`Garbage = 0`)!
+-/
+theorem inv46a_clean_reversible_involution_exact
+    {Env : Type}
+    (F : (Nat → Bool) → Env → (Nat → Bool))
+    (target hist : Nat → Bool) (env : Env) :
+    inv46aBwd F (inv46aFwd F (target, hist, env)) = (target, hist, env) ∧
+    inv46aFwd F (inv46aBwd F (target, hist, env)) = (target, hist, env) ∧
+    (inv46aFwd F (target, inv46aZero, env)).1 = F target env ∧
+    inv46aBwd F (inv46aFwd F (target, inv46aZero, env)) = (target, inv46aZero, env) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold inv46aBwd inv46aFwd
+    simp only [inv46aXor_cancel]
+  · unfold inv46aFwd inv46aBwd
+    simp only [inv46aXor_cancel]
+  · unfold inv46aFwd
+    exact inv46aXor_zero_left (F target env)
+  · unfold inv46aBwd inv46aFwd
+    simp only [inv46aXor_cancel]
+
 end DominoMinCutObstructions
