@@ -1,5 +1,13 @@
 # Research journal
 
+## 2 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #94 (ZERO-STRAWMAN `H39` / `Chain 152`: Dynamic Graph Connectivity `Pătraşcu–Demaine STOC 2004 / SICOMP 2006` `Ω(n log n)` Total Cell-Probe LB vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Duplication `H40` Lattice `Ajtai/Regev GapSVP → SIS/LWE` Queued for Cycle #95!)
+
+Completed **Cycle #94** (`H39` / `Chain 152`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain152_h39_dynamic_connectivity_patrascu_demaine_falsification.py`](audits/domino_chain152_h39_dynamic_connectivity_patrascu_demaine_falsification.py) — PASS; [H39 Attack #152](notes/domino-attack-152-h39-dynamic-connectivity-patrascu-demaine-falsification.md)):
+1. **Full Hypothesis `H39`:** `X` (`Pătraşcu–Demaine 2006` `Ω(n log n)` total dynamic connectivity cell-probe LB on `b × b` bit-reversal grid, TRUE) → `Y` (`3-SAT ∈ O(n)` breaks `Ω(n log n)` online (`Y1`) OR transfers to static `3-SAT` (`Y2`)) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 3 EXACT OBSTRUCTIONS!):**
+   - Verified `PD_LB = (1/4) b log₂(b!) = 0.250000 · N_bits` identically (strictly linear in bit-length AND free-oracle invariant!), static snapshots solve **`200/200` EXACT in `≤ 1.125 n` word-RAM ops** (while online `3-SAT` calls cost `5.3×–341.3×` ABOVE `n log n`), AND constructive offline Rollback-DSU solves **`90/90` FULL `Pătraşcu–Demaine` bit-reversal sequences EXACT in `≤ 3.57 n log₂ n` ops (`= O(N_bits)`)**!
+3. **Next Zero-Duplication Full Hypothesis (Cycle #95 — `H40` / `Chain 153`!):** Worst-Case-to-Average-Case Lattice Reduction (`Ajtai STOC 1996`, `Regev STOC 2005` `GapSVP → SIS/LWE`, & `Micciancio–Regev 2007`) vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 2 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #93 (ZERO-STRAWMAN `H38` / `Chain 151`: Locally Decodable Codes `Katz–Trevisan 2000`, `GKST 2002`, & `Kerenidis–de Wolf 2004` `2`-Query `LDC` `2^{Ω(n)}` Exponential Length LB vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H39` `Pătraşcu–Demaine` Dynamic Connectivity Queued for Cycle #94!)
 
 Completed **Cycle #93** (`H38` / `Chain 151`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain151_h38_ldc_2query_exponential_falsification.py`](audits/domino_chain151_h38_ldc_2query_exponential_falsification.py) — PASS; [H38 Attack #151](notes/domino-attack-151-h38-ldc-2query-exponential-falsification.md)):
