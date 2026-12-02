@@ -1,5 +1,13 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #91 (ZERO-STRAWMAN `H36` / `Chain 148`: Information Complexity & Direct-Sum `BJKS JCSS 2004` + `Braverman–Rao STOC 2011` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → GRAND MILESTONE CYCLE #92 `150` CHAINS + `52/52` LEAN > `4,000` PURE LINES Queued!)
+
+Completed **Cycle #91** (`H36` / `Chain 148`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain148_h36_information_complexity_direct_sum_falsification.py`](audits/domino_chain148_h36_information_complexity_direct_sum_falsification.py) — PASS; [H36 Attack #148](notes/domino-attack-148-h36-information-complexity-direct-sum-falsification.md)):
+1. **Full Hypothesis `H36` (Zero-Strawman!):** `X` (`BJKS 2004` `IC(DISJ_n) = Ω(n)` & `Braverman–Rao 2011` `R(DISJ_n^k) = Ω(k n)`, TRUE) → `Y` (scales to `ω(N)` RAM/circuit lower bound on `3-SAT`) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 3 EXACT OBSTRUCTIONS!):**
+   - Verified `BJKS` `h² = 1 - 1/√2 = 0.2929`; independent `DISJ_n^k` has input bit-length `N = 2 k n` (so `Ω(k n) = Ω(N)`!) and computes **`200/200` EXACT in `N - k < N` `B_2` gates & `0.094 N` word-RAM ops**; AND even packing `k = n` overlapping cyclic-shift `DISJ_n` instances onto the SAME `2 n`-bit input hits the universal `2`-party cut ceiling **`≤ 0.500 N` bits** (`75/75` exact)!
+3. **Next Grand Milestone Cycle (GRAND MILESTONE CYCLE #92 — `150` CHAINS + `52/52` FRONTIER PURE LEAN 4 THEOREMS > `4,000` PURE LINES!):** **`H37` (`Chain 149`)** — `WalkSAT` / `Schöning (1999)` / `PPSZ (2005)` / `DPLL` `2^{Ω(n)}` Local-Search LBs on `3-XOR` vs `3-SAT ∈ DTIME_RAM(O(n))` + **`Core-H8` (`Chain 150`)** — Pure Lean 4.19.0 core kernel verification of `h33_parity_exact_max_sensitivity` & `h36_disj_k_strict_linear_b2_size` (**`52/52` Frontier Theorems > `4,000` Pure Lines!!**)!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #90 (ZERO-STRAWMAN `H35` / `Chain 147`: `OMv` Conjecture `Henzinger et al. STOC 2015` + `CKL STOC 2018` `Ω(n²/log n)` Cell-Probe LB & `Larsen–Williams SODA 2017` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H36` Information Complexity / Direct-Sum Queued for Cycle #91!)
 
 Completed **Cycle #90** (`H35` / `Chain 147`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain147_h35_omv_ckl_larsen_williams_falsification.py`](audits/domino_chain147_h35_omv_ckl_larsen_williams_falsification.py) — PASS; [H35 Attack #147](notes/domino-attack-147-h35-omv-ckl-larsen-williams-falsification.md)):
