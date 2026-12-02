@@ -4813,4 +4813,144 @@ theorem inv36a_gf2w_frobenius_hamming_degree_law
       rw [Nat.add_mul, Nat.one_mul]
       omega
 
+/-!
+## Section 63: `INV-39A` Exact `2`-Adic `ℤ/2^w ℤ` Ring-Ideal Invariance (EVEN WITH FULL `INT_MUL`!)
+(`Chain 204` / `Core-INV11` — `69/70` in `DominoMinCutObstructions.lean` = `75/76` FRONTIER!)
+
+Machine-checks the exact algebraic core of `INV-39A` & `INV-40A`:
+  - For ANY modulus `M = 2 ^ k` (in fact ANY `M : Nat`) and ANY pairs `(a, a'), (b, b')` agreeing
+    modulo `M` (`a % M = a' % M ∧ b % M = b' % M`), ALL three modular ring + shift operations —
+    `ADD` (`a + b`), **FULL `w`-BIT `INT_MUL` (`a * b`)**, and `SHL` (`a * 2 ^ sh`) — agree
+    IDENTICALLY modulo `M`!
+  - Proves ZERO downward bit-flow from upper bits `≥ k` to lower bits `< k` EVEN WITH FULL `INT_MUL`!
+-/
+
+/--
+  **INV-39A Kernel-Verified Theorem (`inv39a_2adic_z2w_ring_ideal_invariance` — `75/76`!):**
+  Whenever `a % M = a' % M` and `b % M = b' % M`, we unconditionally have:
+    1. `(a + b) % M = (a' + b') % M`;
+    2. `(a * b) % M = (a' * b') % M` (FULL `w`-bit `INT_MUL` `2`-adic invariance!); AND
+    3. `(a * 2 ^ sh) % M = (a' * 2 ^ sh) % M` (left-shift `2`-adic invariance!).
+-/
+theorem inv39a_2adic_z2w_ring_ideal_invariance
+    (a b a' b' M sh : Nat)
+    (ha : a % M = a' % M)
+    (hb : b % M = b' % M) :
+    (a + b) % M = (a' + b') % M ∧
+    (a * b) % M = (a' * b') % M ∧
+    (a * 2 ^ sh) % M = (a' * 2 ^ sh) % M := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Nat.add_mod, ha, hb, ← Nat.add_mod]
+  · rw [Nat.mul_mod, ha, hb, ← Nat.mul_mod]
+  · rw [Nat.mul_mod, ha, ← Nat.mul_mod]
+
+/-!
+## Section 64: `INV-42A` `STORE`-Only Bijection Completeness (ZERO Omitted & ZERO Phantom `STORE`s!)
+(`Chain 208` / `Core-INV11` — ICONIC `70/70` in `DominoMinCutObstructions.lean` = `76/76` FRONTIER!)
+
+Machine-checks the exact finite-set pigeonhole bijection guaranteeing `INV-42A`'s `STORE`-only
+witness completeness:
+  - Given the duplicate-free list `executed : List Nat` of timestamps where real `STORE`s occurred,
+    and Merlin's claimed `STORE` list `claimed : List Nat`:
+    1. If every real `STORE` is verified present in `claimed` (`∀ x ∈ executed, x ∈ claimed` —
+       ZERO omitted `STORE`s!), AND
+    2. The per-slab bijection count holds (`executed.length = claimed.length`),
+    THEN **`∀ y ∈ claimed, y ∈ executed`** — **ZERO PHANTOM FAKE `STORE`s CAN EXIST IN `claimed`!**
+-/
+
+/-- Constructive duplicate-free predicate on `List Nat`. -/
+def inv42aNodup : List Nat → Prop
+  | [] => True
+  | x :: xs => x ∉ xs ∧ inv42aNodup xs
+
+/-- Remove the first occurrence of `x` from `l`. -/
+def inv42aRemoveOnce (x : Nat) : List Nat → List Nat
+  | [] => []
+  | y :: ys => if x = y then ys else y :: inv42aRemoveOnce x ys
+
+/-- Helper: removing an element present in `l` decreases length by `1`. -/
+theorem inv42aRemoveOnce_length (x : Nat) (l : List Nat) (hx : x ∈ l) :
+    (inv42aRemoveOnce x l).length + 1 = l.length := by
+  induction l with
+  | nil => cases hx
+  | cons y ys ih =>
+      unfold inv42aRemoveOnce
+      by_cases hxy : x = y
+      · simp [hxy]
+      · simp only [hxy, ↓reduceIte, List.length_cons]
+        cases hx with
+        | head => exact absurd rfl hxy
+        | tail _ hmem =>
+            have hsub := ih hmem
+            omega
+
+/-- Helper: any `z ∈ l` with `z ≠ x` remains in `inv42aRemoveOnce x l`. -/
+theorem inv42aRemoveOnce_mem_of_ne (x z : Nat) (l : List Nat) (hz : z ∈ l) (hne : z ≠ x) :
+    z ∈ inv42aRemoveOnce x l := by
+  induction l with
+  | nil => cases hz
+  | cons y ys ih =>
+      unfold inv42aRemoveOnce
+      by_cases hxy : x = y
+      · simp only [hxy, ↓reduceIte]
+        cases hz with
+        | head => exact absurd hxy.symm hne
+        | tail _ hmem => exact hmem
+      · simp only [hxy, ↓reduceIte]
+        cases hz with
+        | head => exact List.Mem.head _
+        | tail _ hmem => exact List.Mem.tail y (ih hmem)
+
+/-- Helper: any element of `inv42aRemoveOnce x l` was already in `l`. -/
+theorem inv42aRemoveOnce_mem_sub (x z : Nat) (l : List Nat) (hz : z ∈ inv42aRemoveOnce x l) :
+    z ∈ l := by
+  induction l with
+  | nil => cases hz
+  | cons y ys ih =>
+      unfold inv42aRemoveOnce at hz
+      by_cases hxy : x = y
+      · simp only [hxy, ↓reduceIte] at hz
+        exact List.Mem.tail y hz
+      · simp only [hxy, ↓reduceIte] at hz
+        cases hz with
+        | head => exact List.Mem.head _
+        | tail _ hmem => exact List.Mem.tail y (ih hmem)
+
+/--
+  **INV-42A Kernel-Verified Theorem (`inv42a_store_only_bijection_completeness` — ICONIC `70/70` in file = `76/76`!):**
+  If `executed` is duplicate-free (`inv42aNodup executed`), every `x ∈ executed` lies in `claimed`,
+  and `executed.length = claimed.length`, then EVERY `y ∈ claimed` lies in `executed` (ZERO phantom `STORE`s!).
+-/
+theorem inv42a_store_only_bijection_completeness
+    (executed claimed : List Nat)
+    (hNodup : inv42aNodup executed)
+    (hSub : ∀ x ∈ executed, x ∈ claimed)
+    (hLen : executed.length = claimed.length) :
+    ∀ y ∈ claimed, y ∈ executed := by
+  induction executed generalizing claimed with
+  | nil =>
+      intro y hy
+      cases claimed with
+      | nil => cases hy
+      | cons _ _ => simp at hLen
+  | cons hd tl ih =>
+      rcases hNodup with ⟨hNotIn, hNodupTl⟩
+      have hHdIn : hd ∈ claimed := hSub hd (List.Mem.head tl)
+      let claimed' := inv42aRemoveOnce hd claimed
+      have hLenRem : claimed'.length + 1 = claimed.length := inv42aRemoveOnce_length hd claimed hHdIn
+      have hLenTl : tl.length = claimed'.length := by
+        simp only [List.length_cons] at hLen
+        omega
+      have hSubTl : ∀ x ∈ tl, x ∈ claimed' := by
+        intro x hx
+        have hxIn : x ∈ claimed := hSub x (List.Mem.tail hd hx)
+        have hxNe : x ≠ hd := fun hEq => hNotIn (hEq ▸ hx)
+        exact inv42aRemoveOnce_mem_of_ne hd x claimed hxIn hxNe
+      have hIH : ∀ y ∈ claimed', y ∈ tl := ih claimed' hNodupTl hSubTl hLenTl
+      intro y hy
+      by_cases hyhd : y = hd
+      · rw [hyhd]; exact List.Mem.head tl
+      · have hyIn' : y ∈ claimed' := inv42aRemoveOnce_mem_of_ne hd y claimed hy hyhd
+        exact List.Mem.tail hd (hIH y hyIn')
+
 end DominoMinCutObstructions
