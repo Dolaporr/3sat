@@ -3,32 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One word decides the answer · 3SAT Live</title>
+<title>One word decides the answer · 3SAT Replay</title>
 <meta name="description" content="Replay the one-word SAT/UNSAT witness from PR #4 and see what changing the STORE marker does to the execution.">
 <style>
-:root{color-scheme:dark;--ink:#eaf1ff;--muted:#aab8d2;--panel:#131e32;--line:#31415e;--accent:#82d8ff;--hot:#ffd28d}
-*{box-sizing:border-box}body{margin:0;background:#0a111e;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{width:min(100% - 2rem,56rem);margin:3rem auto 4rem}a{color:var(--accent)}header>a{font-weight:700;letter-spacing:.12em}
-h1{font-size:clamp(2.35rem,7vw,4.65rem);line-height:1.05;letter-spacing:-.05em;margin:.5em 0 .25em}
-p{color:var(--muted)}header p{max-width:62ch}section{margin:2rem 0}h2{font-size:1.15rem}
-.pair,.result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-article,.controls,details{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem}
-article strong{display:block;margin-bottom:.4rem}code{overflow-wrap:anywhere;color:var(--hot)}
-.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}label{font-weight:650}
-button,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:.4rem;background:#1d2b45;padding:.45rem .7rem}
-button:not(:disabled),select,summary{cursor:pointer}button:disabled{opacity:.45}
-button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-output{font-variant-numeric:tabular-nums;margin-left:auto;color:var(--muted)}#status{min-height:3em;color:var(--ink)}
-details p{margin-bottom:0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:.45rem .7rem;text-align:left;border-bottom:1px solid var(--line)}
-tr.current{background:#233550}tr.erased td:last-child{color:var(--hot)}footer{margin-top:2.5rem}
-@media(max-width:35rem){main{margin-top:1.7rem}.pair,.result{grid-template-columns:1fr}output{margin-left:0}}
+:root {
+  color-scheme: dark; --page:#09111e; --panel:#111e31; --tile:#17263d; --line:#354966;
+  --ink:#edf4ff; --muted:#b6c6dd; --accent:#9be2ff; --warm:#ffcb84;
+}
+* { box-sizing:border-box }
+body { margin:0; background:radial-gradient(ellipse at 75% 0%,#183455 0%,transparent 44%),var(--page);
+  color:var(--ink); font:1rem/1.55 system-ui,sans-serif }
+main { width:min(100% - 2rem,65rem); margin:clamp(1.6rem,5vw,4rem) auto }
+a { color:var(--accent); text-underline-offset:.22em }
+a:hover { color:var(--ink) }
+.project { font:700 .875rem/1.2 ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+h1 { font-size:clamp(2.55rem,7vw,5.2rem); line-height:1.02; letter-spacing:-.055em;
+  margin:.3em 0 .25em; max-width:15ch; text-wrap:balance }
+header p:last-child { max-width:63ch }
+p { color:var(--muted) }
+section { margin:clamp(1.4rem,4vw,2.4rem) 0 }
+h2 { font-size:1.13rem; margin:0 0 .75rem }
+.pair,.comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem }
+article,.replay,details { background:var(--panel); border:1px solid var(--line); border-radius:1rem }
+article,details { padding:.85rem 1rem }
+article strong,article span { display:block }
+article strong { margin-bottom:.2rem }
+code { font:inherit; font-family:ui-monospace,monospace; color:var(--accent); overflow-wrap:anywhere }
+.pair code { font-size:.875rem; color:var(--muted) }
+.replay { padding:clamp(.8rem,3vw,1.45rem) }
+.controls { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center }
+label { font-weight:650 }
+button,select { min-height:2.8rem; font:inherit; font-weight:600; color:var(--ink); border:1px solid var(--line);
+  border-radius:.55rem; padding:.4rem .75rem; background:var(--tile) }
+button.primary { background:var(--accent); color:var(--page); border-color:var(--accent) }
+button:not(:disabled),select,summary { cursor:pointer }
+button:not(:disabled):hover,select:hover { filter:brightness(1.16) }
+button:disabled { opacity:.55 }
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,.table-wrap:focus-visible {
+  outline:2px solid var(--accent); outline-offset:3px }
+output { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums }
+.comparison { margin-top:1rem }
+.comparison article { border-radius:.7rem }
+.comparison article[data-active="true"] { border-color:var(--accent); background:var(--tile) }
+.comparison article[data-overwritten="true"] span { color:var(--warm) }
+.comparison span { color:var(--muted) }
+#status { margin:1rem 0 .75rem; color:var(--ink); min-height:2em }
+.table-wrap { overflow:auto; border-radius:.6rem }
+table { border-collapse:collapse; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums }
+th,td { padding:.55rem .6rem; text-align:left; border-bottom:1px solid var(--line) }
+th { color:var(--muted) }
+td:first-child { width:4rem }
+tr.current { background:var(--tile) }
+tr.current td:first-child { box-shadow:inset .2rem 0 var(--accent) }
+tr.erased td:last-child { color:var(--warm) }
+details p:last-child { margin-bottom:0 }
+footer { display:flex; flex-wrap:wrap; gap:.5rem 1.1rem; margin:1.4rem 0 }
+@media(max-width:37rem) {
+  .pair { grid-template-columns:1fr }
+  .controls label { flex-basis:100% }
+  .controls select { flex:1; min-width:0 }
+  output { margin-left:0 }
+  th,td { padding:.48rem .35rem }
+}
+@media(max-width:23rem) {
+  main { width:calc(100% - 1.25rem) }
+  .comparison { grid-template-columns:1fr }
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<a href="https://3sat.live/">3SAT LIVE</a>
+<p class="project">3SAT Replay</p>
 <h1>One word decides the answer</h1>
 <p>One DIMACS input is satisfiable and the other is unsatisfiable. They differ at packed word 1. Step through the same six-instruction RAM schedule with either STORE marker.</p>
 </header>
@@ -36,23 +82,27 @@ tr.current{background:#233550}tr.erased td:last-child{color:var(--hot)}footer{ma
 <h2 id="pair-title">Original packed word 1</h2>
 <div class="pair"><article><strong>Satisfiable input</strong><code id="sat"></code></article><article><strong>Unsatisfiable input</strong><code id="unsat"></code></article></div>
 </section>
-<section aria-labelledby="trace-title">
+<section class="replay" aria-labelledby="trace-title">
 <h2 id="trace-title">Replay <code>alssPX</code></h2>
 <div class="controls">
 <label for="marker">STORE marker</label><select id="marker"><option value="0">0 · PR #4</option><option value="1">1 · Follow-up</option></select>
-<button id="back" type="button">Previous</button><button id="next" type="button">Next load</button>
-<button id="reset" type="button">Reset</button><output id="position" aria-label="Trace position"></output>
+<button id="back" type="button">Previous</button><button id="next" type="button" class="primary">Next load</button>
+<button id="jump" type="button">Go to load 6</button><button id="reset" type="button">Reset</button><output id="position" aria-label="Trace position"></output>
+</div>
+<div class="comparison" aria-label="Packed word 1 after the selected load">
+<article id="compare-zero"><strong>Marker 0 · Word 1</strong><span id="word-zero"></span></article>
+<article id="compare-one"><strong>Marker 1 · Word 1</strong><span id="word-one"></span></article>
 </div>
 <p id="status" aria-live="polite"></p>
-<div class="table-wrap">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Addressed load history">
 <table><thead><tr><th scope="col">Load</th><th scope="col">Address</th><th scope="col">Shared reply</th><th scope="col">Word 1 after stores</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
 </section>
 <details><summary>Model and verification</summary>
-<p>The replay evaluates 12 continuing turns at native width 256 and fixed step <code>k = 1</code>. Each row shows a load and the state after its following stores. The two branch sites are treated as fall-through in this replay. <code>H</code> is the common first word and <code>Q = 2^256</code>. Hover over a symbolic word to see its hexadecimal value.</p>
+<p>The replay evaluates 12 continuing turns at native width 256 and fixed step <code>k = 1</code>. Each row shows a load and the state after its following stores. The two branch sites are treated as fall-through in this replay. <code>H</code> is the common first word and <code>Q = 2^256</code>. The trace uses symbolic names for long addresses. Each row retains the exact hexadecimal address and reply in its cell titles.</p>
 <p>PR #4 proves a zero-marker exponential runtime bound in the stated six-instruction model. The follow-up proves all-horizon equality of addressed loads with marker one under the packed-word and step assumptions, and rules out opposite first verdicts for controllers that only see those replies.</p>
 </details>
-<footer><a href="https://github.com/aeyakovenko/3sat/pull/4">PR #4 and Lean checker</a></footer>
+<footer><a href="https://github.com/aeyakovenko/3sat/pull/4">PR #4 and Lean checker</a><a href="https://github.com/Dolaporr/3sat/blob/05538816bd45e8cd414988dc4feaf21b01925dd6/notes/six-slot-marker-one-erasure.md">Marker-one proof</a></footer>
 <noscript><p>Enable JavaScript to step through the replay.</p></noscript>
 </main>
 <script type="application/json" id="fixture">{
@@ -231,9 +281,17 @@ function cell(row, value, isWord = false) {
 function render() {
   const trace = fixture.modes[Number(marker.value)];
   rows.replaceChildren();
+  for (const [mode, key] of ["zero", "one"].entries()) {
+    const word = fixture.modes[mode][count - 1]?.[3];
+    const card = find("compare-" + key);
+    card.dataset.active = String(Number(marker.value) === mode);
+    card.dataset.overwritten = String(word != null);
+    find("word-" + key).textContent = word == null ? "Original values differ" : "Both hold " + BigInt(word);
+  }
   for (const [index, [address, reply, , written]] of trace.slice(0, count).entries()) {
     const row = rows.insertRow();
     row.classList.toggle("current", index === count - 1);
+    if (index === count - 1) row.setAttribute("aria-current", "step");
     row.classList.toggle("erased", written !== null);
     cell(row, index + 1);
     cell(row, address, true);
@@ -250,6 +308,7 @@ function render() {
 }
 find("next").addEventListener("click", () => { count++; render(); });
 find("back").addEventListener("click", () => { count--; render(); });
+find("jump").addEventListener("click", () => { count = 6; render(); });
 find("reset").addEventListener("click", () => { count = 0; render(); });
 marker.addEventListener("change", render);
 render();
