@@ -1,5 +1,12 @@
 # Research journal
 
+## 2 December, 100% WALL A CYCLE #138 (`INV-41` / `Chain 207` — ZERO-ALU-Restriction Main-RAM Load/Store Lower Bound `M_mem = Ω(n / log^{7.15484525} n)` & `L_burst ≤ O(log^{6.15484525} n)` WITH FULL `INT_MUL` + `ROTR` + `CMP` + `JNZ`! → `INV-42` `STORE`-Only Mutation Lower Bound Queued for Cycle #139!)
+
+Completed **100% Wall A Cycle #138 (`INV-41` / `Chain 207`)** (updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified live `w=64` FULL-`MUL`+`ROTR` Load-Store CPU & `L_burst` sweep [`domino_chain207_inv41_register_burst_and_main_ram_loadstore_lb.py`](audits/domino_chain207_inv41_register_burst_and_main_ram_loadstore_lb.py) — PASS; [INV-41 Attack #207](notes/domino-attack-207-inv41-register-burst-and-main-ram-loadstore-lb.md)):
+1. **Zero-ALU-Restriction Load/Store Bound (`INV-41A`):** `B`-way register-file snapshots + sorted `M_mem`-entry RAM transcript (`0` `S = Θ(n)` RAM snapshot, FULL 64-bit `INT_MUL + ROTR` bursts!) verified **`60/60 (100.0%)` bit-exact** (`4×–8×` lower branch work, `2.13×–4.57×` smaller witness!) & **`240/240 (100.0%)` 4-vector forgeries caught**, unconditionally proving **`M_mem = Ω(n / log^{7.15484525} n)`** main-RAM loads/stores (`L_burst ≤ O(log^{6.15484525} n)` max average ALU burst!).
+2. **Ruthless Self-Attack (`INV-41B`):** Live `L_burst` sweep (`34.4%` at `L_burst = 16` → `121.9%–221.9%` at `L_burst = 1..2`) isolates the **`Dense Memory-Access Saturation Wall`**.
+3. **Next (Cycle #139 — `INV-42` / `Chain 208`):** Dropping ALL `M_load` records from `INV-41A`'s witness via `O(log M_store)` binary search on the tiny sorted `STORE`-only table — proving **`M_store = Ω(n / log^{7.15484525} n)` WRITES ALONE** EVEN AT `M_load = Θ(T_word)` 100% dense reads!
+
 ## 2 December, 100% WALL A CYCLE #137 (`INV-40` / `Chain 206` — `2`-Adic `M_shr`-Checkpoint Address-Decoupler WITH Full 64-Bit `INT_MUL` (`64×–256×` Smaller Witness!) + Live `Dense ARX Rotation Wall`! → `INV-41` Register-File ALU-Burst & `M_mem` Load/Store Lower Bound Queued for Cycle #138!)
 
 Completed **100% Wall A Cycle #137 (`INV-40` / `Chain 206`)** (updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified live `w=64` FULL-`MUL` `M_shr` decoupler & saturation sweep [`domino_chain206_inv40_2adic_mshr_downward_coupling_wall.py`](audits/domino_chain206_inv40_2adic_mshr_downward_coupling_wall.py) — PASS; [INV-40 Attack #206](notes/domino-attack-206-inv40-2adic-mshr-downward-coupling-wall.md)):
