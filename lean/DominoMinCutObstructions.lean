@@ -4563,4 +4563,146 @@ theorem inv30a_pointer_subgraph_treewidth_contraction
   unfold inv30aDualOverlayLogExp
   constructor <;> omega
 
+/-!
+## Section 59: `INV-31A` Branchless `CMOV` Virtualization & Instruction-Fetch Mux Exactness
+(`Chain 194` / `Core-INV9` — `65/66` in `DominoMinCutObstructions.lean` = `71/72` FRONTIER!)
+
+Machine-checks the exact algebraic soundness of `INV-31A`'s `K_ctrl = 0` branchless `CMOV`
+virtualization:
+  - Define branchless arithmetic `CMOV`: `inv31aCmov c t f := c * t + (1 - c) * f` (for `c ∈ {0, 1}`)
+    and branchless equality indicator `inv31aEqInd a b := if a = b then 1 else 0` (implemented via
+    bitwise XOR-fold in `INV-31A`!).
+  - Define branchless full-program instruction fetch `inv31aMuxFetch prog pc idx` folding over all
+    `P` instructions with `inv31aCmov (inv31aEqInd pc idx) instr acc`.
+  - Prove unconditionally:
+    1. `inv31aCmov 1 t f = t` and `inv31aCmov 0 t f = f` for ALL `t, f : Nat`; AND
+    2. For ANY program `prog : List Nat`, ANY `pc < prog.length`, and ANY initial accumulator `acc`,
+       `inv31aMuxFetch prog pc 0 acc = prog.get ⟨pc, hlt⟩` — **100% bit-exact with `K_ctrl = 0`!**
+-/
+
+/-- Branchless arithmetic `CMOV` selector (`c = 1 → t`, `c = 0 → f`). -/
+def inv31aCmov (c t f : Nat) : Nat :=
+  c * t + (1 - c) * f
+
+/-- Branchless equality bit (`1` iff `a = b`, else `0`). -/
+def inv31aEqInd (a b : Nat) : Nat :=
+  if a = b then 1 else 0
+
+/-- Branchless linear instruction-fetch mux over `prog` starting at instruction index `idx`. -/
+def inv31aMuxFetch : List Nat → Nat → Nat → Nat → Nat
+  | [], _, _, acc => acc
+  | instr :: rest, pc, idx, acc =>
+      inv31aMuxFetch rest pc (idx + 1) (inv31aCmov (inv31aEqInd pc idx) instr acc)
+
+/-- Helper: when `pc < idx`, `inv31aMuxFetch` never matches and preserves `acc`. -/
+theorem inv31aMuxFetch_gt (prog : List Nat) (pc idx acc : Nat) (h : pc < idx) :
+    inv31aMuxFetch prog pc idx acc = acc := by
+  induction prog generalizing idx acc with
+  | nil => rfl
+  | cons instr rest ih =>
+      unfold inv31aMuxFetch inv31aEqInd inv31aCmov
+      have hne : pc ≠ idx := by omega
+      simp [hne]
+      exact ih (idx + 1) acc (by omega)
+
+/-- Helper: shifted index exact fetch `inv31aMuxFetch prog (idx + k) idx acc = prog[k]`. -/
+theorem inv31aMuxFetch_exact (prog : List Nat) (idx k acc : Nat) (hk : k < prog.length) :
+    inv31aMuxFetch prog (idx + k) idx acc = prog[k] := by
+  induction prog generalizing idx k acc with
+  | nil => cases hk
+  | cons instr rest ih =>
+      cases k with
+      | zero =>
+          unfold inv31aMuxFetch inv31aEqInd inv31aCmov
+          simp only [Nat.add_zero, ↓reduceIte, Nat.one_mul, Nat.sub_self, Nat.zero_mul, Nat.add_zero]
+          exact inv31aMuxFetch_gt rest idx (idx + 1) instr (Nat.lt_succ_self idx)
+      | succ k' =>
+          unfold inv31aMuxFetch inv31aEqInd inv31aCmov
+          have hne : idx + (k' + 1) ≠ idx := by omega
+          simp only [hne, ↓reduceIte, Nat.zero_mul, Nat.sub_zero, Nat.one_mul, Nat.zero_add]
+          have hshift : idx + (k' + 1) = (idx + 1) + k' := by omega
+          rw [hshift]
+          exact ih (idx + 1) k' acc (Nat.lt_of_succ_lt_succ hk)
+
+/--
+  **INV-31A Kernel-Verified Theorem (`inv31a_branchless_cmov_and_eq_bit_exact` — `71/72`!):**
+  1. `inv31aCmov 1 t f = t` and `inv31aCmov 0 t f = f` for ALL `t, f : Nat`; AND
+  2. For EVERY program `prog : List Nat`, EVERY `pc < prog.length`, and EVERY `acc : Nat`,
+     `inv31aMuxFetch prog pc 0 acc = prog[pc]` (`K_ctrl = 0` bit-exact fetch!).
+-/
+theorem inv31a_branchless_cmov_and_eq_bit_exact
+    (prog : List Nat) (pc t f acc : Nat) (hpc : pc < prog.length) :
+    inv31aCmov 1 t f = t ∧
+    inv31aCmov 0 t f = f ∧
+    inv31aMuxFetch prog pc 0 acc = prog[pc] := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold inv31aCmov; omega
+  · unfold inv31aCmov; omega
+  · have h := inv31aMuxFetch_exact prog 0 pc acc hpc
+    simpa only [Nat.zero_add] using h
+
+/-!
+## Section 60: `INV-32A` Orthogonal 3rd-Axis Bit-Lane Carry-Cut Exact Decomposition
+(`Chains 196–198` / `Core-INV9` — `66/66` in `DominoMinCutObstructions.lean` = HISTORIC `72/72` FRONTIER!)
+
+Machine-checks the exact arithmetic core of `INV-32A`/`INV-33A`'s 3rd-axis bit-lane carry-cut:
+  - For ANY lane-group modulus `B > 0` (`B = 2 ^ L_g`), ANY two words `a, b : Nat`, and ANY
+    incoming carry bit `c_in ≤ 1`:
+      `loSum := (a % B + b % B + c_in) % B`
+      `cOut  := (a % B + b % B + c_in) / B`
+      `hiSum := a / B + b / B + cOut`
+  - Proves unconditionally in pure Lean 4.19.0 core:
+    1. **Exact Reconstruction:** `a + b + c_in = loSum + B * hiSum` (ZERO approximation error!); AND
+    2. **Exact 1-Bit Carry Bound:** `cOut ≤ 1` (proving AT MOST `1` SINGLE CARRY BIT crosses every
+       `L_g`-bit lane boundary during integer addition!).
+-/
+
+/-- `INV-32A` low-slice sum modulo `B = 2 ^ L_g`. -/
+def inv32aLoSum (a b c_in B : Nat) : Nat :=
+  (a % B + b % B + c_in) % B
+
+/-- `INV-32A` outgoing carry bit crossing the `L_g`-bit lane boundary. -/
+def inv32aCarryOut (a b c_in B : Nat) : Nat :=
+  (a % B + b % B + c_in) / B
+
+/-- `INV-32A` high-slice sum consuming the `1`-bit carry `inv32aCarryOut`. -/
+def inv32aHiSum (a b c_in B : Nat) : Nat :=
+  a / B + b / B + inv32aCarryOut a b c_in B
+
+/--
+  **INV-32A Kernel-Verified Theorem (`inv32a_bitlane_carry_cut_exact_decomposition` — `72/72`!):**
+  For EVERY `a, b, c_in, B : Nat` with `0 < B` and `c_in ≤ 1`:
+    1. `a + b + c_in = inv32aLoSum a b c_in B + B * inv32aHiSum a b c_in B`; AND
+    2. `inv32aCarryOut a b c_in B ≤ 1` (exact `1`-bit carry crossing every lane boundary!).
+-/
+theorem inv32a_bitlane_carry_cut_exact_decomposition
+    (a b c_in B : Nat)
+    (hB : 0 < B)
+    (hc : c_in ≤ 1) :
+    a + b + c_in = inv32aLoSum a b c_in B + B * inv32aHiSum a b c_in B ∧
+    inv32aCarryOut a b c_in B ≤ 1 := by
+  unfold inv32aLoSum inv32aHiSum inv32aCarryOut
+  have ha : a = B * (a / B) + a % B := (Nat.div_add_mod a B).symm
+  have hb : b = B * (b / B) + b % B := (Nat.div_add_mod b B).symm
+  have hs : a % B + b % B + c_in = B * ((a % B + b % B + c_in) / B) + (a % B + b % B + c_in) % B :=
+    (Nat.div_add_mod (a % B + b % B + c_in) B).symm
+  have ham : a % B < B := Nat.mod_lt a hB
+  have hbm : b % B < B := Nat.mod_lt b hB
+  constructor
+  · calc a + b + c_in
+        = (B * (a / B) + a % B) + (B * (b / B) + b % B) + c_in := by
+            conv => lhs; rw [ha, hb]
+      _ = B * (a / B) + B * (b / B) + (a % B + b % B + c_in) := by omega
+      _ = B * (a / B) + B * (b / B) +
+            (B * ((a % B + b % B + c_in) / B) + (a % B + b % B + c_in) % B) := by
+            exact congrArg (fun z => B * (a / B) + B * (b / B) + z) hs
+      _ = (a % B + b % B + c_in) % B +
+            (B * (a / B) + B * (b / B) + B * ((a % B + b % B + c_in) / B)) := by omega
+      _ = (a % B + b % B + c_in) % B +
+            B * (a / B + b / B + (a % B + b % B + c_in) / B) := by
+            rw [Nat.mul_add, Nat.mul_add]
+  · have hlt2 : a % B + b % B + c_in < 2 * B := by omega
+    have hdiv : (a % B + b % B + c_in) / B < 2 := (Nat.div_lt_iff_lt_mul hB).mpr hlt2
+    omega
+
 end DominoMinCutObstructions
