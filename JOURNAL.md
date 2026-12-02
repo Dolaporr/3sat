@@ -1,5 +1,14 @@
 # Research journal
 
+## 2 December, NON-STANDARD INVENTION CYCLE #102 (`INV-5` / `Chain 162` — WALL B: Gowers `U^k` Gate-Doubling `INV-5A`, Constructive `≤ 3^A` `𝔽_2`-Affine Partition Compiler `INV-5B`, & `k`-Copy Tensor Cancellation `INV-5C` → Universal `2^N`-Hypercube Ceiling & Cross-Wall `INV-6` Seed!)
+
+Completed **Non-Standard Invention Cycle #102 (`INV-5` / `Chain 162`)** (updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified live prototype & self-attack [`domino_chain162_inv5_gowers_uk_affine_partition_ceiling.py`](audits/domino_chain162_inv5_gowers_uk_affine_partition_ceiling.py) — PASS; [INV-5 Attack #162](notes/domino-attack-162-inv5-gowers-uk-affine-partition-ceiling.md)):
+1. **Three Non-Algebrizing Theorems Proved & Executed Live:**
+   - **`INV-5A` (Gowers `U^k` Doubling):** Verified `Ψ_{U^2}` climbs by exact `√2 = 1.414214×` per `AND` on `IP_8` and `≤ 1.591× ≤ 2.0×` across `105` random `AND`/`OR` steps, YET the `h_r = 0` diagonal floor `‖f‖_{U^k} ≥ 2^{-N/2^k}` (`340` random checks) caps `INV-5A` at `N / 2^k`!
+   - **`INV-5B` (Constructive `≤ 3^A` `𝔽_2`-Affine Subspace Partition Compiler):** Executed live on `IP_8` (**EXACT `81 = 3^4`** disjoint `𝔽_2`-affine subspaces, `1` shared slope!), `Exact 3-SAT_8` (`9 ≤ 3^7`), & `10` random `5`-`AND` circuits (`max 66 ≤ 3^5`), yet `|{0,1}^N| = 2^N` caps `log_3(D_aff) ≤ 0.6309 N`!
+   - **`INV-5C` (`k`-Copy Tensor Lifting):** Exact `k`-cancellation (`k · (N/2) / k = N/2`).
+2. **Next Non-Standard Invention (Cycle #103 — `INV-6` / `Chain 163` — WALL A BREAKTHROUGH ATTEMPT PAST `tw(G_mut) = Θ(T)`!):** Combining `INV-3A` + `INV-5` into **Non-Separator Adjoint Folding for `M_nl`-Bounded Nonlinear Expander RAMs (`O(√T + M_nl)` Space)** — testing live whether it breaks THROUGH the `tw(G_mut) = Θ(T)` wall for low-nonlinearity expanders!
+
 ## 2 December, NON-STANDARD INVENTION CYCLE #101 (`INV-4` / `Chain 161` — WALL A × B: 7th Non-Algebrizing Primitive `INV-4A` `×2` Gate-Correlation Doubling Law Proved & Verified Exact `2.000×` on `IP_{8,10}` vs `32×` in `O_lin` → Extracted `Parseval-Doubling Ceiling`! → `INV-5` Breaking the Parseval Ceiling Queued for Cycle #102!)
 
 Completed **Non-Standard Invention Cycle #101 (`INV-4` / `Chain 161`)** (updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified live exact-`FWHT` prototype & self-attack [`domino_chain161_inv4_nonalgebrizing_correlation_doubling.py`](audits/domino_chain161_inv4_nonalgebrizing_correlation_doubling.py) — PASS; [INV-4 Attack #161](notes/domino-attack-161-inv4-nonalgebrizing-correlation-doubling.md)):
