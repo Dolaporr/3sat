@@ -1,5 +1,13 @@
 # Research journal
 
+## 2 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #97 (ZERO-DUPLICATION `H42` / `Chain 156`: Constant-Depth Arithmetic Circuit Lower Bounds `Limaye–Srinivasan–Tavenas FOCS 2021` for `IMM_{n, d}` & `PIT` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Duplication `H43` `QMA` / `Local Hamiltonian` Queued for Cycle #98!)
+
+Completed **Cycle #97** (`H42` / `Chain 156`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain156_h42_lst_constant_depth_arithmetic_imm_falsification.py`](audits/domino_chain156_h42_lst_constant_depth_arithmetic_imm_falsification.py) — PASS; [H42 Attack #156](notes/domino-attack-156-h42-lst-constant-depth-arithmetic-imm-falsification.md)):
+1. **Full Hypothesis `H42` (Zero-Duplication!):** `X` (`LST FOCS 2021` `n^{Ω(d^{1/(2^Δ-1)})}` LB for constant-depth `Δ` arithmetic circuits computing `IMM_{n, d}`, TRUE) → `Y` (transfers to rule out `3-SAT ∈ DTIME_RAM(O(n))` (`Y1`) or clashes via `PIT` (`Y2`)) → `Z` (contradiction, TRUE).
+2. **#1 Weakest Link Falsified (`Y` KILLED CONSTRUCTIVELY!):**
+   - Constructed the exact depth-`2 d` vector-matrix chain circuit `v^{(k)} = v^{(k-1)} M_k` for `IMM_{n, d}` using **`2(d-2)n² - (d-4)n - 1 < 2 d n² = 2 N` arithmetic gates** (**`200/200` EXACT** against full matrix products mod `10^9 + 7`), built the live `LST (2021)` set-multilinear partial-derivative matrix `M_w(IMM_{n, d})` verifying **`M_w == I_{n^{d-1}}`** (`8×8`, `27×27`, `32×32`, exact maximal `relrk_w = 1.000000`!) for the exact same `< 2 N`-size polynomial, AND noted `PIT ∈ coRP ⊆ P` under `O_lin`!
+3. **Next Zero-Duplication Full Hypothesis (Cycle #98 — `H43` / `Chain 157`!):** Quantum `QMA` / `StoqMA` / `Local Hamiltonian` (`Kitaev 1999`, `Kempe–Kitaev–Regev 2006`) & Quantum `PCP` Conjecture under `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 2 December, MILESTONE CYCLE #96 (`155` CHAINS AUDITED + `54/54` FRONTIER PURE LEAN 4.19.0 CORE THEOREMS = `4,232` PURE LINES! Zero-Duplication `H41` `NSETH` / Live `Williams 2016` `O(N d)` `MA` `#OV` + Pure Lean 4 Harper Edge-Isoperimetry! → Zero-Duplication `H42` `LST 2021` Arithmetic `IMM` Queued for Cycle #97!)
 
 Completed **MILESTONE CYCLE #96 (`54/54` Frontier Pure Lean 4 Theorems = `4,232` Pure Lines!)** (`H41` + `Core-H9`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain154_and_155_milestone_h41_nseth_williams_ma_and_lean54.py`](audits/domino_chain154_and_155_milestone_h41_nseth_williams_ma_and_lean54.py) — PASS; [Milestone #154 & #155](notes/domino-attack-154-and-155-milestone-h41-nseth-williams-ma-and-lean54.md)):
