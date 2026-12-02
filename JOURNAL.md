@@ -1,5 +1,13 @@
 # Research journal
 
+## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #90 (ZERO-STRAWMAN `H35` / `Chain 147`: `OMv` Conjecture `Henzinger et al. STOC 2015` + `CKL STOC 2018` `Ω(n²/log n)` Cell-Probe LB & `Larsen–Williams SODA 2017` vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified! → Zero-Strawman `H36` Information Complexity / Direct-Sum Queued for Cycle #91!)
+
+Completed **Cycle #90** (`H35` / `Chain 147`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain147_h35_omv_ckl_larsen_williams_falsification.py`](audits/domino_chain147_h35_omv_ckl_larsen_williams_falsification.py) — PASS; [H35 Attack #147](notes/domino-attack-147-h35-omv-ckl-larsen-williams-falsification.md)):
+1. **Full Hypothesis `H35` (Zero-Strawman!):** `X` (`OMv` conjecturally requires `Ω(n^{3-ε})`, `CKL 2018` unconditionally proves `Ω(n²/log n)` cell probes) → `Y` (`3-SAT ∈ O(n)` refutes `OMv` (`Y1`) OR `CKL` contradicts `O(N)` (`Y2`)) → `Z` (contradiction).
+2. **#1 Weakest Link Falsified (`Y` KILLED BY 3 EXACT OBSTRUCTIONS!):**
+   - `CKL (2018)`'s unconditional `Ω(n²/log n)` cell-probe LB is **`0.0833 N → 0.0250 N` (strictly SUBLINEAR `o(N)` in `N = 2 n²`)**; invoking `3-SAT ∈ O(N)` on `n` online rounds takes `n · O(n²) = O(n³)` (zero `OMv` refutation!); AND our constructive bit-packed Four-Russians online `OMv` solves **`200/200` (`50/50` each, `n = 64..512`) EXACT** `42.7×–141.2×` faster than `n³` (alongside `Larsen–Williams SODA 2017`'s `n³/2^{Ω(√log n)}`)!
+3. **Next Zero-Strawman Full Hypothesis (Cycle #91 — `H36` / `Chain 148`!):** Information Complexity & Direct-Sum (`BJKS JCSS 2004` `IC(DISJ_n) = Ω(n)` + `Braverman–Rao STOC 2011` `CC(DISJ_n^k) = Ω(k n)`) vs `3-SAT ∈ DTIME_RAM(O(n))`!
+
 ## 1 December, FULL-HYPOTHESIS → FALSIFY-WEAKEST-LINK CYCLE #89 (ZERO-STRAWMAN `H34` / `Chain 146`: Ben-Or `STOC 1983` / Milnor–Thom `Ω(n log n)` Algebraic Decision Tree `ADT` Betti-Number LB vs `3-SAT ∈ DTIME_RAM(O(n))` — Link `Y` Falsified Constructively! → Zero-Strawman `H35` `OMv` / `CKL` / `Larsen–Williams` Queued for Cycle #90!)
 
 Completed **Cycle #89** (`H34` / `Chain 146`; updated [domino-chains-to-superlinear-3sat.md](notes/domino-chains-to-superlinear-3sat.md) & [README.md](README.md); verified Python audit [`domino_chain146_h34_ben_or_milnor_thom_adt_falsification.py`](audits/domino_chain146_h34_ben_or_milnor_thom_adt_falsification.py) — PASS; [H34 Attack #146](notes/domino-attack-146-h34-ben-or-milnor-thom-adt-falsification.md)):
