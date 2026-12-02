@@ -22,7 +22,14 @@ ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lake", default="lake", help="Lean 4.19.0 Lake executable")
+    parser.add_argument("--marker-one", action="store_true",
+                        help="also verify the marker-one follow-up")
     args = parser.parse_args()
+    sources = SOURCES + (("SixSlotMarkerOne",) if args.marker_one else ())
+    final_theorems = [FINAL]
+    if args.marker_one:
+        final_theorems.extend("SixSlotNativeCarry.MarkerOne." + name for name in
+                              ("nativePairEqualReplies", "noOppositeFirstVerdicts"))
     lake = Path(shutil.which(args.lake) or args.lake).absolute()
     env = dict(os.environ)
     env.pop("LEAN_PATH", None)
@@ -30,7 +37,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="six-slot-native-carry-") as tmp:
         build = Path(tmp)
         (build / "lean-toolchain").write_text("leanprover/lean4:v4.19.0\n")
-        for module in SOURCES:
+        for module in sources:
             source = ROOT / "lean" / (module + ".lean")
             if module.startswith("SixSlot") and re.search(r"\b(?:sorry|admit|native_decide|ofReduceBool|extern)\b|^\s*axiom\s",
                          source.read_text(), re.MULTILINE):
@@ -38,7 +45,7 @@ def main():
             shutil.copyfile(source, build / source.name)
         (build / "lakefile.toml").write_text(
             'name = "SixSlotNativeCarry"\ndefaultTargets = ["Carry"]\n'
-            '[[lean_lib]]\nname = "Carry"\nroots = ' + json.dumps(SOURCES)
+            '[[lean_lib]]\nname = "Carry"\nroots = ' + json.dumps(sources)
             + '\nleanOptions = { warningAsError = true }\n'
         )
         version = subprocess.check_output([lake, "env", "lean", "--version"],
