@@ -1,0 +1,403 @@
+{
+  "schema_version": 2,
+  "upstream_revision": "33e94a056031fc22967346cd5bc6ea477d7ba07d",
+  "base": "315ffb310199058ce7d4cb195715025518d3bbcb",
+  "scope": "unary x-c p/c, zero marker, native width",
+  "working_open_correctness_entries": 104,
+  "runtime_seconds": 21.033,
+  "sorrys": 0,
+  "custom_axioms": 0,
+  "tool_versions": {
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "python": "3.12.16"
+  },
+  "source_sha256": {
+    "lean/LangtonsAntArithRefinement.lean": "0e8e920b352154716e0bbf19bde8a6be32eba6b4c00f1597ebe8c0d0bc9bb770",
+    "lean/NativeBandWidthSimulation.lean": "5ae9418974e78ecb220a7c3c959b2afdb28ec9e495559ad9fac2eb9ab9a04d8c",
+    "lean/SixSlotZeroMarkerCarry.lean": "10bfd4c107a4d3f7558cd2c09ef5cb0cdc68fb88e930fb5f0a3d7e6f31e19bd0",
+    "lean/SixSlotNativeCarryBridge.lean": "9a1aaac05bf81eaa7ea4100641e763c4eed0e28ce36ecaf9b3702d261b964e4d",
+    "lean/SixSlotNativeCarryWitness.lean": "ba8a3b24eaa5ee01d02ba147f3b397d335a537b54ed475037ee9abd28bb2a63b",
+    "lean/SixSlotNativeDIMACS.lean": "b6afb327e8a41be902cdc5f37bb4ac316ce114bb8e603bfd68ac5fd04aa671fc",
+    "lean/SixSlotNativeCarryRAM.lean": "8220405d0b1b162d9a6cc948feb2b3cbb17831472970709ecaf245d8ed8504df",
+    "SixSlotNativeCarry/AlssXP.lean": "751529c8e4feaa5eb2bb411cb1a01785c97a57593b90c015812ed5c5fd11896b",
+    "tools/check_alss_xp.py": "f0cfe4b0a012abe97df0c2727a4b8828875eb99c4aba5a64adc2edd0d747d760",
+    "tools/check_six_slot_native_carry.py": "4760980d90b18db0829f1ebab390968f503bb70ec1b352d2598a22fd131c442f"
+  },
+  "lean_theorems": {
+    "SixSlotNativeCarry.AlssXP.self_stamp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotNativeCarry.AlssXP.passes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixSlotNativeCarry.AlssXP.alssXP_delay_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixSlotNativeCarry.AlssXP.delay_in_input_bits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SixSlotNativeCarry.AlssXP.header_dependent_two_loads": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixSlotNativeCarry.AlssXP.unit_step_distinguishes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "schedule_matrix": [
+    {
+      "operand_key": [
+        "alssPX",
+        "p",
+        "c",
+        "x",
+        "c",
+        "sub"
+      ],
+      "schedule": "alssPX",
+      "execution_order": [
+        "LOAD",
+        "cursor STORE",
+        "raw STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "PR #4 runtime exclusion",
+      "runtime_excluded": true,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    },
+    {
+      "operand_key": [
+        "alssPX",
+        "p",
+        "c",
+        "c",
+        "x",
+        "rsub"
+      ],
+      "schedule": "alssPX",
+      "execution_order": [
+        "LOAD",
+        "cursor STORE",
+        "raw STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "PR #4 runtime exclusion",
+      "runtime_excluded": true,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    },
+    {
+      "operand_key": [
+        "alssXP",
+        "p",
+        "c",
+        "x",
+        "c",
+        "sub"
+      ],
+      "schedule": "alssXP",
+      "execution_order": [
+        "LOAD",
+        "raw STORE",
+        "cursor STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "Batch 12 pair delay and unit-step read",
+      "runtime_excluded": false,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": "quadratic at k=1"
+    },
+    {
+      "operand_key": [
+        "alssXP",
+        "p",
+        "c",
+        "c",
+        "x",
+        "rsub"
+      ],
+      "schedule": "alssXP",
+      "execution_order": [
+        "LOAD",
+        "raw STORE",
+        "cursor STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "Batch 12 pair delay and unit-step read",
+      "runtime_excluded": false,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": "quadratic at k=1"
+    },
+    {
+      "operand_key": [
+        "asls",
+        "p",
+        "c",
+        "x",
+        "c",
+        "sub"
+      ],
+      "schedule": "aslsLSAS",
+      "execution_order": [
+        "LOAD",
+        "cursor STORE",
+        "ALU",
+        "raw STORE"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "PR #4 runtime exclusion",
+      "runtime_excluded": true,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    },
+    {
+      "operand_key": [
+        "asls",
+        "p",
+        "c",
+        "c",
+        "x",
+        "rsub"
+      ],
+      "schedule": "aslsLSAS",
+      "execution_order": [
+        "LOAD",
+        "cursor STORE",
+        "ALU",
+        "raw STORE"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "PR #4 runtime exclusion",
+      "runtime_excluded": true,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    },
+    {
+      "operand_key": [
+        "asls",
+        "p",
+        "c",
+        "x",
+        "c",
+        "sub"
+      ],
+      "schedule": "aslsSLSA",
+      "execution_order": [
+        "raw STORE",
+        "LOAD",
+        "cursor STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "open in this matrix",
+      "runtime_excluded": false,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    },
+    {
+      "operand_key": [
+        "asls",
+        "p",
+        "c",
+        "c",
+        "x",
+        "rsub"
+      ],
+      "schedule": "aslsSLSA",
+      "execution_order": [
+        "raw STORE",
+        "LOAD",
+        "cursor STORE",
+        "ALU"
+      ],
+      "scope": "D=1, zero marker, p=x=0 initially, fixed negative step magnitude k>0",
+      "status": "open in this matrix",
+      "runtime_excluded": false,
+      "correctness_excluded": false,
+      "pair_distinguishing_read": null
+    }
+  ],
+  "finite_native": [
+    {
+      "width": 256,
+      "step": 1,
+      "common_loads": 4096
+    },
+    {
+      "width": 256,
+      "step": 3,
+      "common_loads": 4096
+    },
+    {
+      "width": 256,
+      "step": 7,
+      "common_loads": 4096
+    },
+    {
+      "width": 256,
+      "step": 15,
+      "common_loads": 4096
+    },
+    {
+      "width": 256,
+      "step": 14530771982722032366879496157952992358057409394186999484141073912169486295151,
+      "step_depends_on_header": true,
+      "first_different_load": 2,
+      "traces": [
+        [
+          [
+            0,
+            14530771982722032366879496157952992358057409394186999484141073912169486295152
+          ],
+          [
+            1,
+            14573287387256982352253694694033374743571072013342152012599385128283948982304
+          ]
+        ],
+        [
+          [
+            0,
+            14530771982722032366879496157952992358057409394186999484141073912169486295152
+          ],
+          [
+            1,
+            14573287387256982352253694694033374743571072013342152073990149419882987924768
+          ]
+        ]
+      ]
+    },
+    {
+      "width": 272,
+      "step": 1,
+      "common_loads": 4096
+    },
+    {
+      "width": 272,
+      "step": 3,
+      "common_loads": 4096
+    },
+    {
+      "width": 272,
+      "step": 7,
+      "common_loads": 4096
+    },
+    {
+      "width": 272,
+      "step": 15,
+      "common_loads": 4096
+    },
+    {
+      "width": 272,
+      "step": 952288672659671113195814660207607307177650411299622185659983311954989747645128815,
+      "step_depends_on_header": true,
+      "first_different_load": 2,
+      "traces": [
+        [
+          [
+            0,
+            952288672659671113195814660207607307177650411299622185659983311954989747645128816
+          ],
+          [
+            1,
+            302000342018307894647025382597352097056071691080003933166917978477765726049935392
+          ]
+        ],
+        [
+          [
+            0,
+            952288672659671113195814660207607307177650411299622185659983311954989747645128816
+          ],
+          [
+            1,
+            302000342018307894647025382597352097056071691080003933166979369242057325088877856
+          ]
+        ]
+      ]
+    },
+    {
+      "width": 288,
+      "step": 1,
+      "common_loads": 4096
+    },
+    {
+      "width": 288,
+      "step": 3,
+      "common_loads": 4096
+    },
+    {
+      "width": 288,
+      "step": 7,
+      "common_loads": 4096
+    },
+    {
+      "width": 288,
+      "step": 15,
+      "common_loads": 4096
+    },
+    {
+      "width": 288,
+      "step": 62409190451424206074400909571365752483194497354961281742400133646174255151964968132719,
+      "step_depends_on_header": true,
+      "first_different_load": 2,
+      "traces": [
+        [
+          [
+            0,
+            62409190451424206074400909571365752483194497354961281742400133646174255151964968132720
+          ],
+          [
+            1,
+            62408540163093564711182360782088142227984375776241062124147640580840777927943372939296
+          ]
+        ],
+        [
+          [
+            0,
+            62409190451424206074400909571365752483194497354961281742400133646174255151964968132720
+          ],
+          [
+            1,
+            62408540163093564711182360782088142227984375776241062124147640642231542219542411881760
+          ]
+        ]
+      ]
+    }
+  ],
+  "finite_unit_step": [
+    {
+      "modulus": 4,
+      "variable_cells": 4,
+      "examined": 81,
+      "maximum_first_different_load": 7
+    },
+    {
+      "modulus": 8,
+      "variable_cells": 2,
+      "examined": 49,
+      "maximum_first_different_load": 29
+    }
+  ],
+  "reproduction_commands": [
+    "python3 tools/check_alss_xp.py --evidence /tmp/alss-xp.json"
+  ],
+  "final_evidence_classification": {
+    "alssXP_runtime_excluded": false,
+    "alssXP_correctness_excluded": false,
+    "verified": "quadratic lower bound on pair delay for fixed positive k; quadratic first distinguishing LOAD at k=1",
+    "open": "uniform reachability for k>1, correctness as a general SAT decider"
+  }
+}
